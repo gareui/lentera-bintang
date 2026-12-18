@@ -312,6 +312,78 @@
     .card .tag{font-size:14px}.hint{display:none}
     .modalcard{max-height:97%}
   }
+
+  /* ================= v3.1: single-modal + responsive ================= */
+  #settings{background:rgba(13,11,38,.88);backdrop-filter:blur(8px)}
+  .screen{overflow-y:auto;padding:12px}
+  .card{max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+  .versionchip{display:inline-flex;align-items:center;justify-content:center;min-height:24px;
+    padding:2px 10px;border-radius:999px;background:var(--indigo);color:var(--gold2);
+    border:2px solid var(--gold);font-size:12px;font-weight:950;letter-spacing:.08em;vertical-align:middle}
+  .brandline .versionchip{margin-left:2px}
+  .settingsversion{text-align:center;margin-top:10px;color:#665d9e;font-size:12px;font-weight:850}
+  #rotatePrompt{display:none}
+  @media (orientation:portrait){
+    #wrap{width:100vw;height:100dvh;aspect-ratio:auto;max-height:none}
+    .screen{align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+    .card{width:min(560px,100%);max-width:100%;max-height:none;overflow:visible;margin:auto 0;padding:20px 18px}
+    #menu{flex-direction:column;justify-content:flex-start;align-items:center;gap:10px}
+    #rotatePrompt{display:flex;width:min(560px,100%);align-items:center;justify-content:space-between;gap:12px;
+      padding:10px 12px 10px 16px;border-radius:18px 18px 18px 8px;background:rgba(23,20,58,.94);
+      color:var(--cream);border:2px solid var(--gold);box-shadow:var(--shadow);font-weight:900;line-height:1.25}
+    #rotatePrompt button{flex:0 0 auto;min-height:48px;padding:10px 16px}
+    #menu .card{width:min(560px,100%);padding:16px 18px 18px;margin:0}
+    .keyart{width:min(230px,68vw)}
+    .brandline{font-size:10px;letter-spacing:.18em;gap:7px}
+    .brandline:before,.brandline:after{width:28px}
+    .card h1{font-size:38px}.card .tag{font-size:15px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 2px}
+    .step{width:auto;padding:10px 6px}.step p{font-size:13px}.step small{display:none}
+    .bigbtn{width:100%;padding:14px 18px;font-size:20px}
+    .menubtns{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .menubtns .menubtn{min-height:52px;padding:10px 8px;font-size:15px}
+    #shopBtn{grid-column:1/-1}
+    .modalcard{width:min(560px,100%);padding:18px}
+    .setrow{gap:10px}.setrow label{flex:1 1 auto;min-width:0}
+    .setrow input[type=range]{width:min(42vw,180px);flex:0 1 180px}
+    .setrow select{max-width:46vw}
+    .shopgrid{grid-template-columns:1fr}
+    .choice{width:min(330px,92vw)}
+    #hud{top:max(28px,env(safe-area-inset-top));left:8px;right:8px;
+      grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hp actions" "timer timer";gap:7px}
+    #hpwrap{grid-area:hp;min-width:0}#timerbox{grid-area:timer;justify-self:center;padding:4px 18px}
+    #hudActions{grid-area:actions}.iconbtn{width:48px;height:48px;min-width:48px}
+    #killbox{display:none}#timer{font-size:22px}
+    #objective{top:178px;max-width:94vw;white-space:normal;text-align:center;font-size:14px;padding:7px 13px}
+    #questbox{top:232px;left:8px;max-width:72vw}
+    #dashBtn{width:86px;height:86px;right:16px;bottom:max(18px,env(safe-area-inset-bottom))}
+  }
+  @media (orientation:landscape) and (max-height:480px){
+    .screen{align-items:flex-start;padding:8px}
+    .card{max-height:calc(100dvh - 16px);overflow-y:auto}
+    #menu .card{width:min(700px,96vw);max-height:calc(100dvh - 16px);padding:8px 20px 12px}
+    .keyart{width:118px}.steps{display:none}.hint{display:none}
+    .card h1{font-size:30px}.card .tag{font-size:14px}
+    .bigbtn{margin-top:10px;padding:10px 38px;font-size:18px}
+    .menubtns{margin-top:8px}.menubtn{min-height:46px;padding:8px 16px}
+    #metaBar{margin-top:7px}.metachip{padding:4px 10px;font-size:12px}
+    .modalcard{max-height:calc(100dvh - 16px)}
+  }
+
+  @media (orientation:landscape) and (max-height:480px){
+    #settings .modalcard{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;
+      width:min(790px,97vw);padding:10px 26px 12px}
+    #settings .modalcard h2,#settings .modalcard .tag,#settings .menubtns,#settings .settingsversion{grid-column:1/-1}
+    #settings .modalcard h2{font-size:23px;line-height:1.05}#settings .tag{display:none}
+    #settings .setrow{padding:2px;gap:8px}
+    #settings .setrow label{font-size:14px}#settings .setrow small{display:none}
+    #settings .setrow input[type=range]{width:132px}
+    #settings .toggle{min-height:36px;padding:5px 11px}
+    #settings .setrow select{min-height:36px;padding:4px 8px}
+    #settings .menubtns{margin-top:7px}
+    #settings .bigbtn{padding:8px 40px;font-size:17px}
+    #settings .settingsversion{margin-top:5px}
+  }
 </style>
 </head>
 <body>
@@ -349,6 +421,7 @@
   </div>
 
   <div class="screen" id="menu">
+    <div id="rotatePrompt"><span>↻ Putar HP ke landscape untuk arena penuh</span><button class="menubtn" id="rotateFsBtn">⛶ Layar Penuh</button></div>
     <div class="card">
       <svg class="keyart" viewBox="0 0 360 132" role="img" aria-label="Maskot Lentera Bintang">
         <defs>
@@ -377,7 +450,7 @@
         <path d="M180 126v-14" stroke="#5b3df0" stroke-width="6" stroke-linecap="round"/>
         <path d="M168 126h24l-12 8Z" fill="#ff5d73"/>
       </svg>
-      <div class="brandline">PENJAGA GERHANA AMBER</div>
+      <div class="brandline">PENJAGA GERHANA AMBER <span class="versionchip">v3.1</span></div>
       <h1>Lentera <span class="star">Bintang</span></h1>
       <p class="tag">Bayangan menyerbu padang bintang. Bertahan <b>3 menit</b>, kalahkan Penjaga Gerhana!</p>
       <div class="steps">
@@ -430,7 +503,7 @@
         <select id="setJoy"><option value="dynamic">Dinamis</option><option value="fixed">Tetap</option></select></div>
       <div class="setrow"><label>🎚️ Sensitivitas gerak<small>Kecepatan respons joystick</small></label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>⛶ Layar penuh<small>Disarankan di HP landscape</small></label><button class="toggle" id="setFs">BUKA</button></div>
-      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div>
+      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div><div class="settingsversion">Lentera Bintang <span class="versionchip">v3.1</span></div>
     </div>
   </div>
 
@@ -471,10 +544,24 @@
   </div>
 </div>
 
-<script src="vendor/phaser.min.js"></script>
+<script src="vendor/phaser.min.js?v=3.1"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+function showOnlyScreen(id){
+  document.querySelectorAll(".screen").forEach(el=>{
+    const on=el.id===id;
+    el.style.display=on?"flex":"none";
+    el.setAttribute("aria-hidden",on?"false":"true");
+    if("inert" in el) el.inert=!on;
+  });
+}
+function hideScreens(){
+  document.querySelectorAll(".screen").forEach(el=>{
+    el.style.display="none"; el.setAttribute("aria-hidden","true");
+    if("inert" in el) el.inert=true;
+  });
+}
 const WORLD = { w: 2400, h: 1500 };
 const RUN_TIME = 180, BOSS_AT = 150;
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
@@ -885,7 +972,7 @@ class Play extends Phaser.Scene{
 
   startGame(){
     Snd.init(); Meta.runs++; saveMeta(); this.resetRun(); this.mode="playing";
-    $("menu").style.display="none"; $("endscreen").style.display="none";
+    hideScreens();
     $("hudLayer").style.display="block";
     this.banner("BERTAHAN 3 MENIT!","AMBIL PERMATA • NAIK LEVEL");
     for(let i=0;i<5;i++) this.spawnEnemy("shade",false);
@@ -909,7 +996,7 @@ class Play extends Phaser.Scene{
     $("stKills").textContent=this.kills;
     $("stLevel").textContent=this.level;
     $("endTag").textContent+=` Kamu membawa pulang ⭐ ${this.earnedStars} bintang.`;
-    setTimeout(()=>{ $("endscreen").style.display="flex"; }, win?700:900);
+    setTimeout(()=>{ showOnlyScreen("endscreen"); }, win?700:900);
   }
 
   banner(main,sub){
@@ -1139,7 +1226,7 @@ class Play extends Phaser.Scene{
       b.onclick=()=>this.chooseUpgrade(u);
       box.appendChild(b);
     });
-    setTimeout(()=>{ if(this.mode==="levelup") $("levelup").style.display="flex"; },420);
+    setTimeout(()=>{ if(this.mode==="levelup") showOnlyScreen("levelup"); },420);
     this.syncHud();
   }
 
@@ -1147,7 +1234,7 @@ class Play extends Phaser.Scene{
     this.upLevels[u.id]=(this.upLevels[u.id]||0)+1;
     u.apply(this.stats);
     if(u.id==="orbit") this.rebuildOrbiters();
-    $("levelup").style.display="none";
+    hideScreens();
     this.mode="playing";
     if(this.step<3){ this.step=3;
       this.setObjective("🎯 <b>Bertahan!</b> Boss datang di menit 2:30 🌑"); }
@@ -1242,10 +1329,10 @@ class Play extends Phaser.Scene{
     this.setObjective("🎯 Dekati <b>Altar Kabut 🕯️</b> — risiko atau hadiah?");
   }
   openRisk(){
-    this.mode="risk"; $("risk").style.display="flex"; Snd.boss();
+    this.mode="risk"; showOnlyScreen("risk"); Snd.boss();
   }
   chooseRisk(take){
-    $("risk").style.display="none";
+    hideScreens();
     if(this.shrine){ this.shrine.destroy(); this.shrine=null; }
     if(take){
       this.stats.dmg*=1.45; this.curse+=0.18; this.runStars+=1;
@@ -1261,17 +1348,16 @@ class Play extends Phaser.Scene{
   }
   pauseGame(showScreen=true){
     if(this.mode!=="playing") return;
-    this.mode="paused"; if(showScreen) $("pause").style.display="flex";
+    this.mode="paused"; if(showScreen) showOnlyScreen("pause");
   }
   resumeGame(){
     if(this.mode!=="paused") return;
-    $("pause").style.display="none"; $("settings").style.display="none";
+    hideScreens();
     this.mode="playing";
   }
   quitToMenu(){
     this.mode="menu"; this.resetRun();
-    $("pause").style.display="none"; $("endscreen").style.display="none";
-    $("hudLayer").style.display="none"; $("menu").style.display="flex";
+    $("hudLayer").style.display="none"; showOnlyScreen("menu");
     syncMetaUI();
   }
 
@@ -1556,7 +1642,13 @@ class Play extends Phaser.Scene{
     const topEl=document.elementFromPoint(innerWidth/2,innerHeight/2);
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
-    closeSettings(); this.resumeGame();
+    ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
+    ok("chip versi v3.1", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v3.1"));
+    ok("prompt putar HP tersedia", !!$("rotateFsBtn")&&$("rotatePrompt").textContent.includes("landscape"));
+    closeSettings();
+    ok("tutup pengaturan kembali ke jeda", $("pause").style.display==="flex"&&$("settings").style.display==="none");
+    this.resumeGame();
     ok("tutup pengaturan kembali main",this.mode==="playing"&&$("settings").style.display==="none");
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
@@ -1581,12 +1673,12 @@ $("muteBtn").addEventListener("click",()=>{
   Snd.init(); Snd.muted=!Snd.muted; Snd.applyVolumes(); syncSettingsUI();
 });
 let settingsReturn="menu";
-function openSettings(from){ settingsReturn=from; syncSettingsUI();
-  $("settings").style.display="flex"; }
+function openSettings(from){ settingsReturn=from; syncSettingsUI(); showOnlyScreen("settings"); }
 function closeSettings(){
-  $("settings").style.display="none";
-  if(settingsReturn==="hud"&&window.LB) window.LB.resumeGame();
-  settingsReturn="menu";
+  const back=settingsReturn; settingsReturn="menu";
+  if(back==="pause") showOnlyScreen("pause");
+  else if(back==="hud"){ hideScreens(); if(window.LB) window.LB.resumeGame(); }
+  else showOnlyScreen("menu");
 }
 $("settingsBtn").addEventListener("click",()=>{ Snd.init(); openSettings("menu"); });
 $("pauseSettingsBtn").addEventListener("click",()=>openSettings("pause"));
@@ -1596,14 +1688,14 @@ $("hudSettingsBtn").addEventListener("click",()=>{
   openSettings("hud");
 });
 $("settingsBack").addEventListener("click",closeSettings);
-$("shopBtn").addEventListener("click",()=>{ Snd.init(); syncMetaUI(); $("shop").style.display="flex"; });
-$("shopBack").addEventListener("click",()=>{ $("shop").style.display="none"; syncMetaUI(); });
-["titleFsBtn","fsBtn","pauseFsBtn","setFs"].forEach(id=>
+$("shopBtn").addEventListener("click",()=>{ Snd.init(); syncMetaUI(); showOnlyScreen("shop"); });
+$("shopBack").addEventListener("click",()=>{ showOnlyScreen("menu"); syncMetaUI(); });
+["titleFsBtn","fsBtn","pauseFsBtn","setFs","rotateFsBtn"].forEach(id=>
   $(id).addEventListener("click",()=>toggleFullscreen()));
 document.addEventListener("fullscreenchange",syncSettingsUI);
 $("pauseBtn").addEventListener("click",()=>window.LB&&window.LB.pauseGame());
 $("resumeBtn").addEventListener("click",()=>window.LB&&window.LB.resumeGame());
-$("restartBtn").addEventListener("click",()=>{ $("pause").style.display="none";
+$("restartBtn").addEventListener("click",()=>{ hideScreens();
   window.LB&&window.LB.startGame(); });
 $("quitBtn").addEventListener("click",()=>window.LB&&window.LB.quitToMenu());
 $("riskTake").addEventListener("click",()=>window.LB&&window.LB.chooseRisk(true));
@@ -1622,7 +1714,7 @@ $("setShake").addEventListener("click",()=>{ Settings.shake=!Settings.shake; sav
 $("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); });
 $("setJoy").addEventListener("change",e=>{ Settings.joy=e.target.value; saveSettings(); });
 $("setSens").addEventListener("input",e=>{ Settings.sens=+e.target.value; saveSettings(); });
-syncSettingsUI(); syncMetaUI();
+showOnlyScreen("menu"); syncSettingsUI(); syncMetaUI();
 document.addEventListener("gesturestart",e=>e.preventDefault());
 </script>
 </body>

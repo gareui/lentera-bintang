@@ -22,7 +22,7 @@ WebAudio, UI HTML satu gaya (panel/kartu/tombol seragam). Tanpa build step —
 buka `index.html` lewat server statis apa pun.
 
 ## Tes
-- `?test=1` — tes internal 29 skenario (gerak, auto-fire, permata, level-up,
+- `?test=1` — tes internal 33 skenario (gerak, auto-fire, permata, level-up,
   upgrade, boss menang/kalah, restart).
 - `node test/playtest.mjs` — playtest Chromium headless dengan input asli
   (klik Mulai, WASD, dash, pilih upgrade, joystick sentuh mobile) + screenshot.
@@ -50,3 +50,16 @@ buka `index.html` lewat server statis apa pun.
   dengan tongkat lentera heksagon; shade imp bertanduk sabit; sprinter
   komet coral; brute golem gerhana; charger banteng kabut; splitter slime
   aurora dua inti; boss Penguasa Gerhana berkorona dan bermahkota sabit.
+
+
+## v3.1 — modal tunggal + responsive HP
+- Single-modal manager: membuka Pengaturan menyembunyikan Jeda/Menu/Shop
+  sepenuhnya (backdrop nyaris opaque), menutupnya kembali hanya ke layar asal
+  (Jeda tetap Jeda, HUD langsung lanjut main).
+- Portrait HP: wrap memenuhi layar, title card muat/dapat digeser vertikal,
+  semua tombol terjangkau, prompt “Putar HP ke landscape” + tombol Layar Penuh.
+- Landscape pendek: card dibatasi tinggi layar dan dapat digeser.
+- Chip versi **v3.1** di title/settings dan cache-busting
+  `vendor/phaser.min.js?v=3.1`; URL uji: `?v=3.1`.
+- QC: `node test/qc-v31.mjs` memeriksa 390×844, 360×800, 844×390,
+  740×360, screenshot title/settings, single-modal, dan overflow horizontal.
