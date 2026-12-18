@@ -63,3 +63,23 @@ buka `index.html` lewat server statis apa pun.
   `vendor/phaser.min.js?v=3.1`; URL uji: `?v=3.1`.
 - QC: `node test/qc-v31.mjs` memeriksa 390×844, 360×800, 844×390,
   740×360, screenshot title/settings, single-modal, dan overflow horizontal.
+
+## v4 — Peti Gerhana, character sheet, environment isometric 2.5D
+- Mengalahkan Penjaga Gerhana membuka **Peti Gerhana**: pilih 1 dari 3 hadiah
+  permanen (unlock karakter/senjata/skin, +12 bintang, atau Berkah Permanen
+  gratis satu tingkat), di luar bintang kemenangan yang langsung masuk.
+- Koleksi permanen 10 item: 3 karakter (Penjaga Lentera, Tabib Rawa,
+  Pemburu Gerhana), 3 senjata awal (Lentera Bintang, Panah Konstelasi,
+  Cincin Nebula), 4 skin jubah (Amber, Aurora, Coral, Nebula). Unlock
+  langsung terpasang dan mengubah statistik/cahaya run berikutnya.
+- **Character sheet** dark ornate dari tombol title “Karakter & Koleksi”
+  atau layar akhir: portrait, statistik dasar + perlengkapan, build dan
+  evolusi run terakhir, rekor, bintang/peti, dan grid koleksi untuk
+  memasang item yang sudah terbuka.
+- Environment pseudo-3D isometric: lantai diamond isometrik, jalan diagonal,
+  reruntuhan gothic (lengkungan, pilar, dinding patah, puing), bayangan
+  panjang, Y-sort kedalaman untuk dekorasi/karakter/musuh, dan cahaya
+  lentera hangat mengikuti pemain.
+- Chip versi **v4**, cache-busting `?v=4`; QC `node test/qc-v4.mjs`
+  memeriksa tes internal 39 skenario, character sheet/reward/iso di
+  390×844, 844×390, 1280×720, single-modal, dan overflow.
