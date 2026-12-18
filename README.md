@@ -22,7 +22,7 @@ WebAudio, UI HTML satu gaya (panel/kartu/tombol seragam). Tanpa build step —
 buka `index.html` lewat server statis apa pun.
 
 ## Tes
-- `?test=1` — tes internal 24 skenario (gerak, auto-fire, permata, level-up,
+- `?test=1` — tes internal 29 skenario (gerak, auto-fire, permata, level-up,
   upgrade, boss menang/kalah, restart).
 - `node test/playtest.mjs` — playtest Chromium headless dengan input asli
   (klik Mulai, WASD, dash, pilih upgrade, joystick sentuh mobile) + screenshot.
@@ -35,3 +35,18 @@ buka `index.html` lewat server statis apa pun.
   event acak (Hujan Permata / Angin Bintang / Kabut Tebal), Misi Bintang
   berganti, evolusi senjata dari kombinasi upgrade, musuh baru charger &
   splitter, dan Altar Kabut risiko-hadiah.
+
+## v3 — identitas Gerhana Amber + perbaikan tombol
+- Perbaikan bug: layar Pengaturan kini selalu di atas layar Jeda (sebelumnya
+  tertutup sehingga tidak bisa diklik), plus tombol Pengaturan langsung di
+  HUD yang terpisah dari Jeda/Layar Penuh dengan area sentuh ≥48px dan QC
+  tumpang tindih di ukuran HP. Suara master pindah ke dalam Pengaturan.
+- Identitas visual khas **Gerhana Amber**: palet Indigo Gerhana, Violet
+  Nebula, Amber Lentera, Krem Bintang, Aurora Mint, Coral Gerhana; motif
+  lentera heksagon, bulan sabit, dan bintang empat sudut di logo/maskot,
+  key art title screen, UI, arena konstelasi, lingkaran gerhana pusat,
+  tiang lentera, batu rune, dan pinus bintang.
+- Siluet berbentuk jelas per peran: Penjaga berjubah indigo bersyal coral
+  dengan tongkat lentera heksagon; shade imp bertanduk sabit; sprinter
+  komet coral; brute golem gerhana; charger banteng kabut; splitter slime
+  aurora dua inti; boss Penguasa Gerhana berkorona dan bermahkota sabit.

@@ -68,12 +68,49 @@ await page.screenshot({path:path.join(root,'test','shot-gameplay.png')});
 await page.click('#pauseBtn'); await sleep(350);
 await page.screenshot({path:path.join(root,'test','shot-pause.png')});
 console.log('PAUSED:',JSON.stringify(await state()));
+// regresi v3: Pengaturan dari Jeda tidak boleh tertutup layar pause
+await page.click('#pauseSettingsBtn'); await sleep(350);
+await page.screenshot({path:path.join(root,'test','shot-settings-from-pause.png')});
+const settingsTop = await page.evaluate(()=>{
+  const el=document.elementFromPoint(innerWidth/2,innerHeight/2);
+  return {display:document.getElementById('settings').style.display,
+          top:el?.closest('#settings')?'settings':(el?.id||el?.className||'none'),
+          zSettings:getComputedStyle(document.getElementById('settings')).zIndex,
+          zPause:getComputedStyle(document.getElementById('pause')).zIndex};
+});
+console.log('SETTINGS FROM PAUSE:',JSON.stringify(settingsTop));
+await page.click('#settingsBack'); await sleep(250);
 await page.click('#resumeBtn'); await sleep(300);
+// Pengaturan langsung dari HUD: game jeda, tutup = lanjut lagi
+await page.click('#hudSettingsBtn'); await sleep(350);
+console.log('SETTINGS FROM HUD:',JSON.stringify(await state()));
+await page.click('#settingsBack'); await sleep(300);
+console.log('AFTER HUD SETTINGS:',JSON.stringify(await state()));
 
 // HP landscape + sentuh joystick
 await page.setViewport({width:844,height:390,isMobile:true,hasTouch:true});
 await sleep(700);
 if((await state()).mode!=='playing'){ await page.tap('#playBtn').catch(()=>page.click('#playBtn')); await sleep(500); }
+// QC mobile: semua tombol HUD >=48px, tidak tumpang tindih, titik tengah bisa diklik
+const hudQc = await page.evaluate(()=>{
+  const ids=['hudSettingsBtn','pauseBtn','fsBtn','dashBtn'];
+  const rects=ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();
+    return {id,left:r.left,right:r.right,top:r.top,bottom:r.bottom,w:r.width,h:r.height,
+            cx:r.left+r.width/2,cy:r.top+r.height/2};});
+  const overlap=[];
+  for(let i=0;i<rects.length;i++) for(let j=i+1;j<rects.length;j++){
+    const a=rects[i],b=rects[j];
+    if(!(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top))
+      overlap.push(a.id+'x'+b.id);
+  }
+  const clickable=rects.map(r=>{
+    const el=document.elementFromPoint(r.cx,r.cy);
+    return {id:r.id,hit:el?.id===r.id||!!el?.closest('#'+r.id)};
+  });
+  return {rects:rects.map(({id,w,h})=>({id,w:Math.round(w),h:Math.round(h)})),
+          overlap,clickable};
+});
+console.log('HUD QC MOBILE:',JSON.stringify(hudQc));
 await page.touchscreen.touchStart(200,300);
 await page.touchscreen.touchMove(260,300);
 await sleep(900);
@@ -84,6 +121,9 @@ await page.touchscreen.touchEnd();
 console.log('ERRORS:',errors.length?errors.join(' | '):'none');
 await browser.close(); server.close();
 const pass = testResult.includes('PASS') && !testResult.includes('FAIL')
-  && s1.x>s0.x+60 && errors.length===0 && (s2.kills>0||s2.gems>0||s2.xp>0);
+  && s1.x>s0.x+60 && errors.length===0 && (s2.kills>0||s2.gems>0||s2.xp>0)
+  && settingsTop.top==='settings' && +settingsTop.zSettings>+settingsTop.zPause
+  && hudQc.overlap.length===0 && hudQc.clickable.every(c=>c.hit)
+  && hudQc.rects.every(r=>r.w>=48&&r.h>=48);
 console.log(pass?'PLAYTEST PASS':'PLAYTEST CHECK');
 process.exit(pass?0:1);
