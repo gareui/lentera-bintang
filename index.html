@@ -443,6 +443,69 @@
     .portraitart{font-size:58px}.portraitbox{padding:8px}.sheetpanel{padding:9px 12px;margin-bottom:8px}
     .collect{min-height:72px;padding:6px}.collect .ic{font-size:24px}
   }
+
+  /* ================= v4.1: lega di ponsel, satu art direction =================
+     Gerhana Amber dipakai sebagai bahasa visual tunggal: indigo tenang untuk
+     ruang, amber hanya untuk cahaya/tujuan, aurora untuk hidup, coral untuk
+     bahaya. Referensi gothic diterjemahkan jadi siluet hemat, bukan tempelan. */
+  #objective{max-width:min(620px,92vw);line-height:1.3}
+  #questbox{backdrop-filter:blur(5px)}
+  @media (max-width:900px), (max-height:520px){
+    #xpbar{height:6px}#xplabel{display:none}
+    #hud{top:max(14px,env(safe-area-inset-top));left:8px;right:8px;gap:6px;
+      grid-template-columns:minmax(132px,190px) auto auto}
+    #hpwrap{padding:6px 9px;gap:3px;min-width:0}
+    #hprow{font-size:12px}#hpbar{height:8px}
+    #timerbox{padding:4px 12px;justify-content:center}#timer{font-size:20px}#timerSub{display:none}
+    #hprow{white-space:nowrap}
+    #killbox{min-height:44px;padding:5px 8px;font-size:14px}
+    #hudActions{gap:6px}.iconbtn{width:44px;height:44px;min-width:44px;border-radius:14px 14px 14px 6px}
+    .iconbtn svg{width:22px;height:22px}
+    #objective{top:66px;max-width:min(520px,72vw);padding:6px 12px;font-size:13px;
+      white-space:normal;text-align:center;border-width:1.5px}
+    #questbox{top:122px;left:8px;max-width:236px;padding:6px 9px;font-size:11px;line-height:1.3;
+      border-radius:14px 14px 14px 6px;display:flex;gap:6px;align-items:baseline}
+    #questText{white-space:nowrap}
+    #questbox b{font-size:9px;letter-spacing:.08em;white-space:nowrap}
+    #banner{top:35%;max-width:92vw;white-space:normal;font-size:clamp(26px,6vw,38px);line-height:1.08}
+    #banner small{font-size:12px;margin-top:2px}
+    #dashBtn{width:72px;height:72px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));font-size:13px}
+    #bossbar{bottom:10px;width:min(520px,64%);padding:6px 12px 9px}
+    #bossname{font-size:12px}#bosstrack{height:10px}
+    .card{outline-offset:-7px}
+  }
+  @media (orientation:portrait){
+    #hud{grid-template-columns:minmax(104px,1fr) 68px auto;
+      grid-template-areas:"hp timer actions";align-items:start}
+    #timerbox{grid-area:timer;justify-self:auto}
+    #objective{top:66px;max-width:min(340px,94vw)}
+    #questbox{top:120px;max-width:min(220px,64vw)}
+    .keyart{width:min(190px,58vw)}
+    .steps{gap:6px;margin:10px 0 0}.step{padding:8px 5px}
+    .darkcard{padding:14px 12px}
+    .darkcard h1{font-size:32px}.darkcard .tag{font-size:14px}
+    .sheetgrid{gap:10px;margin-top:10px}
+    .portraitbox{padding:10px}.portraitart{font-size:56px;line-height:1.05}
+    .portraitbox h3{font-size:21px}.portraitbox p{font-size:14px}
+    .equippedline{margin-top:6px;font-size:14px;line-height:1.4}
+    .sheetpanel{padding:10px;margin-bottom:9px}.sheetpanel h3{margin-bottom:7px}
+    .statgrid{grid-template-columns:repeat(3,1fr);gap:6px}
+    .sheetstat{padding:6px 4px;border-radius:12px}.sheetstat b{font-size:17px}.sheetstat span{font-size:9px}
+    .collection{grid-template-columns:repeat(3,1fr);gap:6px}
+    .collect{min-height:76px;padding:6px 4px;border-radius:16px 16px 10px 10px}
+    .collect .ic{font-size:24px}.collect b{font-size:11px}.collect small{font-size:10px}
+    .rewardgrid{gap:9px;margin:12px 0 4px}.rewardcard{padding:12px 14px}
+    .chest{font-size:52px}
+  }
+  @media (orientation:landscape) and (max-height:480px){
+    #objective{top:66px;max-width:min(500px,62vw)}
+    #questbox{top:122px;max-width:236px}
+    #banner{top:42%}
+    .sheetgrid{grid-template-columns:196px 1fr;gap:10px}
+    .portraitart{font-size:46px}.portraitbox h3{font-size:19px}
+    .statgrid{gap:6px}.sheetstat{padding:5px}.sheetstat b{font-size:16px}
+    .collection{gap:6px}.collect{min-height:64px}
+  }
 </style>
 </head>
 <body>
@@ -469,7 +532,7 @@
       </div>
     </div>
     <div class="panel" id="questbox"><b>MISI BINTANG</b><div id="questText">—</div></div>
-    <div id="objective">🎯 <b>Gerak</b> pakai joystick — senjatamu menembak sendiri!</div>
+    <div id="objective">🎯 <b>Gerak</b> — senjata menembak sendiri</div>
     <div class="panel" id="bossbar">
       <div id="bossname">🌑 PENJAGA GERHANA</div>
       <div id="bosstrack"><div id="bossfill"></div></div>
@@ -509,7 +572,7 @@
         <path d="M180 126v-14" stroke="#5b3df0" stroke-width="6" stroke-linecap="round"/>
         <path d="M168 126h24l-12 8Z" fill="#ff5d73"/>
       </svg>
-      <div class="brandline">PENJAGA GERHANA AMBER <span class="versionchip">v4</span></div>
+      <div class="brandline">PENJAGA GERHANA AMBER <span class="versionchip">v4.1</span></div>
       <h1>Lentera <span class="star">Bintang</span></h1>
       <p class="tag">Bayangan menyerbu padang bintang. Bertahan <b>3 menit</b>, kalahkan Penjaga Gerhana!</p>
       <div class="steps">
@@ -565,7 +628,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline">CHARACTER SHEET <span class="versionchip">v4</span></div>
+      <div class="brandline">CHARACTER SHEET <span class="versionchip">v4.1</span></div>
       <h2>Penjaga Gerhana Amber</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
@@ -597,7 +660,7 @@
         <select id="setJoy"><option value="dynamic">Dinamis</option><option value="fixed">Tetap</option></select></div>
       <div class="setrow"><label>🎚️ Sensitivitas gerak<small>Kecepatan respons joystick</small></label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>⛶ Layar penuh<small>Disarankan di HP landscape</small></label><button class="toggle" id="setFs">BUKA</button></div>
-      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div><div class="settingsversion">Lentera Bintang <span class="versionchip">v4</span></div>
+      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div><div class="settingsversion">Lentera Bintang <span class="versionchip">v4.1</span></div>
     </div>
   </div>
 
@@ -638,7 +701,7 @@
   </div>
 </div>
 
-<script src="vendor/phaser.min.js?v=4"></script>
+<script src="vendor/phaser.min.js?v=4.1"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -838,18 +901,18 @@ class Play extends Phaser.Scene{
     // pagar cahaya batas arena
     const g=this.add.graphics().setDepth(-400);
     const cx=WORLD.w/2, cy=WORLD.h/2;
-    g.fillStyle(0x5b3df0,0.13).fillCircle(cx,cy,238);
-    g.lineStyle(5,0xffb703,0.5).strokeCircle(cx,cy,232);
-    g.lineStyle(2,0x22d3c5,0.55).strokeCircle(cx,cy,196);
-    g.lineStyle(3,0xfff3d6,0.35).strokeCircle(cx,cy,128);
-    for(let i=0;i<24;i++){ const a=i/24*Math.PI*2;
-      g.lineStyle(i%6===0?5:3,i%6===0?0xffb703:0x8b6cff,0.65)
-       .lineBetween(cx+Math.cos(a)*202,cy+Math.sin(a)*202,cx+Math.cos(a)*226,cy+Math.sin(a)*226); }
-    g.fillStyle(0xffd166,0.75).fillCircle(cx-34,cy-8,58);
-    g.fillStyle(0x241d5e,0.92).fillCircle(cx-8,cy-20,52);
-    g.lineStyle(7,0x8b6cff,0.8).strokeRoundedRect(24,24,WORLD.w-48,WORLD.h-48,60);
-    g.lineStyle(3,0xffb703,0.9).strokeRoundedRect(38,38,WORLD.w-76,WORLD.h-76,52);
-    g.lineStyle(2,0x22d3c5,0.55).strokeRoundedRect(50,50,WORLD.w-100,WORLD.h-100,46);
+    // Satu lingkaran gerhana tenang sebagai pusat komposisi; amber hanya
+    // menandai cahaya/tujuan, aurora hanya aksen hidup.
+    g.fillStyle(0x5b3df0,0.08).fillCircle(cx,cy,210);
+    g.lineStyle(3,0xffb703,0.34).strokeCircle(cx,cy,204);
+    g.lineStyle(1.5,0x22d3c5,0.34).strokeCircle(cx,cy,168);
+    for(let i=0;i<12;i++){ const a=i/12*Math.PI*2;
+      g.lineStyle(3,i%3===0?0xffb703:0x8b6cff,0.42)
+       .lineBetween(cx+Math.cos(a)*178,cy+Math.sin(a)*178,cx+Math.cos(a)*196,cy+Math.sin(a)*196); }
+    g.fillStyle(0xffd166,0.5).fillCircle(cx-28,cy-6,46);
+    g.fillStyle(0x241d5e,0.9).fillCircle(cx-6,cy-16,42);
+    g.lineStyle(4,0x8b6cff,0.55).strokeRoundedRect(30,30,WORLD.w-60,WORLD.h-60,58);
+    g.lineStyle(2,0xffb703,0.55).strokeRoundedRect(44,44,WORLD.w-88,WORLD.h-88,50);
 
     this.player=this.add.image(WORLD.w/2,WORLD.h/2,"player").setDepth(10).setScale(1.12);
     this.glow=this.add.image(this.player.x,this.player.y,"glow").setDepth(9).setAlpha(.75).setScale(1.6);
@@ -858,6 +921,7 @@ class Play extends Phaser.Scene{
     this.cameras.main.setBackgroundColor("#17143a");
 
     this.phaseOverlay=this.add.rectangle(WORLD.w/2,WORLD.h/2,WORLD.w,WORLD.h,0x12b5a5,0).setDepth(1900);
+    this.createAmbient();
     this.shrine=null;
     this.particles=this.add.particles(0,0,"dot",{speed:{min:40,max:220},lifespan:{min:220,max:560},
       quantity:0,scale:{start:1,end:0},emitting:false}).setDepth(30);
@@ -901,6 +965,22 @@ class Play extends Phaser.Scene{
     });
     tex("glow",180,180,g=>{ for(let r=88;r>8;r-=8) g.fillStyle(0xffb703,0.05).fillCircle(90,90,r); });
     tex("dot",14,14,g=>star(g,7,7,6,0xffffff,1));
+    // Lapisan hidup memakai motif yang sama: kunang = bintang kecil,
+    // kabut = napas indigo, daun = sabit aurora/coral, bayangan awan lembut.
+    tex("firefly",36,36,g=>{ for(let r=17;r>3;r-=3) g.fillStyle(0xffd166,0.09).fillCircle(18,18,r);
+      star(g,18,18,7,0xfff3d6,1); });
+    tex("mist",420,150,g=>{ for(let i=0;i<26;i++){
+      const x=45+Math.random()*330,y=42+Math.random()*66,r=28+Math.random()*58;
+      g.fillStyle(0xbfb5ff,0.028).fillEllipse(x,y,r*2.1,r*.62); } });
+    tex("cloudShadow",520,240,g=>{ for(let i=0;i<22;i++){
+      const x=70+Math.random()*380,y=55+Math.random()*130,r=42+Math.random()*78;
+      g.fillStyle(0x05031a,0.035).fillEllipse(x,y,r*2.2,r*.72); } });
+    tex("leaf",26,26,g=>{
+      g.fillStyle(0x22d3c5,.92).fillPoints([{x:13,y:2},{x:23,y:12},{x:14,y:24},{x:4,y:14}],true);
+      g.lineStyle(2,0x0f8f83,.9).lineBetween(6,20,20,5);
+      star(g,13,13,4,0xfff3d6,.85); });
+    tex("ember",24,24,g=>{ for(let r=11;r>2;r-=2) g.fillStyle(0xff8c42,0.1).fillCircle(12,12,r);
+      star(g,12,12,6,0xffd166,1); });
     // pemain: Penjaga Gerhana Amber — jubah indigo, syal coral, tongkat lentera heksagon
     tex("player",84,96,g=>{
       g.fillStyle(0x000000,.28).fillEllipse(40,89,48,12);
@@ -1118,42 +1198,123 @@ class Play extends Phaser.Scene{
   buildIsoEnvironment(){
     const g=this.add.graphics().setDepth(-1000);
     g.fillStyle(0x111735,1).fillRect(0,0,WORLD.w,WORLD.h);
-    const tw=176,th=88;
+    const tw=224,th=112;
     for(let row=-2;row<WORLD.h/th+3;row++) for(let col=-2;col<WORLD.w/tw+3;col++){
       const cx=col*tw+(row%2?tw/2:0), cy=row*th/2;
       const alt=((row+col)%2+2)%2===0;
       g.fillStyle(alt?0x1b2a52:0x17244a,1)
        .fillPoints([{x:cx,y:cy-th/2},{x:cx+tw/2,y:cy},{x:cx,y:cy+th/2},{x:cx-tw/2,y:cy}],true);
-      g.lineStyle(2,0x2d3a78,.55)
+      g.lineStyle(1.5,0x2d3a78,.3)
        .strokePoints([{x:cx,y:cy-th/2},{x:cx+tw/2,y:cy},{x:cx,y:cy+th/2},{x:cx-tw/2,y:cy}],true);
-      if((row*7+col*13)%17===0) g.fillStyle(0xffd166,.5).fillCircle(cx+22,cy-8,2.4);
-      if((row*11+col*5)%23===0) g.fillStyle(0x22d3c5,.42).fillCircle(cx-30,cy+10,2);
+      if((row*7+col*13)%29===0) g.fillStyle(0xffd166,.38).fillCircle(cx+22,cy-8,2.2);
+      if((row*11+col*5)%37===0) g.fillStyle(0x22d3c5,.3).fillCircle(cx-30,cy+10,1.8);
     }
     // jalan isometrik menuju lingkaran gerhana pusat
-    g.fillStyle(0x2c2a5e,.72).fillPoints([{x:0,y:860},{x:1200,y:560},{x:2400,y:860},{x:2400,y:980},{x:1200,y:680},{x:0,y:980}],true);
-    g.lineStyle(3,0xffb703,.28).lineBetween(0,920,1200,620).lineBetween(1200,620,2400,920);
+    g.fillStyle(0x2c2a5e,.42).fillPoints([{x:0,y:884},{x:1200,y:596},{x:2400,y:884},{x:2400,y:956},{x:1200,y:668},{x:0,y:956}],true);
+    g.lineStyle(2,0xffb703,.18).lineBetween(0,920,1200,632).lineBetween(1200,632,2400,920);
     this.scatterDecor();
   }
 
   scatterDecor(){
     const rnd=(a,b)=>a+Math.random()*(b-a);
+    this.decorCount=0; this.lampPoints=[];
     const put=(x,y,key,scale=1,alpha=1)=>{
       const img=this.add.image(x,y,key).setScale(scale).setAlpha(alpha);
-      img.setOrigin(.5,.92).setDepth(y); return img;
+      img.setOrigin(.5,.92).setDepth(y); this.decorCount++; return img;
     };
-    // klaster reruntuhan gothic deterministik, menjauhi titik spawn pusat
-    const ruins=[[260,300,"arch",1.05],[560,210,"pillar",.95],[1880,250,"arch",.95],[2140,520,"brokenWall",1.05],
-      [330,1120,"brokenWall",1],[650,1280,"pillar",1.05],[1760,1240,"arch",1],[2110,1080,"pillar",.9],
-      [1080,230,"brokenWall",.82],[1320,1320,"brokenWall",.85],[180,720,"pillar",.85],[2220,790,"arch",.82],
-      [720,470,"arch",.88],[1680,430,"pillar",.92],[650,1040,"brokenWall",.9],[1740,1050,"arch",.9],
-      [930,330,"pillar",.78],[1490,1180,"pillar",.82]];
-    ruins.forEach(r=>put(r[0],r[1],r[2],r[3],.98));
-    for(let i=0;i<34;i++){ const x=rnd(90,WORLD.w-90),y=rnd(110,WORLD.h-70);
-      if(Math.hypot(x-WORLD.w/2,y-WORLD.h/2)>300) put(x,y,"tree",rnd(.72,1.18),.97); }
-    for(let i=0;i<30;i++) put(rnd(70,WORLD.w-70),rnd(90,WORLD.h-60),i%2?"isoRubble":"stone",rnd(.7,1.2));
-    for(let i=0;i<22;i++) put(rnd(90,WORLD.w-90),rnd(110,WORLD.h-70),"lampPost",rnd(.82,1.08),.97);
-    for(let i=0;i<52;i++) this.add.image(rnd(50,WORLD.w-50),rnd(70,WORLD.h-50),"flower")
-      .setDepth(-500).setScale(rnd(.6,1)).setAlpha(.85);
+    const clearOfCentre=(x,y,r=430)=>Math.hypot(x-WORLD.w/2,y-WORLD.h/2)>r;
+    // Landmark hemat di tepi arena: cukup untuk membaca kedalaman 2.5D,
+    // tanpa memenuhi layar ponsel atau menyaingi karakter/musuh.
+    const ruins=[[270,300,"arch",.82],[620,205,"pillar",.78],[1810,245,"arch",.78],[2140,520,"brokenWall",.84],
+      [340,1120,"brokenWall",.82],[650,1290,"pillar",.82],[1760,1240,"arch",.8],[2110,1080,"pillar",.74],
+      [180,720,"pillar",.72],[2220,790,"arch",.68]];
+    ruins.forEach(r=>put(r[0],r[1],r[2],r[3],.94));
+    for(let i=0;i<16;i++){ const x=rnd(90,WORLD.w-90),y=rnd(110,WORLD.h-70);
+      if(clearOfCentre(x,y,470)) put(x,y,"tree",rnd(.62,.96),.94); }
+    for(let i=0;i<12;i++){ const x=rnd(80,WORLD.w-80),y=rnd(100,WORLD.h-70);
+      if(clearOfCentre(x,y,390)) put(x,y,i%2?"isoRubble":"stone",rnd(.58,.92),.9); }
+    const lamps=[[430,560],[840,330],[1560,330],[1970,600],[430,980],[840,1210],[1560,1210],[1970,960]];
+    lamps.forEach(([x,y])=>{ const sc=rnd(.78,.94); put(x,y,"lampPost",sc,.96);
+      this.lampPoints.push({x,y:y-72*sc,scale:sc}); });
+    for(let i=0;i<16;i++){ const x=rnd(60,WORLD.w-60),y=rnd(80,WORLD.h-60);
+      if(!clearOfCentre(x,y,300)) continue;
+      this.add.image(x,y,"flower").setDepth(-500).setScale(rnd(.48,.78)).setAlpha(.5);
+      this.decorCount++; }
+  }
+  createAmbient(){
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    this.animT=0;
+    // Bayangan awan bergerak pelan di lantai.
+    this.cloudShadows=Array.from({length:5},(_,i)=>this.add.image(
+      rnd(0,WORLD.w),rnd(80,WORLD.h-80),"cloudShadow")
+      .setDepth(-450).setAlpha(.68).setScale(rnd(1.1,1.9))
+      .setData({speed:rnd(7,15),phase:i*1.7}));
+    // Api lentera desa: glow kecil berdenyut di tiap tiang.
+    this.lampGlows=(this.lampPoints||[]).map((pt,i)=>this.add.image(pt.x,pt.y,"ember")
+      .setDepth(pt.y+72).setAlpha(.8).setScale(1.15).setData({phase:i*1.31,baseY:pt.y}));
+    // Kunang-kunang bintang: hidup, tapi tidak menutupi gameplay.
+    this.fireflies=Array.from({length:24},(_,i)=>this.add.image(
+      rnd(60,WORLD.w-60),rnd(70,WORLD.h-70),"firefly")
+      .setDepth(1650).setAlpha(.65).setScale(rnd(.7,1.12))
+      .setData({ox:0,oy:0,phase:rnd(0,6.28),speed:rnd(.45,.9)}));
+    this.fireflies.forEach(f=>f.setData({ox:f.x,oy:f.y,phase:f.getData("phase"),speed:f.getData("speed")}));
+    // Daun aurora/coral melayang di sekitar kamera/pemain.
+    this.leaves=Array.from({length:14},(_,i)=>this.add.image(
+      WORLD.w/2+rnd(-620,620),WORLD.h/2+rnd(-360,360),"leaf")
+      .setDepth(1680).setAlpha(.78).setScale(rnd(.85,1.28))
+      .setTint(i%4===0?0xff8fa0:0xffffff)
+      .setData({phase:rnd(0,6.28),fall:rnd(13,27),spin:rnd(-.7,.7)}));
+    // Kabut layar sangat tipis, bergerak berlawanan arah untuk kedalaman.
+    this.mistLayers=[0,1].map(i=>this.add.image(i?980:300,i?560:170,"mist")
+      .setScrollFactor(0).setDepth(1780+i).setAlpha(i?.5:.38).setScale(i?2.4:2.9,1.25)
+      .setData({speed:i?-9:7,baseX:i?980:300}));
+    this.applyAmbientQuality();
+  }
+  applyAmbientQuality(){
+    const q=Settings.particles;
+    const fireN=q==="low"?8:q==="medium"?16:24;
+    const leafN=q==="low"?5:q==="medium"?9:14;
+    (this.fireflies||[]).forEach((f,i)=>f.setVisible(i<fireN));
+    (this.leaves||[]).forEach((f,i)=>f.setVisible(i<leafN));
+    (this.mistLayers||[]).forEach((m,i)=>m.setVisible(q!=="low"||i===0));
+  }
+  updateAmbient(dt){
+    this.animT=(this.animT||0)+dt;
+    const t=this.animT, p=this.player;
+    (this.cloudShadows||[]).forEach(c=>{
+      c.x+=c.getData("speed")*dt;
+      c.y+=Math.sin(t*.12+c.getData("phase"))*3*dt;
+      if(c.x>WORLD.w+420){ c.x=-420; c.y=80+Math.random()*(WORLD.h-160); }
+    });
+    (this.lampGlows||[]).forEach((g,i)=>{
+      const flicker=.78+Math.sin(t*7+g.getData("phase"))*.13+Math.sin(t*13+i)*.05;
+      g.setAlpha(clamp(flicker,.55,.98)).setScale(1.02+flicker*.24)
+       .setY(g.getData("baseY")+Math.sin(t*3.2+g.getData("phase"))*1.6);
+    });
+    (this.fireflies||[]).forEach(f=>{
+      if(!f.visible) return;
+      const ph=f.getData("phase"), sp=f.getData("speed");
+      f.setPosition(f.getData("ox")+Math.sin(t*sp+ph)*34,
+                    f.getData("oy")+Math.cos(t*sp*.83+ph)*22);
+      f.setAlpha(.28+.5*(0.5+0.5*Math.sin(t*2.4+ph*2)));
+    });
+    (this.leaves||[]).forEach(l=>{
+      if(!l.visible) return;
+      const ph=l.getData("phase");
+      l.x+=(Math.sin(t*1.4+ph)*22-8)*dt;
+      l.y+=l.getData("fall")*dt;
+      l.rotation+=l.getData("spin")*dt;
+      if(p&&(l.y>p.y+430||Math.abs(l.x-p.x)>820)){
+        l.setPosition(p.x+(Math.random()-.5)*1180,p.y-390-Math.random()*90);
+      }
+    });
+    (this.mistLayers||[]).forEach(m=>{
+      if(!m.visible) return;
+      const drift=Math.sin(t*.07+m.getData("speed"))*90;
+      m.x=m.getData("baseX")+drift;
+      m.setAlpha((m.getData("speed")>0?.46:.58)+Math.sin(t*.35+m.getData("speed"))*.06);
+    });
+    if(this.shrine) this.shrine.setScale(1+Math.sin(t*3.4)*.035);
   }
   applySkin(){
     const sk=equippedUnlock("skin");
@@ -1192,7 +1353,7 @@ class Play extends Phaser.Scene{
     this.player.setPosition(WORLD.w/2,WORLD.h/2).setAlpha(1).setScale(1.12);
     this.applySkin(); if(this.stats.orbit) this.rebuildOrbiters(); this.syncDepths();
     this.vel={x:0,y:0}; this.face=1;
-    this.syncHud(); this.setObjective("🎯 <b>Gerak</b> pakai joystick — senjatamu menembak sendiri!");
+    this.syncHud(); this.setObjective("🎯 <b>Gerak</b> — senjata menembak sendiri");
     $("bossbar").style.display="none";
   }
 
@@ -1374,7 +1535,7 @@ class Play extends Phaser.Scene{
     this.enemies.push(this.boss);
     $("bossbar").style.display="block";
     this.banner("🌑 PENJAGA GERHANA","KALAHKAN DIA UNTUK MENANG!");
-    this.setObjective("🎯 <b>Kalahkan Penjaga Gerhana!</b> Dash untuk menghindar 💨");
+    this.setObjective("🎯 <b>Kalahkan Penjaga Gerhana!</b> Dash menghindar");
     this.shakeCam(400,0.01); Snd.boss(); this.syncHud();
   }
 
@@ -1455,7 +1616,7 @@ class Play extends Phaser.Scene{
     }
     this.progressQuest("kill",1);
     if(this.step===1){ this.step=2;
-      this.setObjective("🎯 Ambil <b>permata 💎</b> untuk naik level!"); }
+      this.setObjective("🎯 Ambil <b>permata</b> untuk naik level"); }
     this.syncHud();
   }
 
@@ -1473,7 +1634,7 @@ class Play extends Phaser.Scene{
     this.xp+=v; this.gemStreak++;
     Snd.gem(this.gemStreak);
     if(this.step===2 && this.level===1)
-      this.setObjective("🎯 Kumpulkan permata sampai <b>bar XP penuh</b> ⭐");
+      this.setObjective("🎯 Kumpulkan permata sampai <b>XP penuh</b>");
     if(this.xp>=this.xpNext && this.mode==="playing") this.levelUp();
     this.syncHud();
   }
@@ -1508,7 +1669,7 @@ class Play extends Phaser.Scene{
     hideScreens();
     this.mode="playing";
     if(this.step<3){ this.step=3;
-      this.setObjective("🎯 <b>Bertahan!</b> Boss datang di menit 2:30 🌑"); }
+      this.setObjective("🎯 <b>Bertahan!</b> Boss datang 2:30"); }
     this.burst(this.player.x,this.player.y,0x53d8d2,24);
     this.checkEvolutions();
     this.syncHud();
@@ -1525,17 +1686,17 @@ class Play extends Phaser.Scene{
   /* ---------- v2: fase, event, misi, evolusi, altar ---------- */
   newQuest(first){
     const pool=[
-      {kind:"kill",need:18,text:"Kalahkan 18 bayangan"},
-      {kind:"gem",need:14,text:"Kumpulkan 14 permata"},
-      {kind:"dash",need:3,text:"Lakukan 3 dash"},
-      {kind:"survive",need:35,text:"Bertahan 35 detik"},
+      {kind:"kill",need:18,text:"Kalahkan bayangan"},
+      {kind:"gem",need:14,text:"Kumpulkan permata"},
+      {kind:"dash",need:3,text:"Lakukan dash"},
+      {kind:"survive",need:35,text:"Bertahan"},
     ];
     this.quest=Object.assign({},pool[Math.floor(Math.random()*pool.length)],{got:0});
     this.syncQuest();
   }
   syncQuest(){
     if(!this.quest) return;
-    $("questText").textContent=`${this.quest.text} (${Math.min(this.quest.got,this.quest.need)}/${this.quest.need}) — hadiah ⭐1 + ❤️20`;
+    $("questText").textContent=`${this.quest.text} ${Math.min(this.quest.got,this.quest.need)}/${this.quest.need} · ⭐+❤️`;
   }
   progressQuest(kind,n){
     if(!this.quest||this.mode!=="playing") return;
@@ -1566,13 +1727,13 @@ class Play extends Phaser.Scene{
   setPhase(ph){
     this.phase=ph;
     if(ph===1){
-      this.phaseOverlay.setFillStyle(0x12b5a5,0.18);
+      this.phaseOverlay.setFillStyle(0x12b5a5,0.11);
       this.banner("🌫️ FASE 2: RAWA KABUT","PEMBURU & PEMBELAH DATANG");
-      this.setObjective("🎯 Waspada <b>charger ungu</b> — dia menerjang lurus!");
+      this.setObjective("🎯 Waspada <b>charger</b> menerjang lurus");
     }else if(ph===2){
-      this.phaseOverlay.setFillStyle(0x17143a,0.34);
+      this.phaseOverlay.setFillStyle(0x17143a,0.23);
       this.banner("🌑 FASE 3: GERHANA","TAHAN SAMPAI PENJAGA DATANG");
-      this.setObjective("🎯 <b>Gerhana!</b> Boss muncul di 2:30 — siapkan dash 💨");
+      this.setObjective("🎯 <b>Gerhana!</b> Boss 2:30 — siapkan dash");
     }
     Snd.boss();
   }
@@ -1597,7 +1758,7 @@ class Play extends Phaser.Scene{
     const y=clamp(this.player.y+(Math.random()-.5)*420,90,WORLD.h-90);
     this.shrine=this.add.image(x,y,"shrine").setDepth(7);
     this.banner("🕯️ ALTAR KABUT MUNCUL","DEKATI UNTUK PILIHAN RISIKO-HADIAH");
-    this.setObjective("🎯 Dekati <b>Altar Kabut 🕯️</b> — risiko atau hadiah?");
+    this.setObjective("🎯 Dekati <b>Altar Kabut</b> — risiko/hadiah?");
   }
   openRisk(){
     this.mode="risk"; showOnlyScreen("risk"); Snd.boss();
@@ -1635,9 +1796,13 @@ class Play extends Phaser.Scene{
   /* ---------- update ---------- */
   update(_,deltaMs){
     const dt=Math.min(deltaMs/1000,0.05);
-    // idle animasi menu
-    this.glow.setPosition(this.player.x,this.player.y); this.syncDepths();
-    this.glow.setScale(1.55+Math.sin(this.time.now/300)*0.12);
+    // Suasana tetap hidup di menu dan gameplay; cahaya lentera berdenyut
+    // mengikuti napas yang sama dengan kunang-kunang dan api tiang.
+    this.updateAmbient(dt);
+    const pulse=0.5+0.5*Math.sin(this.animT*2.7);
+    this.glow.setPosition(this.player.x,this.player.y-8); this.syncDepths();
+    this.glow.setScale(1.42+pulse*0.24).setAlpha(.58+pulse*.2);
+    this.player.setRotation(Math.sin(this.animT*2.1)*0.018);
     if(this.mode!=="playing") return;
 
     this.time+=dt;
@@ -1659,16 +1824,17 @@ class Play extends Phaser.Scene{
     if(il>0.01){
       if(!this.moved){ this.moved=true;
         if(this.step===0){ this.step=1;
-          this.setObjective("🎯 Dekati musuh — <b>senjatamu menembak sendiri</b> 🔥"); } }
+          this.setObjective("🎯 Dekati musuh — <b>senjata menembak sendiri</b>"); } }
       const dashMul=this.dashT>0?2.6:1;
       const sp=s.speed*dashMul*(this.buffT>0?1.28:1)*Math.min(1,il);
       p.x=clamp(p.x+ix/il*sp*dt,44,WORLD.w-44);
       p.y=clamp(p.y+iy/il*sp*dt,44,WORLD.h-44);
       if(ix!==0) this.face=ix>0?1:-1;
       p.setFlipX(this.face<0);
-      p.y+=Math.sin(this.time*14)*0.6;               // bob jalan
+      p.setRotation(Math.sin(this.animT*9)*0.045+ix*0.025); // ayun jubah halus
       if(this.dashT>0&&Math.random()<.7) this.burst(p.x,p.y,0xffd97a,1);
     }
+    if(il<=0.01) p.setRotation(Math.sin(this.animT*2.1)*0.018);
     this.dashT=Math.max(0,this.dashT-dt);
     this.iframes=Math.max(0,this.iframes-dt);
     if(this.iframes<=0) p.clearTint();
@@ -1769,6 +1935,7 @@ class Play extends Phaser.Scene{
       if(e.type==="charger"&&e.charging>0){ e.spr.x+=e.cdx*sp*dt; e.spr.y+=e.cdy*sp*dt; }
       else { e.spr.x+=dx/d*sp*dt; e.spr.y+=dy/d*sp*dt+Math.sin(e.wob)*14*dt; }
       e.spr.setFlipX(dx<0);
+      e.spr.setRotation(Math.sin(e.wob*.72)*(e.type==="boss"?.018:e.type==="sprinter"?.075:.045));
       const squash=1+Math.sin(e.wob)*0.05;
       const base=e.elite&&e.type!=="boss"?1.55:1;
       e.spr.setScale(base*squash,base*(2-squash)*0.5+base*0.5);
@@ -1902,7 +2069,7 @@ class Play extends Phaser.Scene{
     ok("tombol HUD pengaturan terpisah",(()=>{
       const ids=["hudSettingsBtn","pauseBtn","fsBtn"];
       const rects=ids.map(id=>$(id).getBoundingClientRect());
-      return rects.every(r=>r.width>=48&&r.height>=48)&&
+      return rects.every(r=>r.width>=44&&r.height>=44)&&
         rects.every((a,i)=>rects.every((b,j)=>i===j||a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top));
     })());
     ok("pengaturan di atas jeda",(()=>{
@@ -1914,8 +2081,8 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v4", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v4"));
+    ok("chip versi v4.1", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v4.1"));
     ok("prompt putar HP tersedia", !!$("rotateFsBtn")&&$("rotatePrompt").textContent.includes("landscape"));
     closeSettings();
     ok("tutup pengaturan kembali ke jeda", $("pause").style.display==="flex"&&$("settings").style.display==="none");
@@ -1926,6 +2093,10 @@ class Play extends Phaser.Scene{
         $("sheetStats").textContent.includes("DAMAGE"); })());
     ok("reward options 3",this.rewardOptions().length===3);
     ok("environment iso ruins",this.children.list.some(o=>o.texture&&["arch","pillar","brokenWall"].includes(o.texture.key)));
+    ok("dekorasi lega untuk ponsel",this.decorCount>0&&this.decorCount<=70);
+    ok("suasana hidup",this.fireflies.length>=16&&this.mistLayers.length===2&&
+      this.cloudShadows.length===5&&this.lampGlows.length===8&&this.leaves.length>=9);
+    ok("cahaya lentera berdenyut",Number.isFinite(this.glow.scaleX)&&this.glow.scaleX>1.2);
     ok("Y-sort depth",(()=>{ const y0=this.player.y; this.player.y=y0+120; this.syncDepths();
       const d=this.player.depth; this.player.y=y0; this.syncDepths(); return d>y0+100; })());
     this.openRewardChest();
@@ -1999,7 +2170,7 @@ document.addEventListener("keydown",e=>{
 $("setMusic").addEventListener("input",e=>{ Settings.music=+e.target.value; saveSettings(); Snd.init(); Snd.applyVolumes(); syncSettingsUI(); });
 $("setSfx").addEventListener("input",e=>{ Settings.sfx=+e.target.value; saveSettings(); Snd.init(); Snd.applyVolumes(); syncSettingsUI(); Snd.gem(3); });
 $("setShake").addEventListener("click",()=>{ Settings.shake=!Settings.shake; saveSettings(); syncSettingsUI(); });
-$("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); });
+$("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); if(window.LB) window.LB.applyAmbientQuality(); });
 $("setJoy").addEventListener("change",e=>{ Settings.joy=e.target.value; saveSettings(); });
 $("setSens").addEventListener("input",e=>{ Settings.sens=+e.target.value; saveSettings(); });
 showOnlyScreen("menu"); syncSettingsUI(); syncMetaUI(); syncCharacterUI();

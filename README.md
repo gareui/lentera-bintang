@@ -83,3 +83,23 @@ buka `index.html` lewat server statis apa pun.
 - Chip versi **v4**, cache-busting `?v=4`; QC `node test/qc-v4.mjs`
   memeriksa tes internal 39 skenario, character sheet/reward/iso di
   390×844, 844×390, 1280×720, single-modal, dan overflow.
+
+## v4.1 — lega di ponsel, suasana hidup, satu art direction
+- Layar ponsel tidak lagi penuh: dekorasi dipangkas dari ±156 elemen menjadi
+  maksimal 70 (10 landmark reruntuhan di tepi, 16 pohon, 12 puing/batu,
+  8 tiang lentera, 16 bunga), tile isometrik diperbesar dan garisnya
+  dilembutkan, lingkaran gerhana serta batas arena disederhanakan.
+- HUD ringkas di mobile: XP label disembunyikan, panel nyawa/timer/objective/
+  misi diperkecil, banner tidak memenuhi layar, tombol dash 72px, dan
+  character sheet portrait memakai grid statistik/koleksi 3 kolom yang padat.
+- Suasana hidup dalam bahasa Gerhana Amber yang sama: kunang-kunang bintang,
+  kabut indigo bergerak, bayangan awan melintas, daun aurora/coral melayang,
+  api tiang lentera berkedip, cahaya pemain berdenyut, ayun jubah dan goyang
+  musuh halus. Kualitas partikel di Pengaturan ikut mengatur lapisan ambient.
+- Referensi gothic hanya jadi referensi siluet/kedalaman; implementasinya
+  disatukan ke identitas Gerhana Amber (indigo = ruang tenang, amber =
+  cahaya/tujuan, aurora = hidup, coral = bahaya), bukan tempelan ramai.
+- Chip versi **v4.1**, cache-busting `?v=4.1`; QC `node test/qc-v41.mjs`
+  memeriksa tes internal, kepadatan dekorasi, ambient, tumpang tindih HUD,
+  dan screenshot title/character/gameplay di 390×844, 844×390, 740×360,
+  1280×720.
