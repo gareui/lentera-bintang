@@ -33,6 +33,12 @@ console.log('INTERNAL:',testResult);
 await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle0'});
 await sleep(900);
 await page.screenshot({path:path.join(root,'test','shot-menu.png')});
+await page.click('#settingsBtn'); await sleep(350);
+await page.screenshot({path:path.join(root,'test','shot-settings.png')});
+await page.click('#settingsBack'); await sleep(250);
+await page.click('#shopBtn'); await sleep(350);
+await page.screenshot({path:path.join(root,'test','shot-shop.png')});
+await page.click('#shopBack'); await sleep(250);
 await page.click('#playBtn');
 await sleep(400);
 const s0=await state(); console.log('START:',JSON.stringify(s0));
@@ -59,6 +65,10 @@ for(let i=0;i<40;i++){
 await sleep(600);
 const s2=await state(); console.log('AFTER PLAY:',JSON.stringify(s2),'leveled=',leveled);
 await page.screenshot({path:path.join(root,'test','shot-gameplay.png')});
+await page.click('#pauseBtn'); await sleep(350);
+await page.screenshot({path:path.join(root,'test','shot-pause.png')});
+console.log('PAUSED:',JSON.stringify(await state()));
+await page.click('#resumeBtn'); await sleep(300);
 
 // HP landscape + sentuh joystick
 await page.setViewport({width:844,height:390,isMobile:true,hasTouch:true});

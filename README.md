@@ -22,7 +22,16 @@ WebAudio, UI HTML satu gaya (panel/kartu/tombol seragam). Tanpa build step —
 buka `index.html` lewat server statis apa pun.
 
 ## Tes
-- `?test=1` — tes internal 11 skenario (gerak, auto-fire, permata, level-up,
+- `?test=1` — tes internal 24 skenario (gerak, auto-fire, permata, level-up,
   upgrade, boss menang/kalah, restart).
 - `node test/playtest.mjs` — playtest Chromium headless dengan input asli
   (klik Mulai, WASD, dash, pilih upgrade, joystick sentuh mobile) + screenshot.
+
+## v2 — title screen, setting, inovasi
+- Title screen dengan Berkah Permanen (meta unlock ⭐ tersimpan lokal), menu
+  Pengaturan (volume musik/SFX, guncangan, kualitas partikel, mode &
+  sensitivitas joystick), tombol layar penuh, dan pause (⏸️/Esc/P, F=fullscreen).
+- Anti-repetitif: arena berubah 3 fase (Padang → Rawa Kabut → Gerhana),
+  event acak (Hujan Permata / Angin Bintang / Kabut Tebal), Misi Bintang
+  berganti, evolusi senjata dari kombinasi upgrade, musuh baru charger &
+  splitter, dan Altar Kabut risiko-hadiah.
