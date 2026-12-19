@@ -956,6 +956,41 @@
   .kitLines div{font-size:10.5px;line-height:1.3}
   @media (max-height:420px){ #plyPreview{width:82px!important} }
   @media (max-height:380px){ #plyPreview{width:68px!important} .previewName{font-size:13px} }
+
+  /* v6.1: footer Pilih Map terkunci terlihat; kartu tidak boleh mendorong tombol keluar layar */
+  .mapSelectCard{height:min(96dvh,720px);display:flex;flex-direction:column;overflow:hidden!important}
+  .mapSelectCard .setupHead{flex:none}
+  .mapSelectCard .mapGrid{flex:1 1 auto;min-height:0;align-items:stretch}
+  .mapSelectCard .mapCard{display:flex;flex-direction:column;min-height:0;height:100%}
+  .mapSelectCard .mapArt{flex:0 0 clamp(54px,16dvh,110px);height:auto;min-height:0}
+  .mapSelectCard .mapBody{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .mapFooter{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:10px;padding-top:10px;border-top:2px solid rgba(255,209,102,.45);
+    background:rgba(10,8,32,.72)}
+  .selectedMapLabel{color:#fff3d6;font-weight:950;letter-spacing:.03em;white-space:nowrap}
+  #startRunBtn{flex:0 1 auto;min-height:52px;margin:0!important;padding:11px 28px;white-space:nowrap}
+  @media (max-height:560px){
+    .mapSelectCard{height:98dvh;padding:9px 14px!important}
+    .mapSelectCard .setupHead{padding-bottom:6px}
+    .mapSelectCard .setupHead h2{font-size:20px}
+    .mapSelectCard .setupHead p{font-size:11px;margin-top:1px}
+    .mapSelectCard .mapGrid{margin-top:8px;gap:8px}
+    .mapSelectCard .mapArt{flex-basis:42px}
+    .mapSelectCard .mapArt:after{font-size:28px;top:0;right:10px}
+    .mapSelectCard .mapBody{padding:8px 10px}
+    .mapSelectCard .mapBody h3{font-size:15px;line-height:1.15}
+    .mapSelectCard .mapBody p{font-size:11px;line-height:1.3;margin:3px 0}
+    .mapSelectCard .mapMeta{font-size:10px;line-height:1.35}
+    .mapFooter{margin-top:7px;padding-top:7px;gap:9px}
+    .selectedMapLabel{font-size:12px}
+    #startRunBtn{min-height:46px;padding:8px 20px;font-size:15px}
+  }
+  @media (max-height:420px){
+    .mapSelectCard .setupHead p{display:none}
+    .mapSelectCard .mapArt{flex-basis:34px}
+    .mapSelectCard .mapBody p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    #startRunBtn{min-height:44px;font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -1048,7 +1083,7 @@
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
-      <div class="titleMeta"><span>Landscape · Layar penuh disarankan</span><span class="versionchip">v6</span></div>
+      <div class="titleMeta"><span>Landscape · Layar penuh disarankan</span><span class="versionchip">v6.1</span></div>
     </footer>
   </div>
 
@@ -1057,7 +1092,7 @@
     <div class="card setupCard">
       <div class="setupHead"><div><div class="brandline">PERSIAPAN PENJAGA</div><h2>Setup Karakter</h2>
       <p>Pilih penjaga dan perlengkapan awal. Build run dibatasi 5 skill aktif + 5 pasif.</p></div>
-      <div class="versionchip">v6</div></div>
+      <div class="versionchip">v6.1</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <canvas id="plyPreview" width="256" height="320" aria-label="Preview karakter 2.5D ply2d"></canvas>
@@ -1084,14 +1119,14 @@
   </div>
 
   <div class="screen" id="mapselect" style="display:none">
-    <div class="card setupCard">
+    <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><div class="brandline">DUNIA BERTAHAN</div><h2>Pilih Map</h2>
-      <p>Setiap dunia punya modifier, musuh khas, boss, dan durasi run berbeda.</p></div>
-      <div class="versionchip">v6</div></div>
+      <p>Ketuk kartu untuk memilih dunia, lalu mulai bertahan.</p></div>
+      <div class="versionchip">v6.1</div></div>
       <div class="mapGrid" id="mapGrid"></div>
-      <div class="setupActions">
-        <span class="hint">Tombol × di pojok untuk kembali ke setup</span>
-        <button class="bigbtn" id="startRunBtn">Mulai Bertahan di Dunia Ini</button>
+      <div class="mapFooter">
+        <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
+        <button class="bigbtn" id="startRunBtn">MULAI BERTAHAN — PADANG GERHANA</button>
       </div>
     </div>
   </div>
@@ -1131,7 +1166,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline">CHARACTER SHEET <span class="versionchip">v6</span></div>
+      <div class="brandline">CHARACTER SHEET <span class="versionchip">v6.1</span></div>
       <h2>Penjaga Gerhana Amber</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
@@ -1172,13 +1207,13 @@
       <div class="setrow"><label>Sensitivitas joystick<small>Seberapa cepat penjaga merespons gerakan</small></label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Mode layar<small>Landscape selalu dipertahankan; pilihan langsung diterapkan</small></label>
         <select id="setDisplay"><option value="fullscreen">Layar Penuh + Landscape</option><option value="windowed">Keluar Layar Penuh, Tetap Landscape</option></select></div>
-      <p class="hint" style="text-align:center">Perubahan tersimpan otomatis. Tombol × di pojok untuk kembali.</p><div class="settingsversion">Lentera Bintang <span class="versionchip">v6</span></div>
+      <p class="hint" style="text-align:center">Perubahan tersimpan otomatis. Tombol × di pojok untuk kembali.</p><div class="settingsversion">Lentera Bintang <span class="versionchip">v6.1</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline">TOKO GERHANA <span class="versionchip">v6</span></div>
+      <div class="brandline">TOKO GERHANA <span class="versionchip">v6.1</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha Karakter</button>
@@ -1215,7 +1250,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline">BUKU KOLEKSI <span class="versionchip">v6</span></div>
+      <div class="brandline">BUKU KOLEKSI <span class="versionchip">v6.1</span></div>
       <h2>Koleksi</h2>
       <p class="tag">Skill yang pernah kamu dapatkan, resep combine yang ditemukan, dan roster penjaga.</p>
       <div class="hubTabs" id="collTabs">
@@ -1639,6 +1674,9 @@ function syncMapUI(){
     b.onclick=()=>{ Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
     grid.appendChild(b);
   });
+  const sel=currentMap();
+  $("selectedMapLabel").textContent="Terpilih: "+sel.name;
+  $("startRunBtn").textContent="MULAI BERTAHAN — "+sel.name.toUpperCase();
 }
 function openSetup(){ syncSetupUI(); showOnlyScreen("setup"); }
 function openMapSelect(){ syncMapUI(); showOnlyScreen("mapselect"); }
@@ -4054,8 +4092,8 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v6", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v6"));
+    ok("chip versi v6.1", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v6.1"));
     ok("title hub 5 menu",document.querySelectorAll("#menu .menuitem").length===5&&
       !!document.querySelector("#menu .logo")&&!!document.querySelector("#menu .titleArt .keyart")&&
       $("playBtn").classList.contains("primary"));
@@ -4128,6 +4166,10 @@ class Play extends Phaser.Scene{
     ok("preview ply2d canvas", !!$("plyPreview")&&(window.__plyReady===true||!!window.__plyError));
     openMapSelect();
     ok("pilih map 3 dunia", $("mapselect").style.display==="flex"&&$("mapGrid").children.length===3);
+    ok("tombol mulai map selalu terlihat",(()=>{ const r=$("startRunBtn").getBoundingClientRect();
+      return r.width>180&&r.height>=44&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&
+        $("startRunBtn").textContent.includes(currentMap().name.toUpperCase())&&
+        $("selectedMapLabel").textContent.includes(currentMap().name); })());
     ok("durasi run 6-8 menit", MAPS.every(m=>m.dur>=360&&m.dur<=480));
     ok("tombol X popup", document.querySelectorAll(".closeX").length>=9);
     ok("landscape gate + mode tampilan", !!$("rotateGate")&&!!$("setDisplay")&&

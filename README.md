@@ -292,3 +292,17 @@ buka `index.html` lewat server statis apa pun.
   1280×720, portrait gate, screenshot hub/toko/koleksi/setup enam karakter/
   gameplay/forge/slot/special enam karakter) di `test/qc-v6-shots/`.
 - Chip versi **v6**, cache-busting `?v=6`.
+
+## v6.1 — perbaikan tombol lanjut Pilih Map
+
+- Bug v6: kartu map terlalu tinggi sehingga tombol mulai terdorong keluar
+  layar ponsel landscape dan terpotong.
+- Footer Pilih Map kini terkunci selalu terlihat: label map terpilih +
+  tombol **MULAI BERTAHAN — [NAMA MAP]**. Klik kartu hanya memilih map;
+  tombol footer memulai run.
+- Kartu map compact landscape ponsel (grid flex, isi kartu scroll sendiri
+  bila perlu, footer tidak pernah terdorong).
+- Tes internal **96/96**, QC klik nyata `node test/qc-v61.mjs`
+  (setup → Pilih Map → ganti map → tombol mulai → gameplay) di 844×390,
+  740×360, 1280×720; screenshot di `test/qc-v61-shots/`, nol error.
+- Chip versi **v6.1**, cache-busting `?v=6.1`.
