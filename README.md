@@ -533,3 +533,47 @@ buka `index.html` lewat server statis apa pun.
   error), screenshot `test/qc-v12-shots/`, chip **v12**, cache-busting
   `?v=12`. Batas jujur: frame time headless SwiftShader bukan patokan HP
   asli; keseimbangan segel/terbangun/gerhana perlu playtest Klein di HP.
+
+## v13 — meta & mode: Pencapaian, Ikatan Hero, 3 mode, Toko Peningkatan
+- **Pencapaian** (20, orisinal): progres nyata dari Meta (kill, menang,
+  elite, forge, segel, bengkel, permata, koleksi, mode) terbaca di tab
+  **Koleksi › Pencapaian** dan **Toko › Pencapaian** dengan bar progres.
+  Reward bintang langsung + toast saat tercapai; beberapa membuka item
+  (500 kill → Tombak Gerhana, menang pertama → Jubah Perak Bulan, 8 menang
+  → Pedang Bintang, Gerhana Pekat → Jubah Api Senja). Progres save lama
+  dihargai retroaktif saat pertama membuka v13. Target terberat 1.500 kill /
+  8 menang — bukan grind ratusan jam.
+- **Ikatan Hero**: XP per hero dari lama run + kill + clear (+40 menang),
+  Lv1–10. Tiap tingkat +1,5% damage, +4 nyawa, +0,4% gerak; Lv3 +1 Reroll,
+  Lv6 +1 Eliminate, Lv8 +1 Hold. Tampil di setup (chip stat final), sheet
+  (bar + bonus sekarang→berikutnya), pause, dan results (+XP, naik tingkat).
+- **Mode** di Pilih Map (pilihan terakhir diingat): **Normal** seperti v12;
+  **Gerhana Pekat** (hard — musuh khas sejak awal dan lebih rapat, elite
+  6× terjadwal, mini-boss & boss berpendamping elite, musuh +15% HP/+8%
+  cepat, hadiah bintang ×1,5 dan XP +15%); **Tanpa Akhir** (boss final
+  tumbang = menang tercatat, lalu bertahan tanpa henti: HP musuh naik
+  kuadratik lunak tiap menit, elite 50 dtk, heal 100 dtk, bengkel 150 dtk,
+  skor = detik + kill×10, tanpa peti tetapi bintang pengganti +8 dan
+  +2/30 detik).
+- **Toko › Peningkatan** diperdalam: 10 peningkatan permanen — stat
+  (nyawa/damage/magnet/gerak/kritikal/regen) + sistem (Reroll, Eliminate,
+  slot Segel ke-4, kunjungan Bengkel ke-3/4). Harga awal murah (★2–3)
+  supaya run pertama terasa, tiap kartu menampilkan angka sebelum→sesudah,
+  dan **Reset Peningkatan** mengembalikan semua bintang (dua ketuk konfirmasi).
+- **Character select seamless**: grid hero besar, terkunci tampil siluet +
+  syarat ("Gacha ★10 / Peti Gerhana"), panel preview menampilkan stat final
+  jujur (nyawa/damage/gerak/kritikal/magnet termasuk rank, ikatan,
+  equipment) dan kit ringkas saat diketuk.
+- Floor v12 dijaga: segel/terbangun/bentuk gerhana/bengkel, UI seamless,
+  aset sendiri, reroll/eliminate/hold, timeline, results, analog ON/OFF;
+  save lama aman (skema hanya bertambah: `achievements`, `bond`,
+  `counters`, `setup.mode`, perk baru).
+- Tes internal **143/143**, QC `node test/qc-v13.mjs` PASS (migrasi save
+  v12 + retroaktif, klik nyata 844×390 + 740×360 title/koleksi-pencapaian/
+  toko-peningkatan beli/toko-pencapaian/setup siluet/map mode pekat/
+  gameplay/toast pencapaian/tanpa akhir/results/sheet ikatan, analog
+  OFF/ON, performa ramai 55 musuh mode pekat 84 alokasi image / ±210
+  tween, nol console error), screenshot `test/qc-v13-shots/`, chip **v13**,
+  cache-busting `?v=13`. Batas jujur: frame time headless SwiftShader bukan
+  patokan HP asli; keseimbangan Pekat/Tanpa Akhir dan laju Ikatan perlu
+  playtest Klein di HP.
