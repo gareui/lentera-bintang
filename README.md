@@ -658,3 +658,52 @@ buka `index.html` lewat server statis apa pun.
   `?v=15`. Batas jujur: frame time headless SwiftShader (rata-rata
   ±43–48 ms di skenario ekstrem) bukan patokan HP asli; laju fragmen
   peluang dan keseimbangan modifier/pendamping perlu playtest Klein.
+
+## v16 — save aman, UI terbaca, audio cue, results rinci, Super Pasif
+- **sanitizeMeta()**: semua angka save divalidasi + di-clamp (string angka
+  sah dipertahankan), attrs total maks 5 & non-negatif, equipped harus
+  per-kind + dimiliki (senjata terlarang hero diganti), setup map/skill/
+  mode/companion whitelist, `lastBuild` dijaga `Array.isArray`, perk
+  di-clamp ke cap toko, id koleksi/fragmen/pencapaian/ikatan di-whitelist,
+  `saveVersion: 16`. Save korup (JSON rusak / nilai invalid) di-backup ke
+  `lentera-bintang-meta-backup` (settings: `-settings-backup`) sebelum
+  ditimpa; toast bila `setItem` gagal (maks 1×/30 dtk); settings
+  divalidasi dan **muted tersimpan**. Save lama sehat tidak kehilangan
+  progres (field hilang = default, bukan korup; pencapaian lama tetap
+  dihargai bintang saat load seperti v13).
+- **UI fix**: chip boss kartu map tidak terpotong di 740×360 (modifier
+  dipendekkan, judul map 1 baris), preview stats setup tanpa ellipsis
+  (chip senjata/jubah redundan dibuang), banner menampilkan sub dan
+  tidak menabrak toast, pause ada tombol **▶ Lanjut** primer, label X
+  level-up `× Lewati · ♥+15` & reward `× Lewati · ★+6`, lantai font teks
+  informasi 11.5px di layar kecil, safe-area HUD/tray/tombol, fade
+  petunjuk scroll accordion setup (hilang saat di dasar).
+- **Audio**: bunyi pilih kartu level-up (beda bila melengkapi pasangan
+  combine), klik/back UI hub, pencapaian, cue ultimate sendiri (bukan
+  boss), elite mati & kritikal beda pitch, bunyi ditolak untuk terkunci/
+  ultimate belum siap, kompresor/limiter sederhana, ducking musik saat
+  pause, `visibilitychange` suspend/resume.
+- **Results/meta**: breakdown bintang (run + menang/bertahan + pekat +
+  risiko = total persis), tombol **▶ Ulang Setup Sama** 1 ketuk + tombol
+  Toko (kembali ke results), near-miss rekor waktu/kill, bar ikatan,
+  stat permata/elite/forge/segel run ini, pencapaian belum selesai &
+  terdekat di atas, tujuan berikutnya (🎯) di title, baris bonus
+  fragmen di preview stats. Tombol results sticky terlihat di layar
+  pendek; rincian panjang scroll di belakangnya.
+- **Mekanik riset baru** (orisinal Gerhana Amber): kritikal di atas 100%
+  berlebih jadi +damage (0,5% per 1% kelebihan; crit 120% = selalu
+  kritikal +10% damage, terbaca di pause), tombol **🎲 Hero Acak** di
+  setup (dari hero terbuka), Peti Boss peluang 18% meng-upgrade pasif
+  maks yang dimiliki jadi **♛ Super** (+50% efek = setengah level pasif
+  lagi, mahkota di kartu/tray/pause/results) bila ada kandidat.
+- Floor v15 dijaga; save aditif; aset Gemini tidak dihapus. Tes internal
+  **163/163**, QC `node test/qc-v16.mjs` PASS (save korup 2 varian +
+  save sehat, klik nyata 844×390 + 740×360 title/setup hero-acak/map
+  chip-boss/gameplay/banner/level-up skip/pause Lanjut/peti Super/
+  results breakdown/toko/ulang/pencapaian, performa kerumunan 55 musuh
+  + pendamping 15–16 alokasi image / ±236–256 tween, nol console
+  error), screenshot `test/qc-v16-shots/`, chip **v16**, cache-busting
+  `?v=16`. Batas jujur: frame time headless SwiftShader skenario ekstrem
+  (±101 ms rata-rata di mesin QC ini) bukan patokan HP asli — alokasi
+  image/tween tetap jauh di bawah ambang; peluang Super 18%, crit
+  overflow, dan bunyi cue baru perlu playtest Klein di HP.
