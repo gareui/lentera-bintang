@@ -1190,3 +1190,59 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   dan rasa onboarding perlu playtest Klein di HP; kode save panjang
   (±3.000 karakter) memang untuk disalin, bukan diketik; frame time
   headless SwiftShader bukan patokan HP asli.
+
+## v25 — pengerasan akhir: PWA, aksesibilitas, walkthrough, pool performa
+- **PWA bisa dipasang + offline**: `manifest.webmanifest` (nama
+  Lentera Bintang, `display: fullscreen`, `orientation: landscape`,
+  tema/background indigo `#17143a`, `start_url`/`scope` relatif `.`
+  agar benar di subpath GitHub Pages), ikon prosedural orisinal
+  192/512 dari maskot lentera heksagon (`test/make-pwa-icons.py`,
+  motif di zona aman maskable, opaque penuh), meta `theme-color` +
+  `mobile-web-app-capable` + apple-mobile-web-app, dan service worker
+  `sw.js` cache berversi `lentera-bintang-v25`: **index network-first**
+  (versi baru tidak terkunci cache lama; offline jatuh ke salinan
+  terakhir), **aset sendiri cache-first** (`assets-own/`, `icons/`,
+  `vendor/`, manifest — 38 URL precache termasuk poster + semua sheet),
+  cache lama dibuang saat activate. Registrasi relatif `sw.js`,
+  gagal daftar (file://) tidak mengganggu game.
+- **Aksesibilitas** di Pengaturan (tersimpan + sanitize, ikut ekspor/
+  impor save): **Ukuran Teks** Normal/Besar (teks UI +15% per elemen
+  kunci; di layar pendek Pilih Map dipadatkan agar kartu map tetap
+  terbaca, bukan terjepit), **Kontras Tinggi** (latar lebih pekat,
+  teks/border lebih terang, fokus keyboard jelas), **Kurangi
+  Guncangan** (shake mati total, terpisah dari Kurangi Efek dan dari
+  toggle Guncangan lama). Ketiganya terbaca di 740×360 tanpa overflow
+  (title/settings/setup/map) dan persisten setelah reload.
+- **Walkthrough inti penuh** (klik nyata 844×390 + 740×360, save
+  segar): title → setup → pilih map → gameplay → level-up (klik
+  kartu) → pause → pengaturan → lanjut → boss mati → Peti Gerhana →
+  results → toko → main lagi; plus **migrasi save lama v15 + v20**
+  (progres/hero utuh, default aksesibilitas aman, bisa langsung main).
+  Nol overflow, nol console error, screenshot kunci di
+  `test/qc-v25-shots/`.
+- **Performa**: audit alokasi per frame — salinan `[...enemies]` per
+  proyektil/skill/frame dan `Set` baru per tembakan diganti **pool**
+  (snapshot musuh bertingkat untuk iterasi bersarang, hitSet
+  proyektil, hitList/seen melee Ksatria); semantik snapshot lama
+  dipertahankan (spawn di tengah iterasi tidak ikut). Sisa `Set`
+  hanya per level-up/slot/sync tray (bukan per frame). **Prune
+  tekstur prosedural legacy mati** (38 tekstur: ground/stoneTex/
+  player/musuh/boss/shrine/gem/heart/bullet/proj-legacy/slashArc/
+  vfxPetal/orbiter/props prosedural/cultist–spitter/vfxSlash/
+  ebullet + `att_crit` + metode ply2d mati) — semua peran itu kini
+  sprite `assets-own`; aset Gemini di `assets/` tidak disentuh.
+  Prune ±20 KB, index menyusut bersih ±9 KB setelah tambahan v25.
+- **Perbaikan kecil dari walkthrough**: kode save ekspor kini
+  `LB25.` dan impor tetap menerima kode `LB24.`; assert versi tes
+  internal lama (chip/saveVersion v24) diperbarui ke v25.
+- Floor v24 dijaga; save aditif + sanitize (`textSize` whitelist,
+  `highContrast`/`reduceShake` boolean ketat; `saveVersion: 25`;
+  save v15/v20/v24 sehat termigrasi tanpa kehilangan progres).
+  Tes internal **204/204**, QC `node test/qc-v25.mjs` PASS (manifest/
+  ikon/SW scope subpath + precache 38 + **offline reload** dari cache,
+  walkthrough + aksesibilitas + migrasi di atas, performa kerumunan
+  55 musuh + 2 elite afiks + pendamping Lv3 **13 alokasi image / 409 tween, frame rata-rata 16,7 ms headless**, nol console
+  error, nol overflow), screenshot `test/qc-v25-shots/`, chip **v25**,
+  cache-busting `?v=25`. Batas jujur: prompt pasang PWA dan rasa
+  offline di HP asli (terutama iOS Safari) perlu playtest Klein;
+  frame time headless SwiftShader bukan patokan HP asli.
