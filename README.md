@@ -770,3 +770,55 @@ buka `index.html` lewat server statis apa pun.
   dan haptic perlu verdict-nya; frame time headless SwiftShader
   (±100 ms skenario ekstrem) bukan patokan HP asli, alokasi
   image/tween jauh di bawah ambang.
+
+## v18 — Lomba Fajar, Nyawa Satu, dinding Tanpa Akhir, pool pencapaian
+- **Lomba Fajar** (mode waktu orisinal, terbuka setelah menang 1×; save lama
+  yang sudah menang langsung terbuka): kalahkan **1.000 musuh secepat
+  mungkin**, hasil = waktu (persepuluh detik) + **rekor per map**. Spawn
+  rapat **terstandardisasi** — jadwal, batch, komposisi, dan skala HP sama
+  di semua map; tanpa boss/mini-boss/shrine/event acak/misi, elite tiap
+  75 dtk dan Bengkel 90/210 dtk tetap terjadwal, **Forge boleh**. Meta stat
+  dinetralkan sebagian: **rank, ikatan, perk** (plus bonus fragmen dan
+  modifier map) tidak berlaku; **equipment** (hero/senjata/jubah/skill
+  awal/atribut) **+ pendamping berlaku**. Risiko pengubah spawn/slot
+  nonaktif di mode ini; Nyawa Satu tetap bisa digabung. Bintang tetap
+  didapat seperti run biasa (tanpa peti boss).
+- **Nyawa Satu** (modifier risiko ke-4, bisa digabung): **HP dikunci 1**
+  (maks pun 1, upgrade nyawa jadi ★+2), **bintang akhir ×1,5** dan skor
+  Tanpa Akhir ×1,5, **semua heal berubah jadi bintang kecil** — tiap 15
+  poin heal = ★+1 run (hati, regen, lifesteal, pendamping Kunang, skip
+  level-up, slot, bengkel, forge). Jelas di **footer Pilih Map** (nama
+  disebut, bukan cuma hitungan), banner mulai, **pause**, dan **results**
+  (breakdown bintang tetap jumlahnya persis).
+- **Tanpa Akhir diperdalam**: dinding lunak **Penjaga Gerhana** — setelah
+  **+3 menit**, gerombolan elite violet (2→6 ekor, HP ×1,3, lebih cepat)
+  datang dengan jeda menyusut 60→35 dtk. **Skor breakdown** di results:
+  waktu + kill×10 + Penjaga Gerhana×50 (×1,5 bila Nyawa Satu). **Rekor per
+  map+mode** (Normal/Pekat ◷+✦, Tanpa Akhir ∞+skor, Lomba Fajar ◷)
+  ditampilkan di kartu Pilih Map, modeDesc, footer, dan results; rekor
+  lama global (`bestTime`/`bestKills`/`endlessBest`) tidak dihapus dan
+  ditampilkan sebagai "rekor lama" selama rekor per-map belum ada.
+- **6 pencapaian baru** (total 26): Fajar Terkejar (menang Lomba Fajar),
+  Penjaga Gerhana (Tanpa Akhir +3 mnt), Gerhana Kilat (boss <10 dtk),
+  Dua Tempaan (2 Forge 1 run), Bintang Puncak (Level 30), Satu Nyawa
+  (menang Nyawa Satu). Dua membuka **skill pool orisinal** berikon SVG
+  prosedural sendiri: aktif **Sabit Fajar** (tebasan sabit cahaya berkala
+  sekeliling, maks 3) dari Penjaga Gerhana dan pasif **Langkah Fajar**
+  (+5% kritikal, dash 10% lebih sering, maks 4; ikut Super Pasif) dari
+  Bintang Puncak. Keduanya masuk Koleksi (terkunci tampil syaratnya) dan
+  customize pool; pemain lama yang sudah memenuhi syarat (endlessBest /
+  bestLevel tercatat sejak v13) **retroaktif** langsung terbuka + bintang
+  pencapaian saat pertama membuka v18.
+- Floor v17 dijaga; save aditif + sanitize (`records`, counter baru,
+  `setup.risks.nyawa`, mode `fajar` terkunci di sanitize bila belum
+  menang, `saveVersion: 18`; save v17 sehat termigrasi tanpa kehilangan
+  progres). Tes internal **172/172**, QC `node test/qc-v18.mjs` PASS
+  (klik nyata 844×390 + 740×360 migrasi save/pool retroaktif/koleksi
+  skill baru/pencapaian 26/map fajar+nyawa/gameplay HP1/hati jadi
+  bintang/pause/results rekor/endless dinding/results skor/fajar
+  terkunci, performa kerumunan 55 musuh + pendamping 17 alokasi image / 782 tween, nol console error,
+  nol overflow), screenshot `test/qc-v18-shots/`, chip **v18**,
+  cache-busting `?v=18`. Batas jujur: laju spawn Lomba Fajar (target
+  1.000 kill), kerasnya Nyawa Satu, dan tebal dinding Penjaga Gerhana
+  perlu playtest Klein di HP; frame time headless SwiftShader bukan
+  patokan HP asli.
