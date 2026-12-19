@@ -448,3 +448,40 @@ buka `index.html` lewat server statis apa pun.
   `node test/qc-v101.mjs` PASS (klik nyata 844×390 + 740×360, slot,
   banner, performa ramai 55 musuh 71 alokasi image / ±265 tween, nol
   console error), chip **v10.1**, cache-busting `?v=10.1`.
+
+## v11 — UI seamless, aset sendiri, kendali RNG, timeline terbaca
+- **UI seamless**: border-image UI kit v10.1 dilepas total (blok CSS-nya
+  dihapus). Panel/kartu/tombol/bar/analog/banner menyatu gradasi indigo;
+  status dari glow, skala, dan terang; border hanya untuk fokus keyboard
+  dan elemen terpilih. Ikon level-up diperbesar, teks tetap ringkas.
+  Konsisten di title/setup/map/shop/koleksi/HUD/level-up/slot/results.
+- **Aset sendiri prosedural**: `test/make-own-assets.py` menggambar semua
+  visual utama dari primitif pixel-art orisinal Gerhana Amber ke
+  `assets-own/` (±432 KB): 6 hero 4×3 (idle/walk/attack, senjata khas),
+  11 musuh + 3 boss, ikon aktif/pasif/combine/senjata-ultimate/slot,
+  props, proyektil/VFX 12 frame, 3 lantai seamless, latar portrait,
+  poster title. Aset Gemini di `assets/` tidak dihapus, hanya tidak lagi
+  jadi ketergantungan visual utama. Regenerasi: `python3 test/make-own-assets.py`.
+- **Level-up kendali RNG**: Reroll 2×/run, Eliminate 2×/run (1 per layar,
+  permanen run, kartu pengganti langsung muncul), Hold 1 kartu (kembali
+  di level berikutnya bertanda ⚓ HOLD). Tiga kartu beda kategori sebisa
+  mungkin (aktif/pasif); pool habis → fallback heal/stat/koin, tidak
+  pernah kosong. Tombol ikon + sisa pemakaian di bawah kartu.
+- **Timeline terbaca**: elite terjadwal di 18/38/68/85% durasi map,
+  mini-boss di tengah run (drop magnet + heal + ★3), magnet terjadwal
+  25 dtk setelah mini-boss muncul bila belum diambil, heal terjamin
+  45 dtk sebelum boss final. Penanda arah tepi layar + jarak untuk
+  elite/mini-boss/boss/forge/shrine, hanya saat targetnya ada.
+- **Results kaya**: waktu, kill, level, bintang didapat, ikon build akhir
+  + levelnya, lencana REKOR BARU untuk rekor waktu/kill, tombol
+  Main Lagi/Menu/Karakter.
+- Floor v10.1 dijaga: loop, analog serangan ON/OFF, pool skill per hero,
+  Forge, Slot, jubah, lantai menyatu, save lama aman (tidak ada skema baru).
+- Tes internal **129/129**, QC `node test/qc-v11.mjs` PASS (klik nyata
+  844×390 + 740×360 title/shop/koleksi/setup/map/gameplay/level-up
+  reroll-eliminate-hold/mini-boss/results/slot, analog OFF/ON, performa
+  ramai 55 musuh 61 alokasi image / ±227 tween, nol console error),
+  screenshot `test/qc-v11-shots/`, chip **v11**, cache-busting `?v=11`.
+  Batas jujur: sprite prosedural lebih sederhana dari sheet Gemini
+  (siluet terbaca, detail wajah/mini-pixel lebih kasar); frame time
+  headless SwiftShader bukan patokan HP asli.
