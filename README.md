@@ -166,3 +166,33 @@ buka `index.html` lewat server statis apa pun.
   bercahaya, syal panjang, api lentera, jam pasir, lentera tambahan.
 - QC: `node test/qc-v5.mjs` — tes internal, alur menu→setup→map→game,
   tombol X, pengaturan, gerbang portrait, screenshot 844×390/740×360/1280×720.
+
+
+## v5.1 — equipment awal, ply2d keseluruhan, arena luas, VFX, poster
+- Aksesoris hanya dari equipment sebelum bermain (karakter, skill awal,
+  atribut, senjata, jubah) dan tercermin di character sheet + tampilan awal.
+  Upgrade power saat run tidak ditempel ke karakter; tampil kecil rapi sebagai
+  ikon **UPGRADE RUN** di pojok kiri bawah HUD.
+- ply2d sprite-stacking 2.5D diterapkan ke keseluruhan game: player, semua
+  musuh, boss, landmark reruntuhan, altar, pohon, batu, tiang lentera,
+  orbiter, permata, dan hati. Sprite kecil massal memakai hasil render ply2d
+  yang di-cache sebagai tekstur Phaser (24 tekstur, render awal ±0,3 detik di
+  QC headless), bukan render per frame.
+- Arena diperluas 2400×1500 → 3600×2250 (2,25× luas), kamera mengikuti,
+  spawn dari luar layar, dekorasi/objek tersebar, cap kerumunan 64 musuh.
+- VFX profesional berjenjang: hit/crit slash, dash trail ghost, level up,
+  nova, telegraph lane charger/boss, kematian musuh, gem/heart pickup,
+  altar/event, boss spawn, atmosfer ember; jumlah partikel menghormati
+  setting Kualitas VFX.
+- Character sheet varian: 6 karakter, 6 senjata, 7 jubah, galeri varian
+  ply2d, pose Berdiri/Berputar/Siaga/Kemenangan. Equipment dipilih satu kali
+  di Setup; sheet untuk pratinjau/statistik/build.
+- Menu tanpa fungsi dobel: satu jalur kembali lewat tombol ×, fullscreen
+  hanya di HUD/pengaturan mode layar, pengaturan dari menu utama/pause.
+- Poster key art orisinal terpisah `assets/title-poster.jpg` (bukan gambar
+  in-game) sebagai latar title screen; kartu map memakai crop poster yang
+  diwarnai per dunia. Satu art direction Gerhana Amber dewasa.
+- Label UI menjelaskan fungsi dan akibat pilihan tanpa teks berlebihan.
+- QC: `node test/qc-v51.mjs` (tes internal 67 PASS, landscape 844×390 /
+  740×360 / 1280×720, sheet varian, kerumunan 50 musuh, build tray, poster,
+  portrait gate, nol error).
