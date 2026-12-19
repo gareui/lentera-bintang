@@ -22,6 +22,10 @@ clone/pierce/swamp/homing/multi digambar ulang stroke tebal, lantai
 lebih tenang (bintik -60%, alpha turun, rumput per map), props fake-iso
 sisi gelap + ellipse kontak, sprite anti-clip tepi frame (geser turun),
 frame attack windup->strike->recover + walk kaki terlihat.
+
+v27: hero ke-7 Peramal Kabut (panel mint-ungu, bola ramalan, mata glow
+mint), ikon Rasi Penjaga + combine Peta Rasi, proyektil bintang ramalan,
+portrait peramal terpisah, sheet senjata-ultimate 4 baris (7 ultimate).
 """
 import math, random, sys
 from pathlib import Path
@@ -115,6 +119,8 @@ HEROES = {
     "arsitek":  dict(cloak=(74, 52, 40, 255), panel=(186, 118, 52, 255), trim=GOLD,   glow=GOLD,  weapon="hammer"),
     "penyanyi": dict(cloak=(32, 58, 110, 255), panel=(36, 118, 196, 255), trim=MINT,  glow=AURORA, weapon="harp"),
     "ksatria":  dict(cloak=(92, 36, 52, 255), panel=(188, 54, 66, 255), trim=EMBER,  glow=EMBER, weapon="sword"),
+    # v27 Peramal Kabut: jubah violet pekat, panel mint, trim lilac
+    "peramal":  dict(cloak=(38, 32, 86, 255), panel=(32, 178, 166, 255), trim=LILAC, glow=MINT, weapon="orb"),
 }
 
 def draw_hero(hero, frame):
@@ -187,6 +193,11 @@ def draw_hero(hero, frame):
         d.ellipse([cx + 1, top + 5, cx + 5, top + 9], outline=GOLD, width=1)
     elif hero == "tabib":    # daun di tudung
         d.polygon([(cx + 3, top), (cx + 9, top - 3), (cx + 7, top + 3)], fill=AURORA, outline=INK)
+    elif hero == "peramal":  # v27: sabit + bintang ramalan di tudung
+        crescent(d, cx + 5, top - 1, 4, MINT, bg=_blend(cloak, INK, 0.25))
+        star4(d, cx - 5, top, 3, LILAC)
+        d.polygon([(cx - 6, top + 2), (cx - 9, top + 15), (cx - 4, top + 11)], fill=LILAC)  # cadar kabut
+        d.polygon([(cx + 6, top + 2), (cx + 9, top + 15), (cx + 4, top + 11)], fill=MINT)
     else:                    # penjaga: bintang kecil
         star4(d, cx, top - 1, 3, GOLD)
     # senjata kanan mengikuti fase attack (windup->strike->recover)
@@ -235,6 +246,14 @@ def draw_hero(hero, frame):
         d.polygon([(cx - 14, top + 14), (cx - 6, top + 14), (cx - 6, top + 24),
                    (cx - 10, top + 29), (cx - 14, top + 24)], fill=panel_lo, outline=INK)
         star4(d, cx - 10, top + 20, 4, EMBER)
+    elif w == "orb":  # v27 bola ramalan mint-ungu di tangan + bintang orbit kecil
+        d.line([(hx - 4, hy + 6), (hx + 5, hy + 6)], fill=GOLD, width=2)  # dudukan
+        d.ellipse([hx - 6, hy - 15, hx + 7, hy - 2], fill=(64, 48, 140, 255), outline=INK)
+        d.ellipse([hx - 4, hy - 13, hx + 2, hy - 7], fill=MINT)
+        star4(d, hx + 1, hy - 8, 4, CREAM)
+        star4(d, cx - 12, top + 13, 3, MINT)   # bintang rasi pengawal
+        star4(d, cx - 9, top + 22, 2, LILAC)
+        d.line([(cx - 12, top + 13), (cx - 9, top + 22)], fill=MINT, width=1)
     if atk and atk_pose[4]:   # kilau strike/follow saja, bukan windup/recover
         star4(d, min(45, hx + 7), max(5, hy - 14), atk_pose[4], glow)
         star4(d, cx - 12, top + 4, 3, glow)
@@ -696,6 +715,13 @@ def draw_icon(sym, col):
         hexlantern(d, 20, 9, 8, core=col)
     elif sym == "star":
         star4(d, c, c, 14, col); star4(d, c, c, 6, CREAM)
+    elif sym == "rasi":  # v27 rasi bintang: titik terhubung + bintang besar
+        pts = [(7, 24), (12, 13), (20, 17), (25, 7)]
+        d.line(pts, fill=col, width=3)
+        for x, y in pts:
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=CREAM, outline=INK)
+        star4(d, 24, 24, 7, col); star4(d, 24, 24, 3, CREAM)
+        crescent(d, 8, 8, 5, LILAC, bg=None)
     elif sym == "hero":
         pass  # diisi sprite hero di sheet senjata-ultimate
     else:
@@ -704,13 +730,15 @@ def draw_icon(sym, col):
 
 AKTIF = [("lantern", AMBER), ("nova", GOLD), ("bolt", AURORA), ("frost", MINT),
          ("multi", EMBER), ("pierce", LILAC), ("homing", GOLD), ("swamp", (46, 230, 168, 255)),
-         ("clone", LILAC), ("tower", GOLD), ("echo", AURORA), ("twin", EMBER), ("firechain", EMBER)]
+         ("clone", LILAC), ("tower", GOLD), ("echo", AURORA), ("twin", EMBER), ("firechain", EMBER),
+         ("rasi", MINT)]  # v27
 PASIF = [("flame", EMBER), ("rate", GOLD), ("speed", AURORA), ("magnet", AURORA),
          ("heart", CORAL), ("dash", LILAC), ("moon", GOLD), ("leaf", (46, 230, 168, 255)),
          ("thorn", EMBER), ("drop", CORAL), ("exec", LILAC)]
 COMBINE = [("storm", AURORA), ("ring", GOLD), ("pierce", GOLD), ("crown", EMBER),
            ("vortex", MINT), ("nova", AURORA), ("homing", GOLD), ("swamp", MINT),
-           ("clone", CORAL), ("tower", GOLD), ("echo", MINT), ("ring", EMBER), ("crown", CORAL)]
+           ("clone", CORAL), ("tower", GOLD), ("echo", MINT), ("ring", EMBER), ("crown", CORAL),
+           ("rasi", MINT)]  # v27 Peta Rasi
 SLOT = [("flame", EMBER), ("frost", MINT), ("bolt", AURORA), ("drop", (46, 230, 168, 255)),
         ("lantern", AMBER), ("moon", LILAC), ("star", GOLD)]
 
@@ -729,8 +757,8 @@ icon_sheet(PASIF, 4, 128, "icons-pasif.webp", 4)      # 512x384
 icon_sheet(COMBINE, 4, 128, "icons-combine.webp", 4)  # 512x512
 icon_sheet(SLOT, 4, 160, "icons-slot.webp", 5)        # 640x320
 
-# senjata (6) + ultimate per hero (6, sprite hero besar)
-sheet = Image.new("RGBA", (512, 384), (0, 0, 0, 0))
+# senjata (6) + ultimate per hero (7 sejak v27, sprite hero besar)
+sheet = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
 for i, (sym, col) in enumerate([("lantern", AMBER), ("bow", AURORA), ("ring", LILAC),
                                 ("spear", GOLD), ("staff", MINT), ("sword", EMBER)]):
     sheet.alpha_composite(up(draw_icon(sym, col), 4), ((i % 4) * 128, (i // 4) * 128))
@@ -884,6 +912,11 @@ def draw_proj(idx):
         d.ellipse([12, cy - 4, 36, cy + 8], fill=(120, 255, 205, 220))
         for x, y, r in [(16, cy, 3), (28, cy + 3, 4), (34, cy - 2, 2)]:
             d.ellipse([x - r, y - r, x + r, y + r], fill=MINT)
+    elif idx == 12:  # v27 bintang ramalan Peramal (mint-ungu, ekor lengkung)
+        d.arc([2, 4, 34, 34], start=120, end=300, fill=LILAC, width=4)
+        d.arc([6, 8, 32, 32], start=130, end=290, fill=MINT, width=3)
+        star4(d, 32, cy, 13, MINT); star4(d, 32, cy, 7, LILAC); star4(d, 32, cy, 3, CREAM)
+        star4(d, 12, 8, 4, MINT); star4(d, 8, 28, 3, LILAC)
     else:           # 11 busur tebasan
         d.pieslice([cx - 20, cy - 17, cx + 20, cy + 17], start=300, end=60, fill=(255, 243, 214, 235))
         cut = Image.new("RGBA", (48, 36), (0, 0, 0, 0))
@@ -891,8 +924,8 @@ def draw_proj(idx):
         im.paste((0, 0, 0, 0), (0, 0), cut.split()[3])
     return im
 
-sheet = Image.new("RGBA", (192 * 4, 144 * 3), (0, 0, 0, 0))
-for i in range(12):
+sheet = Image.new("RGBA", (192 * 4, 144 * 4), (0, 0, 0, 0))  # v27 baris ke-4: bintang ramalan
+for i in range(13):
     sheet.alpha_composite(up(draw_proj(i), 4), ((i % 4) * 192, (i // 4) * 144))
 save(sheet, "proj-vfx.webp")
 
@@ -969,7 +1002,7 @@ def backdrop(w, h, top, bottom):
     return im
 
 sheet = Image.new("RGBA", (1536, 864), (0, 0, 0, 255))
-for i, hero in enumerate(HEROES):
+for i, hero in enumerate(list(HEROES)[:6]):  # v27 peramal portrait terpisah di bawah
     cell = backdrop(128, 108, (30, 24, 78), (14, 12, 40))
     d = ImageDraw.Draw(cell, "RGBA")
     # gerhana besar di belakang + cahaya lentera
@@ -979,6 +1012,17 @@ for i, hero in enumerate(HEROES):
     star4(d, 64, 34, 10, HEROES[hero]["glow"])  # motif; sprite hero di-overlay game
     sheet.alpha_composite(up(cell.convert("RGBA"), 4), ((i % 3) * 512, (i // 3) * 432))
 save(sheet, "portrait-6-hero.webp", q=84)
+# v27 portrait Peramal Kabut (sel tunggal 512x432, backdrop kabut mint-ungu)
+cell = backdrop(128, 108, (26, 34, 84), (12, 16, 44))
+d = ImageDraw.Draw(cell, "RGBA")
+d.ellipse([34, 4, 94, 64], fill=MINT[:3] + (255,))
+d.ellipse([48, -4, 104, 52], fill=(20, 20, 56, 255))
+d.ellipse([24, 66, 104, 104], fill=AURORA[:3] + (52,))
+for x, y in [(22, 30), (38, 52), (64, 40), (92, 58), (104, 26)]:
+    star4(d, x, y, 4, MINT)
+d.line([(22, 30), (38, 52), (64, 40), (92, 58), (104, 26)], fill=LILAC, width=2)
+star4(d, 64, 34, 10, MINT)
+save(up(cell.convert("RGBA"), 4), "portrait-peramal.webp", q=84)
 
 poster = backdrop(400, 225, (26, 20, 72), (12, 10, 36))
 d = ImageDraw.Draw(poster, "RGBA")

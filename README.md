@@ -1303,3 +1303,59 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   cache-busting `?v=26`. Batas jujur: kerasnya Puncak 9 menit +
   Gerhana Total dua pihak dan rasa boss baru perlu playtest Klein di
   HP; frame time headless SwiftShader bukan patokan HP asli.
+
+## v27 — Peramal Kabut, hero ke-7
+- **Hero ke-7 Peramal Kabut** (EPIC, orisinal Gerhana Amber mint-ungu):
+  panel jubah mint 2-tone + trim lilac + mata glow mint + bola ramalan,
+  sprite/portrait/ikon prosedural sendiri (`hero-peramal.webp`,
+  `portrait-peramal.webp`, ikon Rasi di sheet aktif/combine, ultimate di
+  sheet senjata-ultimate 4 baris, proyektil bintang ramalan frame baru).
+  Statistik +8% damage, gerak +4%, magnet +40.
+- **Serangan dasar bintang ramalan**: berangkat melengkung (offset
+  bergantian) lalu **homing ringan** membelok ke musuh terdekat
+  (turn 1,6 rad/dtk, damage ×0,92 — andal tapi tidak sekeras Penjaga).
+- **Skill khas Rasi Penjaga** (eksklusif, maks 3): bintang orbit
+  berlawanan arah lentera pengawal yang **menembak bintang ramalan
+  homing berkala** (cap proyektil hidup 90 demi kerumunan).
+  **Terbangun Rasi Terbuka** (Lv7 + Rasi maks): homing lebih tajam
+  (2,6 rad/dtk), bintang pecah area kecil, +1 bintang Rasi.
+  Combine baru **Peta Rasi** (Rasi + Lentera Pengawal) + Bentuk
+  Gerhana **Peta Takdir Terbuka**. Pool cocok hero proyektil
+  (tanpa melee-only), modifier di-reskin nama Rasi, signature
+  terkunci di customize pool (jalur Terbangun aman).
+- **Ultimate Peta Takdir** tiga fase TANDAI → LEDAKAN → TAKDIR:
+  menandai **semua musuh di layar** (cap 40 terdekat demi pool;
+  tanda = bintang + cincin tanpa objek teks, garis rasi penghubung),
+  lalu **ledakan berurutan** mengikuti tanda (damage per target
+  mengecil saat layar penuh), ditutup gelombang kedua + slow kabut.
+- **Dash Kabut**: i-frame 0,45 dtk + kabut memperlambat musuh
+  sekitar 2,2 dtk. **Kisah Hero** 3 baris ikut Ikatan Lv1/3/5 di
+  Karakter + Koleksi seperti hero lain. Misi Harian hero hanya
+  memilih hero yang sudah terbuka.
+- **Gacha**: Peramal EPIC masuk pool; total rarity tetap
+  LEGENDARIS 6% / EPIC 24% (8+8+8) / LANGKA 70%, pity EPIC+
+  dalam 10 tetap. Duplikat = rank, Ikatan, Peti Gerhana ikut
+  jalur hero biasa.
+- **Save lama aman**: hero baru terkunci default, equipped lama
+  utuh, sanitize whitelist hero (collection/ranks/bond/heroRuns/
+  equipped belum dimiliki jatuh aman), `saveVersion: 27`, kode
+  save `LB27.` dan impor tetap menerima `LB26.`/`LB25.`/`LB24.`.
+  PWA cache naik `lentera-bintang-v27`, precache **42 URL**
+  (termasuk sprite + portrait Peramal). Setup layar pendek:
+  grid karakter 4 kolom agar 7 hero muat 2 baris + scroll jelas.
+- **Balance-sim** (`node test/balance-sim.mjs`): Peramal bossTTK
+  Normal 8,6–12,0 dtk di semua map; semua hero/map/mode
+  **4,0–12,5 dtk** (target 4–14), level@boss 17–43.
+- Tes internal **210/210**, QC `node test/qc-v27.mjs` PASS
+  (klik nyata 844×390 + 740×360: setup 7 hero terkunci + scroll
+  ke kartu Peramal, gacha dapat Peramal EPIC, equip + portrait,
+  gameplay Rasi orbit + homing, dash kabut slow 10 musuh,
+  ultimate tandai 10 musuh layar → ledakan berurutan, kisah di
+  Karakter + Koleksi, migrasi save v26, SW precache 42,
+  performa kerumunan Puncak 55 musuh + Rasi 3 + tanda ultimate
+  + pendamping Lv3 **±38 alokasi image / ±45 tween**, nol console
+  error, nol overflow), screenshot `test/qc-v27-shots/`, chip
+  **v27**, cache-busting `?v=27`. Batas jujur: rasa homing ringan,
+  kepadatan tanda Peta Takdir di kerumunan penuh, dan frame time
+  headless SwiftShader (CPU bersama) bukan patokan HP asli —
+  perlu playtest Klein di HP.

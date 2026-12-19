@@ -1,4 +1,7 @@
-// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22, v26 map Puncak).
+// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22, v26 map Puncak, v27 Peramal Kabut).
+// v27 Peramal: dmg x1,08, fireMs 430x0,95, mul bintang 0,92, homing andal
+// (efisiensi 1,02), Rasi Penjaga = tekanan berkala (aoe 1,3), ultimate
+// Peta Takdir menandai layar (bossMul 1,05: tanda+ledakan ke boss penuh).
 // v22: elite x4,5 + cap 55% HP boss, mini-boss cap 80%, boss Pekat
 // HP x1,15, ultimate jarang (kill +1,6 dibatasi ember 2,2/dtk, elite +18,
 // ember waktu +0,55/dtk, cooldown 20 dtk isi x0,35) target ult tiap
@@ -39,6 +42,7 @@ const HEROES = [
   { id:'arsitek',  baseDps:16.96/0.550*1.5*1.055*0.95, aoe:1.3, bossMul:1 },
   { id:'penyanyi', baseDps:16.96/0.452*0.78*1.055*1.0, aoe:1.9, bossMul:1.45 }, // v14 mul .62->.78; v17 Resonansi boss/elite
   { id:'ksatria',  baseDps:16.96*1.1/0.396*1.35*1.055*0.85, aoe:1.8, bossMul:0.88 }, // v14 mul 1.55->1.35; v17 melee vs boss/elite
+  { id:'peramal',  baseDps:16.96*1.08/0.409*0.92*1.055*1.02, aoe:1.3, bossMul:1.05 }, // v27 homing ringan + Rasi Penjaga
 ];
 // rata-rata HP & XP musuh per fase (dari tabel spawnEnemy + campuran spawn)
 function enemyAvg(t, dur) {
