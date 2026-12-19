@@ -380,3 +380,24 @@ buka `index.html` lewat server statis apa pun.
   twin-stick dua analog saat ON, bidik mouse PC kedua mode, performa
   skenario ramai 55 musuh (71 alokasi image, 262 tween), nol error.
 - Chip versi **v8.1**, cache-busting `?v=8.1`.
+
+## v9 — integrasi art mini pixel + portrait painterly
+- Art baru (ChatGPT/Gemini, diarahkan Arrodes, digenerate Klein) menggantikan
+  sprite voxel ply2d: 6 hero mini pixel animasi idle/jalan/serang (flip kiri),
+  10 tipe musuh + varian husk animasi 4 frame, 3 boss per map (Eclipse
+  Colossus, Swamp Mother, Lantern Tyrant), portrait painterly grim 6 hero di
+  setup/character sheet/gacha/koleksi, key art style-lock jadi poster title.
+- Tekstur lantai 3 map (tiling, digelapkan agar musuh terbaca), props arena
+  (tiang lentera, gerbang, pilar, pohon mati, shrine Slot Gerhana, peti
+  Forge, batu bintang, tulang, kristal XP/pelangi, hati, koin bintang),
+  49 ikon asli (13 aktif, 11 pasif, 13 combine, 6 senjata, 6 ultimate) di
+  HUD tray, kartu level-up, Forge, koleksi, toko, dan setup.
+- Aset di `assets/*.webp` total ±2,3 MB; sheet sumber dipotong/dirapikan
+  baseline-nya oleh `test/make-assets.py`. Gameplay v8.1 utuh (analog
+  ON/OFF, pool skill per hero, Forge, Slot Gerhana).
+- Tes internal **121/121** (termasuk aset termuat, animasi, 49 ikon
+  terpetakan), QC `node test/qc-v9.mjs`: klik nyata Main → setup → map →
+  gameplay + level-up di 844×390 dan 740×360, screenshot di
+  `test/qc-v9-shots/`, performa ramai 55 musuh (71 alokasi image, 265
+  tween), nol console error.
+- Chip versi **v9**, cache-busting `?v=9`.
