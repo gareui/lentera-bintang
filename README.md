@@ -577,3 +577,49 @@ buka `index.html` lewat server statis apa pun.
   cache-busting `?v=13`. Batas jujur: frame time headless SwiftShader bukan
   patokan HP asli; keseimbangan Pekat/Tanpa Akhir dan laju Ikatan perlu
   playtest Klein di HP.
+
+## v14 — cocokkan ulang, polish readability, balance pacing
+- **Playtest simulasi core loop** (fresh save + save lama v13, 844×390 &
+  740×360): title → setup → map → gameplay → level-up → segel → bengkel →
+  forge → slot → boss → peti → results → Main Lagi, klik nyata tiap modal,
+  nol overflow/error. Bug ditemukan & diperbaiki akarnya: tutorial tidak
+  tampil di awal run (mode belum `playing` saat reset), cooldown ultimate
+  bocor antar-run, tint elite/telegraph hilang setelah hit-flash, tombol
+  pause terdorong di bawah lipatan (build kini scroll sendiri, tombol tetap
+  terlihat), komentar di tengah ekspresi memakan skala HP elite/mode.
+- **Balance** (`node test/balance-sim.mjs`, 6 hero × 3 map × Normal/Pekat,
+  model detik-per-detik dari konstanta nyata): sebelum tuning boss TTK
+  Penyanyi 20–39 dtk vs Ksatria 1–7 dtk, elite akhir 19–40 dtk untuk hero
+  tengah, skala HP absolut menghukum map 8 menit. Sesudah: level saat boss
+  17–38, boss TTK 1,1–19,7 dtk, elite akhir 2,1–27,4 dtk, ultimate 12–42×/run,
+  level pertama 2–5 dtk. Angka diubah: Penyanyi mul 0,62→0,78 + refrain
+  0,7→0,9; Ksatria mul 1,55→1,35; elite HP ×7→×6; boss 3400→3100, perisai
+  Reruntuhan 0,65→0,75; skala HP musuh 1+t/55→1+t/68; batch spawn /55→/70;
+  jadwal Forge ikut durasi map (33%/68%); ultimate cooldown — adrenalin
+  mengisi 55% lebih lambat selama 14 dtk setelah ultimate. Kurva XP,
+  timing elite/segel/bengkel/slot dipertahankan (sudah pas di sim).
+- **Readability/feedback**: angka damage bisa dimatikan di Pengaturan
+  (heal tetap tampil), kritikal membesar emas "123!" satu angka (bukan dua
+  teks), DoT kecil tidak spam, teks damage di-pool; hit-flash putih pulih
+  ke tint elite/telegraph/racun yang benar; telegraph charger/boss di atas
+  efek (depth 58, garis emas + sumbu merah); cincin tanah emas elite /
+  merah boss; HP <35% vignette merah, <25% berdenyut + detak jantung;
+  cue audio unik ultimate-ready / forge / boss-warning / HP kritis; musik
+  intensitas naik (tempo + harmoni) saat swarm ramai/boss; shake hemat
+  (jeda 190 ms, cap amplitudo).
+- **Pause = build view lengkap** seamless: Aktif/Pasif/Segel/Enchant dengan
+  ikon+nama+level, stat (nyawa/damage/gerak/kritikal/magnet/rate/dash/★),
+  Terbangun/Bentuk Gerhana/enhance/mode/ikatan/reroll/eliminate/hold.
+- **Tutorial run pertama** 4 langkah ikon (gerak → kristal → pilih kartu →
+  dash, titik progres, tombol ✕ lewati); save lama (run >1) tidak diganggu.
+  Pengaturan: Angka Damage NYALA/MATI + label Efek (VFX).
+- Floor v13 dijaga (pencapaian/ikatan/mode/toko/segel/terbangun/bengkel/
+  analog ON-OFF; save hanya bertambah `tutorialDone` + setting
+  `dmgNumbers`). Tes internal **150/150**, QC `node test/qc-v14.mjs` PASS
+  (fresh+save lama, tutorial 4 langkah, pause/settings/segel/bengkel/forge/
+  slot/boss/results klik nyata 844×390 + 740×360, analog OFF/ON, performa
+  ramai 55 musuh 84 alokasi image / 426 tween, nol console error),
+  screenshot `test/qc-v14-shots/`, chip **v14**, cache-busting `?v=14`.
+  Batas jujur: sim balance analitik dengan asumsi pemain rata-rata baik —
+  bukan pengganti playtest HP Klein; frame time headless SwiftShader bukan
+  patokan HP asli; Ksatria di Rawa Pekat masih snowball terkuat di sim.
