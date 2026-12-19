@@ -822,3 +822,56 @@ buka `index.html` lewat server statis apa pun.
   1.000 kill), kerasnya Nyawa Satu, dan tebal dinding Penjaga Gerhana
   perlu playtest Klein di HP; frame time headless SwiftShader bukan
   patokan HP asli.
+
+## v19 — persiapan bekal/alat bantu, upgrade pendamping, Kebun Lentera, sink perk
+- **Persiapan ringkas di Pilih Map** (panel kecil di atas footer, bukan modal
+  bertumpuk): pilih **1 Bekal** buff 1 run — **Sup Bintang** XP +15%,
+  **Roti Fajar** nyawa maks +20 (Nyawa Satu: jadi ★+2), **Teh Kabut** gerak
+  +8%. Stok tampil di chip (maks simpan **3/jenis**), terkonsumsi 1 saat run
+  dimulai (bukan saat membuka menu/quit), didapat dari **menang (terjamin,
+  termasuk boss Tanpa Akhir & Lomba Fajar)**, **elite 35%**, **mini-boss
+  60%**, dan panen kebun; stok penuh semua → ★+2 run. Pilihan tersimpan,
+  terbaca di footer map, banner mulai, pause, dan results (termasuk bekal
+  yang didapat run itu).
+- **Alat Bantu aktif** (1 terpasang, tombol kecil hijau di HUD di atas Dash,
+  keyboard **Q** — E tetap Special; cooldown terbaca detik di tombol):
+  **Perisai Proyektil** kebal 3 dtk, cooldown 25 dtk (terbuka menang 1×);
+  **Lompat Bayangan** dash + i-frame ekstra 0,75 dtk, cooldown 12 dtk
+  (500 kill total); **Jaring Permata** magnet semua permata, cooldown 40 dtk
+  (1.000 permata total). Terbuka bertahap dari pencapaian/menang (save lama
+  yang sudah memenuhi langsung terbuka), pilihan tersimpan, yang terkunci
+  menampilkan syaratnya di chip persiapan.
+- **Upgrade Pendamping Lv1–3** dibeli bintang di Setup › Pendamping
+  (Lv2 ★15, Lv3 ★30): Kunang heal 6/9/12 per 14/12/10 dtk; Cincin Magnet
+  radius 560/680/800 per 16/14/12 dtk; Penembak Bintang damage
+  55/80/110% per 2,6/2,3/2,0 dtk. Sprite membesar dan glow menguat per
+  level; level tampil di setup (ringkasan + kartu), pause, dan results.
+- **Kebun Lentera** di title hub (menu utama): panel santai **4 petak**,
+  tanam benih **★2**, tumbuh **real-time 10 menit** (offline tetap tumbuh,
+  cap saat matang — tidak busuk/overgrow), panen = **Bekal acak (70%) atau
+  bintang (30%, ★3–5)**; stok bekal penuh → ★+4. Satu layar, animasi
+  kunang-kunang CSS, chip "🌿 Kebun siap panen" di title saat ada yang
+  matang. Sink + ritme santai, bukan game kedua/minigame.
+- **Meta sink akhir**: perk **Jantung Abadi / Api Warisan / Tarikan Bintang**
+  diperpanjang sampai **Lv8** — Lv4–8 efek setengah (nyawa +6, damage +5%,
+  magnet +22 per tingkat; total Lv8: +66 nyawa / +55% damage / +245 magnet)
+  dengan harga naik tajam (sampai ★105/★120) agar bintang tidak mati setelah
+  semua terbeli. **Refund tetap penuh** (semua tingkat kembali). Perk tetap
+  netral di Lomba Fajar seperti v18.
+- Floor v18 dijaga; save aditif + sanitize (`bekal` stok maks 3, `compLv`
+  1–3, `garden` 4 petak timestamp di-clamp, `setup.bekal/support` whitelist
+  + alat terkunci dilepas, perk di-clamp ke cap Lv8, `saveVersion: 19`;
+  save v18 sehat termigrasi tanpa kehilangan progres). Layar Pilih Map
+  740×360 dirapatkan (modeDesc 1 baris, desc risiko/persiapan ringkas,
+  rekor tetap di chip kartu + modeDesc) agar panel persiapan muat tanpa
+  memotong kartu; HP 740×360 tidak penuh, tombol alat bantu tidak menabrak
+  Dash/Special/adrenalin (diaudit QC). Tes internal **177/177**, QC
+  `node test/qc-v19.mjs` PASS (migrasi save v18, klik nyata 844×390 +
+  740×360 kebun tanam→waktu dimajukan→panen, upgrade pendamping,
+  persiapan bekal+alat, perisai via tombol HUD + keyboard Q, pause/results,
+  perk Lv4 + refund penuh, performa kerumunan 55 musuh + pendamping Lv3
+  17 alokasi image / 668 tween, nol console error, nol overflow),
+  screenshot `test/qc-v19-shots/`, chip **v19**, cache-busting `?v=19`.
+  Batas jujur: laju drop bekal elite, harga upgrade pendamping/kebun, dan
+  mahalnya perk Lv6–8 perlu playtest Klein di HP; frame time headless
+  SwiftShader bukan patokan HP asli.
