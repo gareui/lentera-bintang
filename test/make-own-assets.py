@@ -7,8 +7,13 @@ aset eksternal yang disalin. Output ke assets-own/ (assets/ lama Gemini
 tetap utuh, hanya tidak lagi jadi ketergantungan visual utama).
 
 Jalankan: python3 test/make-own-assets.py
+          python3 test/make-own-assets.py --sprites   (hero/musuh/boss saja)
+
+v17: rim-light + outline kontras pada sprite hero/musuh/boss — tepi atas/
+kiri dibaur ke warna rim terang, tepi bawah/kanan digelapkan ke INK,
+agar siluet mini-pixel terbaca di lantai gelap tanpa mengandalkan warna.
 """
-import math, random
+import math, random, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -16,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets-own"
 OUT.mkdir(exist_ok=True)
 random.seed(20261220)
+SPRITES_ONLY = "--sprites" in sys.argv
 
 # Palet Gerhana Amber
 INK    = (16, 13, 42, 255)      # outline
@@ -39,6 +45,31 @@ def save(im, name, q=88):
     else:
         im.save(OUT / name, "WEBP", quality=q, method=6)
     print(name, im.size, (OUT / name).stat().st_size // 1024, "KB")
+
+def _blend(c, target, k):
+    return tuple(int(c[i] + (target[i] - c[i]) * k) for i in range(3)) + (c[3],)
+
+def rim_light(im, rim, dark=(10, 8, 30, 255)):
+    """v17: rim-light tepi atas/kiri + outline gelap tepi bawah/kanan.
+    Hanya piksel tepi (tetangga transparan) yang diubah; interior utuh."""
+    im = im.convert("RGBA")
+    px = im.load()
+    src = im.copy().load()
+    W, H = im.size
+    def opaque(x, y):
+        return 0 <= x < W and 0 <= y < H and src[x, y][3] > 40
+    for y in range(H):
+        for x in range(W):
+            c = src[x, y]
+            if c[3] <= 40:
+                continue
+            if not opaque(x, y - 1):
+                px[x, y] = _blend(c, rim, 0.62)
+            elif not opaque(x - 1, y):
+                px[x, y] = _blend(c, rim, 0.38)
+            elif not opaque(x, y + 1) or not opaque(x + 1, y):
+                px[x, y] = _blend(c, dark, 0.45)
+    return im
 
 def up(im, f):
     return im.resize((im.width * f, im.height * f), Image.NEAREST)
@@ -184,8 +215,10 @@ def draw_hero(hero, frame):
 
 for hero in HEROES:
     sheet = Image.new("RGBA", (52 * 4, 44 * 3), (0, 0, 0, 0))
+    rim = _blend(HEROES[hero]["glow"], CREAM, 0.55)
     for f in range(12):
-        sheet.alpha_composite(draw_hero(hero, f), ((f % 4) * 52, (f // 4) * 44))
+        sheet.alpha_composite(rim_light(draw_hero(hero, f), rim),
+                              ((f % 4) * 52, (f // 4) * 44))
     save(up(sheet, 4), f"hero-{hero}.webp")   # 208x176 per frame
 
 # ---------------------------------------------------------------- musuh
@@ -317,15 +350,16 @@ def draw_enemy(kind, frame, W=52, H=44):
             star4(d, cx + dx, dy + bob, 2, LILAC)
     return im
 
+ENEMY_RIM = (232, 226, 255, 255)
 for kind in ["shade", "husk", "sprinter", "charger", "splitter", "cultist",
              "leech", "warden", "summoner", "spitter"]:
     sheet = Image.new("RGBA", (52 * 4, 44), (0, 0, 0, 0))
     for f in range(4):
-        sheet.alpha_composite(draw_enemy(kind, f), (f * 52, 0))
+        sheet.alpha_composite(rim_light(draw_enemy(kind, f), ENEMY_RIM), (f * 52, 0))
     save(up(sheet, 4), f"enemy-{kind}.webp")
 sheet = Image.new("RGBA", (58 * 4, 50), (0, 0, 0, 0))
 for f in range(4):
-    sheet.alpha_composite(draw_enemy("brute", f, 58, 50), (f * 58, 0))
+    sheet.alpha_composite(rim_light(draw_enemy("brute", f, 58, 50), ENEMY_RIM), (f * 58, 0))
 save(up(sheet, 4), "enemy-brute.webp")  # 232x200 per frame
 
 # ---------------------------------------------------------------- boss
@@ -369,9 +403,14 @@ def draw_boss(mapid, frame):
 
 for m in BOSS:
     sheet = Image.new("RGBA", (68 * 4, 60), (0, 0, 0, 0))
+    rim = _blend(BOSS[m][0], CREAM, 0.5)
     for f in range(4):
-        sheet.alpha_composite(draw_boss(m, f), (f * 68, 0))
+        sheet.alpha_composite(rim_light(draw_boss(m, f), rim), (f * 68, 0))
     save(up(sheet, 4), f"boss-{m}.webp")  # 272x240 per frame
+
+if SPRITES_ONLY:
+    print("SELESAI (sprites saja) ->", OUT)
+    sys.exit(0)
 
 # ---------------------------------------------------------------- ikon
 def draw_icon(sym, col):
@@ -547,7 +586,7 @@ for i, (sym, col) in enumerate([("lantern", AMBER), ("bow", AURORA), ("ring", LI
                                 ("spear", GOLD), ("staff", MINT), ("sword", EMBER)]):
     sheet.alpha_composite(up(draw_icon(sym, col), 4), ((i % 4) * 128, (i // 4) * 128))
 for i, hero in enumerate(HEROES):
-    spr = up(draw_hero(hero, 8), 3)  # pose attack 156x132 -> muat sel 128 dgn crop tengah
+    spr = up(rim_light(draw_hero(hero, 8), _blend(HEROES[hero]["glow"], CREAM, 0.55)), 3)
     cell = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     cell.alpha_composite(spr, ((128 - spr.width) // 2, 128 - spr.height))
     idx = i + 6
@@ -771,11 +810,11 @@ d.polygon([(0, 225), (0, 192), (160, 176), (400, 186), (400, 225)], fill=(15, 18
 for x, s in [(36, 1), (330, 1), (372, 0)]:                         # tiang lentera
     prop = draw_prop(0).resize((34, 34), Image.NEAREST)
     poster.alpha_composite(prop, (x, 150))
-hero = draw_hero("penjaga", 8).resize((104, 88), Image.NEAREST)
+hero = rim_light(draw_hero("penjaga", 8), _blend(AMBER, CREAM, 0.55)).resize((104, 88), Image.NEAREST)
 d.ellipse([140, 184, 220, 208], fill=AMBER[:3] + (40,))          # cahaya tanah
 poster.alpha_composite(hero, (128, 118))
 for kind, x, y in [("shade", 52, 168), ("charger", 268, 172), ("sprinter", 312, 188)]:
-    poster.alpha_composite(draw_enemy(kind, 1).resize((52, 44), Image.NEAREST), (x, y))
+    poster.alpha_composite(rim_light(draw_enemy(kind, 1), ENEMY_RIM).resize((52, 44), Image.NEAREST), (x, y))
 for x, y in [(70, 40), (150, 26), (210, 58), (96, 84), (250, 110)]:
     star4(d, x, y, 5, GOLD)
 save(up(poster.convert("RGBA"), 4), "title-poster.jpg")           # 1600x900

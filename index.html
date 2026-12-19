@@ -755,14 +755,14 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets-own/title-poster.jpg?v=16") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=17") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets-own/title-poster.jpg?v=16") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets-own/title-poster.jpg?v=17") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -1111,7 +1111,7 @@
     clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
       calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
     background-image:linear-gradient(rgba(13,11,38,.88),rgba(13,11,38,.94)),
-      url(assets-own/tekstur-reruntuhan-lentera.webp?v=16);
+      url(assets-own/tekstur-reruntuhan-lentera.webp?v=17);
     background-size:auto,340px 340px;
     box-shadow:inset 0 0 0 2px rgba(255,209,102,.34),inset 0 3px 0 rgba(255,183,3,.55),
       inset 0 -3px 0 rgba(255,93,115,.28),0 14px 34px rgba(0,0,0,.5)}
@@ -1136,10 +1136,10 @@
   .hudIc{display:inline-block;width:20px;height:20px;vertical-align:-5px}
   .hudIc .artIc{width:20px;height:20px}
   /* Analog: cakram lentera dengan ikon dash ilustrasi di tengah */
-  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=16);
+  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=17);
     background-size:400% 300%;background-position:66.6% 50%;
     box-shadow:inset 0 0 0 3px rgba(255,209,102,.55),0 8px 22px rgba(0,0,0,.55)}
-  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=16);background-size:400% 400%;
+  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=17);background-size:400% 400%;
     background-position:0% 33.3%}
   #joyKnob,#aimKnob{box-shadow:inset 0 0 0 2px var(--skinGlow),0 4px 14px rgba(0,0,0,.6)}
   #specialBtn,#dashBtn{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
@@ -1282,7 +1282,7 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.90) 0%,rgba(8,6,28,.64) 38%,rgba(8,6,28,.10) 62%,rgba(8,6,28,.20) 100%),
       linear-gradient(180deg,rgba(8,6,28,.30),transparent 34%,transparent 66%,rgba(5,4,18,.74)),
-      url("assets-own/title-poster.jpg?v=16") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=17") center/cover no-repeat}
   #adrenWrap,#buildTray,.previewBox{border:none!important;
     background:linear-gradient(165deg,rgba(45,36,104,.72),rgba(20,17,52,.82));
     border-radius:14px;box-shadow:0 8px 24px rgba(5,3,24,.35)}
@@ -1518,6 +1518,41 @@
   .mapFooter{display:flex;align-items:center;gap:10px}
   .selectedMapLabel{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #startRunBtn{flex:0 0 auto}
+
+  /* ===== v17: customize pool, feel mobile, target sentuh ===== */
+  .poolInfo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:2px 0 8px;padding:8px 14px;border-radius:14px;text-align:left;
+    background:linear-gradient(90deg,rgba(91,61,240,.5),rgba(255,183,3,.16));
+    color:#fff3d6;font-weight:950;font-size:13.5px}
+  .poolInfo small{color:#ffd166;font-weight:850}
+  .collCard.banned{opacity:.52;filter:grayscale(.65)}
+  .poolToggle{pointer-events:auto;cursor:pointer;margin-top:8px;min-height:44px;min-width:44px;
+    padding:8px 14px;border-radius:999px;border:2px solid rgba(255,209,102,.65);
+    background:rgba(23,20,58,.85);color:#ffd166;font-family:var(--font);font-weight:950;font-size:12px}
+  .poolToggle.on{background:linear-gradient(165deg,rgba(255,93,115,.92),rgba(255,122,60,.88));
+    color:#fff3d6;border-color:#ff8fa0}
+  .poolToggle:disabled{opacity:.55;cursor:default}
+  .poolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+  .poolChip{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left;
+    min-height:48px;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,243,214,.28);
+    background:rgba(13,11,38,.66);color:#fff3d6;font-family:var(--font);font-weight:850;font-size:12px}
+  .poolChip .artIc{width:30px;height:30px;flex:0 0 30px}
+  .poolChip small{display:block;color:#aaa0e8;font-weight:750;font-size:10.5px}
+  .poolChip.banned{opacity:.52;filter:grayscale(.65);border-color:rgba(255,143,160,.7)}
+  .poolChip.banned small{color:#ff8fa0}
+  .poolChip:disabled{cursor:default}
+  .poolHint{color:#cfc7ff;font-size:12px;font-weight:750;margin:0 0 8px;text-align:left}
+  #choices.arming .choice{pointer-events:none;filter:saturate(.55) brightness(.82)}
+  #rngTools.arming .rngBtn{pointer-events:none;opacity:.55}
+  .hubTab,.poseBtn,.rngBtn,.modeBtn,.riskBtn,.toggle{min-height:44px!important}
+  .attrBtns button{width:44px!important;height:44px!important}
+  #tutSkip{width:44px;height:44px}
+  #settings .toggle,#settings .setrow select{min-height:44px}
+  .accHead{min-height:44px}
+  @media (max-height:430px){
+    .poolGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+    .poolInfo{font-size:12.5px;padding:6px 10px}
+  }
   .previewStats span{white-space:nowrap}
   @media (max-height:430px){
     #endscreen .card{max-height:97dvh;overflow-y:auto;padding:12px 18px}
@@ -1706,13 +1741,13 @@
         </nav>
         </section>
       <section class="titleArt" aria-hidden="true">
-      <img class="keyart" src="assets-own/title-poster.jpg?v=16" alt="Key art Lentera Bintang" width="1600" height="900">
+      <img class="keyart" src="assets-own/title-poster.jpg?v=17" alt="Key art Lentera Bintang" width="1600" height="900">
       </section>
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
       <div id="nextGoal" role="status"></div>
-      <div class="titleMeta"><span class="versionchip">v16</span></div>
+      <div class="titleMeta"><span class="versionchip">v17</span></div>
     </footer>
   </div>
 
@@ -1720,7 +1755,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v16</div></div>
+      <div class="versionchip">v17</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Portrait dan sprite karakter"></div>
@@ -1735,6 +1770,7 @@
           <section class="setupSection"><button type="button" class="accHead"><span>Senjata</span><b class="accSum" id="sumWeapon"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="weaponOpts"></div></div></section>
           <section class="setupSection"><button type="button" class="accHead"><span>Jubah</span><b class="accSum" id="sumSkin"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="skinOpts"></div></div></section>
           <section class="setupSection"><button type="button" class="accHead"><span>Pendamping</span><b class="accSum" id="sumComp"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="compOpts"></div></div></section>
+          <section class="setupSection"><button type="button" class="accHead"><span>Pool Level-Up</span><b class="accSum" id="sumPool"></b><i>▾</i></button><div class="accBody"><p class="poolHint" id="poolHintSetup"></p><div class="poolGrid" id="poolOpts"></div></div></section>
         </div>
       </div>
       <div class="setupActions">
@@ -1750,7 +1786,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v16</div></div>
+      <div class="versionchip">v17</div></div>
       <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="riskRow" id="riskRow" aria-label="Modifier risiko sukarela"></div><div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
@@ -1803,7 +1839,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v16</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v17</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <div class="previewArt" id="sheetPly" role="img" aria-label="Portrait dan sprite character sheet"></div>
@@ -1836,6 +1872,7 @@
       <div class="setrow"><label>SFX</label><input type="range" id="setSfx" min="0" max="100"></div>
       <div class="setrow"><label>Guncangan</label><button class="toggle" id="setShake"></button></div>
       <div class="setrow"><label>Angka Damage</label><button class="toggle" id="setDmgNum" aria-label="Angka damage"></button></div>
+      <div class="setrow"><label>Getar (Haptic)</label><button class="toggle" id="setHaptic" aria-label="Getar haptic"></button></div>
       <div class="setrow"><label>Efek (VFX)</label>
         <select id="setParticles"><option value="low">Rendah</option><option value="medium">Sedang</option><option value="high">Tinggi</option></select></div>
       <div class="setrow"><label>Joystick</label>
@@ -1844,13 +1881,13 @@
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v16</span></div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v17</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v16</span></div>
+      <div class="brandline"><span class="versionchip">v17</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -1885,7 +1922,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v16</span></div>
+      <div class="brandline"><span class="versionchip">v17</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -1895,6 +1932,7 @@
         <button class="hubTab" data-tab="frag">Fragmen</button>
         <button class="hubTab" data-tab="ach">Pencapaian</button>
       </div>
+      <div class="poolInfo" id="poolInfo" style="display:none"></div>
       <div class="collGrid" id="collGrid"></div>
       </div>
   </div>
@@ -2014,7 +2052,7 @@ const fmt = s => Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 /* v16: save divalidasi penuh (sanitizeMeta di bawah, setelah data game
    terdefinisi). Save korup di-backup sebelum ditimpa; save lama sehat
    hanya bertambah field, progres tidak hilang. */
-const SAVE_VERSION=16;
+const SAVE_VERSION=17;
 const numClamp=(v,def,min,max)=>{
   const n=typeof v==="number"?v:(typeof v==="string"&&v.trim()!==""?Number(v):NaN);
   return Number.isFinite(n)?clamp(Math.floor(n),min,max):def; };
@@ -2048,6 +2086,7 @@ function sanitizeSettings(raw){
     display:pick(r.display,["fullscreen","windowed"],"fullscreen"),
     aimStick:r.aimStick!==false,          // v8.1: default ON
     dmgNumbers:r.dmgNumbers!==false,      // v14: default ON
+    haptic:r.haptic!==false,              // v17: getar ringan, default ON
     muted:r.muted===true};                // v16: mute tersimpan
 }
 const Settings=sanitizeSettings(_settingsParsed.value||{});
@@ -2081,6 +2120,20 @@ Meta.companions=Object.assign({},Meta.companions||{});
 Meta.setup.risks=Object.assign({rapat:false,cepat:false,slot:false},Meta.setup.risks||{});
 Meta.setup.companion=["none","kunang","magnet","bintang"].includes(Meta.setup.companion)
   ?Meta.setup.companion:"none";
+Meta.poolBan=Object.assign({},Meta.poolBan||{}); // v17: skill dinonaktifkan dari pool (maks 4)
+/* v17: haptic ringan — navigator.vibrate, bisa dimatikan di Pengaturan,
+   di-throttle agar kerumunan tidak membuat HP bergetar terus. */
+let _hapticAt=0;
+function hapticBuzz(pattern){
+  if(!Settings.haptic||!navigator.vibrate) return false;
+  /* Chrome memblokir + mencatat error vibrate sebelum tap pertama */
+  if(navigator.userActivation&&!navigator.userActivation.hasBeenActive) return false;
+  const now=performance.now();
+  if(now-_hapticAt<90) return false;
+  _hapticAt=now;
+  try{ return navigator.vibrate(pattern); }catch(e){ return false; }
+}
+window.hapticBuzz=hapticBuzz;
 const FRAGMENTS=[
  {id:"frag-padang-1",map:"padang",name:"Kaca Fajar",ic:"◆"},
  {id:"frag-padang-2",map:"padang",name:"Sumbu Konstelasi",ic:"✦"},
@@ -2271,12 +2324,12 @@ const CHAR_KITS={
    fireMul:1,projSpeed:640,range:560,spread:.14},
  tabib:{icon:"bubble",style:"Peracun Rawa Penyembuh",element:"poison",elementName:"Racun",
    attack:"Spora racun lambat yang menempel: musuh keracunan menerima damage per detik dan melambat.",
-   skill:"Spora Menular — racun menumpuk sampai 3 lapis pada musuh yang sama.",
+   skill:"Spora Menular — racun menumpuk 3 lapis (5 lapis + lebih pekat ke elite/boss).",
    passive:"Napas Rawa: regenerasi kecil dan magnet permata lebih jauh.",
    dash:"Dash Kabut Obat: memulihkan nyawa dan menyebar racun ke musuh sekitar.",
    strength:"Tahan lama, kerumunan meleleh perlahan, sulit mati.",
-   weakness:"Damage langsung kecil; boss butuh waktu lama untuk tumbang.",
-   short:["Spora racun menumpuk 3 lapis + slow.","Wabah Rawa: TABUR → MELEDAK → MENULAR.","Kabut obat: heal + racun sekitar."],
+   weakness:"Damage langsung kecil; boss tumbang oleh racun yang menumpuk.",
+   short:["Spora racun menumpuk 3 lapis (5 ke elite/boss) + slow.","Wabah Rawa: TABUR → MELEDAK → MENULAR.","Kabut obat: heal + racun sekitar."],
    special:{name:"Wabah Rawa",phases:["TABUR","MELEDAK","MENULAR"]},
    fireMul:1.12,projSpeed:520,range:520,spread:.1},
  pemburu:{icon:"moon",style:"Pemburu Sabit Kritikal",element:"shadow",elementName:"Bayangan",
@@ -2301,11 +2354,11 @@ const CHAR_KITS={
    fireMul:1.28,projSpeed:560,range:540,spread:.12},
  penyanyi:{icon:"wave",style:"Penyanyi Gelombang Aurora",element:"frost",elementName:"Beku",
    attack:"Gelombang aurora tiga arah yang mendorong musuh mundur dan memperlambatnya.",
-   skill:"Refrain Aurora — gelombang berkala dari tubuhmu mendorong kerumunan.",
+   skill:"Refrain Aurora — gelombang berkala; ke elite/boss menumpuk Resonansi (+6% damage/lapis, maks 5).",
    passive:"Suara Menenangkan: regenerasi dan kecepatan gerak bonus.",
    dash:"Dash Gelombang Suara: ledakan dorong besar ke segala arah.",
    strength:"Kontrol kerumunan terbaik; ruang gerak selalu terbuka.",
-   weakness:"Damage per target rendah; elite dan boss lama matinya.",
+   weakness:"Damage per target rendah; butuh Resonansi menumpuk untuk boss.",
    short:["Gelombang aurora 3 arah, dorong + beku.","Refrain Aurora: NADA I → II → III.","Ledakan dorong ke segala arah."],
    special:{name:"Refrain Aurora",phases:["NADA I","NADA II","NADA III"]},
    fireMul:1.05,projSpeed:580,range:500,spread:.3},
@@ -2346,7 +2399,7 @@ function baseStats(){
     kit:c.id,element:kit.element,projSpeed:kit.projSpeed,range:kit.range,spread:kit.spread,
     orbitRadius:c.id==="arsitek"?118:92,orbitDmg:c.id==="arsitek"?1.45:1,
     orbit:(w.orbit||0)+(c.orbit||0)+(sk==="orbit"?1:0),nova:(sk==="nova"?1:0)+(w.nova||0),
-    magnet:185+Meta.perks.magnet*45+(c.magnet||0)+a.mag*28+fb.magnet,dashCd:2200,
+    magnet:213+Meta.perks.magnet*45+(0) /* v17 magnet dasar 185->213 (+15%) */+(c.magnet||0)+a.mag*28+fb.magnet,dashCd:2200,
     crit:(sk==="crit"?.18:.05)+(w.crit||0)+(c.id==="pemburu"?.14:0)+(Meta.perks.crit||0)*.02,
     regen:(c.regen||0)+(c.id==="tabib"?.5:0)+(Meta.perks.regen||0)*.25,thorns:c.id==="ksatria"?10:0,
     lifesteal:0,chain:0,frost:c.id==="penyanyi"?1:0,exec:0,
@@ -2465,6 +2518,8 @@ function syncSettingsUI(){
     as.classList.toggle("on",Settings.aimStick); }
   const dn=$("setDmgNum"); if(dn){ dn.textContent=Settings.dmgNumbers?"NYALA":"MATI";
     dn.classList.toggle("on",Settings.dmgNumbers); }
+  const hp=$("setHaptic"); if(hp){ hp.textContent=Settings.haptic?"NYALA":"MATI";
+    hp.classList.toggle("on",Settings.haptic); }
   applyAimMode();
   $("setDisplay").value=Settings.display;
   const mb=$("muteBtn"); if(mb){ mb.textContent=Snd.muted?"MATI":"NYALA"; mb.classList.toggle("on",!Snd.muted); }
@@ -2545,6 +2600,7 @@ function syncSetupUI(){
     $("sumAttr").textContent=attrTotal+"/5"; $("sumWeapon").textContent=w.name;
     $("sumSkin").textContent=sk.name;
     if($("sumComp")) $("sumComp").textContent=currentCompanion()?currentCompanion().name:"Tanpa"; }
+  renderPoolSetup();
   const stF=baseStats(), biF=bondInfo(c.id);
   if($("previewStats")){ /* v16: chip senjata/jubah redundan dibuang (sudah di
       accordion + visualTags) supaya stat tidak ellipsis; baris bonus fragmen */
@@ -2561,7 +2617,9 @@ function syncSetupUI(){
   const fill=(id,items,kind)=>{
     const box=$(id); box.innerHTML="";
     items.forEach(u=>box.appendChild(optButton(u,Meta.equipped[kind]===u.id,!Meta.collection[u.id],()=>{
-      Meta.equipped[kind]=u.id; saveMeta(); syncSetupUI(); syncCharacterUI();
+      Meta.equipped[kind]=u.id;
+      if(kind==="character") unbanSignatureFor(u.id); // v17 jalur Terbangun selalu terbuka
+      saveMeta(); syncSetupUI(); syncCharacterUI();
       if(window.LB) window.LB.applySkin();
       if(window.updatePlyPreview) window.updatePlyPreview();
       Snd.level();
@@ -2645,7 +2703,7 @@ function syncMapUI(){
     const b=document.createElement("button");
     b.className="mapCard"+(Meta.setup.map===m.id?" sel":"");
     b.title=m.desc+" "+m.foes;
-    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=16);background-size:cover;background-position:center"></div>
+    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=17);background-size:cover;background-position:center"></div>
       <div class="mapBody"><h3>${m.name}</h3>
       <div class="mapMeta"><span>◷ ${fmt(m.dur)}</span><span>${m.diff}</span><span>${{padang:"Seimbang",rawa:"XP +25% · cepat +10%",reruntuhan:"DMG +15% · HP +22%"}[m.id]}</span><span class="bossChip">${m.boss.replace("Boss: ","◆ ")}</span></div></div>`;
     b.onclick=()=>{ Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
@@ -2837,7 +2895,7 @@ function artIcon(id){
     const i=ART_ICON_ORDER[cat].indexOf(id); if(i<0) continue;
     const [file,cols,rows]=ART_SHEETS[cat];
     const idx=cat==="ultimate"?i+6:i, c=idx%cols, r=Math.floor(idx/cols);
-    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=16);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
+    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=17);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
   }
   if(id==="fallback-heal") return artIcon("hp");
   if(id==="fallback-star") return artIcon("nova");
@@ -2845,16 +2903,16 @@ function artIcon(id){
 }
 const HERO_ORDER=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria"];
 function portraitArt(heroId,cls="optPortrait"){
-  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=16);background-size:400% 300%;background-position:0% 0%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=17);background-size:400% 300%;background-position:0% 0%"></span>`;
 }
 /* v10.1: ikon Slot Gerhana khusus (api,es,petir,racun,lentera,mata bulan,bintang wild) */
 function slotArt(idx){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=16);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
+  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=17);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
 }
 function propArt(idx,cls="artIc"){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=16);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=17);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
 }
 function unlockIcon(u){
   if(u.kind==="character") return portraitArt(u.id);
@@ -2880,8 +2938,8 @@ function updateArtPreview(){
   const paint=(el,heroId,row)=>{
     if(!el) return;
     const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
-    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=16);background-position:${c*50}% ${r*100}%"></span>`+
-      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=16);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
+    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=17);background-position:${c*50}% ${r*100}%"></span>`+
+      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=17);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
   };
   paint($("plyPreview"),Meta.equipped.character,0);
   paint($("sheetPly"),hero,sheetPoseRow);
@@ -3134,6 +3192,17 @@ function sanitizeMetaDetailed(raw){
       eq.weapon=collection.pedang?"pedang":"lentera"; fixed=true; }
     out.equipped=eq; }
 
+  /* v17 poolBan: whitelist skill, maks 4, signature hero terpasang
+     (satu-satunya jalur Terbangun) tidak boleh dinonaktifkan */
+  { const rawBan=(r.poolBan&&typeof r.poolBan==="object"&&!Array.isArray(r.poolBan))?r.poolBan:null;
+    if(r.poolBan!==undefined&&!rawBan) fixed=true;
+    const ban={}; let banN=0;
+    if(rawBan) for(const [k,v] of Object.entries(rawBan)){
+      if(v===true&&upgradeById(k)&&banN<4&&k!==SIGNATURE_SKILL[out.equipped.character]){
+        ban[k]=true; banN++; }
+      else fixed=true; }
+    out.poolBan=ban; }
+
   intMap("ranks",UNLOCKS.filter(u=>u.kind==="character").map(u=>u.id),0,99);
   boolMap("seenSkills",UPGRADES.map(u=>u.id));
   boolMap("seenCombines",COMBINES.map(c=>c.id));
@@ -3238,9 +3307,13 @@ window.sanitizeMeta=sanitizeMeta; window.sanitizeSettings=sanitizeSettings;
 
 /* ================= v16: crit overflow + Super Pasif =================
    Kritikal di atas 100%: kelebihan jadi +damage, 0,5% per 1% kelebihan
-   (crit 120% -> selalu kritikal + damage +10%). */
+   (crit 120% -> selalu kritikal + damage +10%).
+   v17: diminishing + cap — kelebihan di atas 30% hanya 0,15% per 1%,
+   bonus maks +30% (crit 150%=+15%, 200%=+22,5%, 250%+=+30%) agar
+   snowball kritikal Pemburu/Ksatria tidak meledak tanpa batas. */
 function critOverflowMul(chance){
-  return 1+Math.max(0,(Number(chance)||0)-1)*0.5; }
+  const ex=Math.max(0,(Number(chance)||0)-1);
+  return 1+Math.min(0.30,Math.min(ex,0.3)*0.5+Math.max(0,ex-0.3)*0.15); }
 function critRoll(chance){
   const c=Number(chance)||0;
   const crit=Math.random()<Math.min(1,Math.max(0,c));
@@ -3259,25 +3332,87 @@ const SUPER_PASSIVE_APPLY={
   leech:s=>{s.lifesteal+=0.3;}, exec:s=>{s.exec+=0.5;},
 };
 
+/* ================= v17: customize pool level-up =================
+   Pemain menonaktifkan maks 4 skill aktif/pasif dari pool level-up
+   (tersimpan di Meta.poolBan). Signature hero yang sedang dipakai tidak
+   bisa dinonaktifkan: itu satu-satunya jalur Terbangun hero tersebut.
+   Mengganti hero otomatis mengaktifkan lagi signature hero baru. */
+const POOL_BAN_MAX=4;
+const poolBanCount=()=>Object.keys(Meta.poolBan||{}).length;
+const isPoolBanned=id=>!!(Meta.poolBan&&Meta.poolBan[id]);
+function togglePoolBan(id){
+  const u=upgradeById(id);
+  if(!u) return {ok:false,reason:"Skill tidak dikenal"};
+  if(isPoolBanned(id)){ delete Meta.poolBan[id]; saveMeta();
+    return {ok:true,banned:false}; }
+  if(id===SIGNATURE_SKILL[Meta.equipped.character])
+    return {ok:false,reason:"Skill khas hero ini — satu-satunya jalur Terbangun, tidak bisa dinonaktifkan"};
+  if(poolBanCount()>=POOL_BAN_MAX)
+    return {ok:false,reason:"Maks "+POOL_BAN_MAX+" skill dinonaktifkan — aktifkan satu dulu"};
+  Meta.poolBan[id]=true; saveMeta();
+  return {ok:true,banned:true};
+}
+function unbanSignatureFor(heroId){
+  const sig=SIGNATURE_SKILL[heroId];
+  if(sig&&isPoolBanned(sig)){ delete Meta.poolBan[sig]; return true; }
+  return false;
+}
+window.togglePoolBan=togglePoolBan; window.poolBanCount=poolBanCount;
+function poolToggleClick(id,rerender){
+  const r=togglePoolBan(id);
+  if(!r.ok){ Snd.denied(); showToast("⊘ "+r.reason); return false; }
+  Snd.gem(r.banned?2:4);
+  const u=upgradeById(id);
+  showToast(r.banned?`⊘ <b>${u.name}</b> nonaktif dari pool (${poolBanCount()}/${POOL_BAN_MAX})`
+                    :`✦ <b>${u.name}</b> aktif lagi di pool`);
+  if(rerender) rerender();
+  return true;
+}
+/* chip toggle pool di Setup: semua skill, status terbaca sekilas */
+function renderPoolSetup(){
+  const box=$("poolOpts"); if(!box) return;
+  const hero=Meta.equipped.character, sig=SIGNATURE_SKILL[hero];
+  if($("sumPool")) $("sumPool").textContent=poolBanCount()?("−"+poolBanCount()+"/"+POOL_BAN_MAX+" nonaktif"):"Semua aktif";
+  if($("poolHintSetup")) $("poolHintSetup").textContent=
+    "Ketuk untuk menonaktifkan maks "+POOL_BAN_MAX+" skill dari pilihan level-up. "+
+    "Skill khas "+equippedUnlock("character").name+" tidak bisa dinonaktifkan (jalur Terbangun).";
+  box.innerHTML="";
+  UPGRADES.forEach(u=>{
+    const banned=isPoolBanned(u.id), isSig=u.id===sig;
+    const d=displayFor(u,hero);
+    const b=document.createElement("button"); b.type="button";
+    b.className="poolChip"+(banned?" banned":"");
+    b.dataset.poolId=u.id;
+    b.setAttribute("aria-pressed",banned?"true":"false");
+    b.disabled=isSig;
+    b.innerHTML=`${artIcon(u.id)}<span>${d.name}<small>${
+      isSig?"KHAS · jalur Terbangun":banned?"NONAKTIF dari pool":
+      (u.kind==="active"?"Aktif":"Pasif")+(u.exclusive?" · khas "+unlockById(u.exclusive).name:"")+" · ketuk: nonaktifkan"
+    }</small></span>`;
+    b.onclick=()=>poolToggleClick(u.id,()=>{ renderPoolSetup(); });
+    box.appendChild(b);
+  });
+}
+
 /* ================= SCENE ================= */
 class Play extends Phaser.Scene{
   constructor(){ super("play"); }
   preload(){
     // v9: sheet art mini pixel (WebP) — hero 4x3, musuh/boss 4 frame, props, tekstur
-    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=16",{frameWidth:208,frameHeight:176}));
+    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=17",{frameWidth:208,frameHeight:176}));
     ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade"]
-      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=16",{frameWidth:208,frameHeight:176}));
-    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=16",{frameWidth:232,frameHeight:200});
+      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=17",{frameWidth:208,frameHeight:176}));
+    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=17",{frameWidth:232,frameHeight:200});
     ["padang","rawa","reruntuhan"].forEach(m=>{
-      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=16",{frameWidth:272,frameHeight:240});
-      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=16");
+      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=17",{frameWidth:272,frameHeight:240});
+      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=17");
     });
-    this.load.spritesheet("props","assets-own/props.webp?v=16",{frameWidth:256,frameHeight:256});
+    this.load.spritesheet("props","assets-own/props.webp?v=17",{frameWidth:256,frameHeight:256});
     // v10: ikon ilustrasi dipakai juga sebagai proyektil/VFX arena
-    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=16",{frameWidth:128,frameHeight:128});
-    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=16",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=17",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=17",{frameWidth:128,frameHeight:128});
     // v10.1: sprite proyektil/VFX asli 4x3 hadap kanan
-    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=16",{frameWidth:192,frameHeight:144});
+    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=17",{frameWidth:192,frameHeight:144});
     this.load.on("loaderror",f=>{ window.__artLoadError=(window.__artLoadError||[]).concat(f.key); });
   }
   makeArtAnims(){
@@ -4121,11 +4256,16 @@ class Play extends Phaser.Scene{
         spr._depthY=spr.y; spr.setDepth(spr.y+off); } };
     put(this.player,20); put(this.glow,8); put(this.arrow,60);
     if(this.player&&this.playerShadow){
-      this.playerShadow.setPosition(this.player.x,this.player.y+6).setDepth(this.player.y+6);
+      const psq=this._pSquash||0;
+      this.playerShadow.setPosition(this.player.x,this.player.y+6).setDepth(this.player.y+6)
+        .setScale(1.15*(1-psq*1.6),0.5*(1-psq*0.8)).setAlpha(.62+psq*1.4);
       if(this.groundLight) this.groundLight.setPosition(this.player.x,this.player.y+12)
         .setDepth(this.player.y+2).setAlpha(.42+.1*Math.sin((this.animT||0)*2.4)); }
     (this.enemies||[]).forEach(e=>{ put(e.spr,18);
-      if(e.shadow) e.shadow.setPosition(e.spr.x,e.spr.y+4).setDepth(e.spr.y+2);
+      if(e.shadow){ const esq=e._squash||0, eb=e.baseScale||.55;
+        e.shadow.setPosition(e.spr.x,e.spr.y+4).setDepth(e.spr.y+2)
+          .setScale(eb*1.05*(1-esq*1.5),eb*.46*(1-esq*.7))
+          .setAlpha(.55+esq*1.2); }
       if(e.marker) e.marker.setPosition(e.spr.x,e.spr.y+6).setDepth(e.spr.y+3)
         .setAlpha(.62+.28*Math.sin((this.animT||0)*4+e.wob)); });
     (this.gems||[]).forEach(g=>put(g.spr,4));
@@ -4141,7 +4281,8 @@ class Play extends Phaser.Scene{
     (this.gems||[]).forEach(g=>g.spr.destroy());
     (this.orbiters||[]).forEach(o=>o.destroy());
     (this.ebullets||[]).forEach(b=>b.spr.destroy());
-    (this.hazards||[]).forEach(h=>h.spr.destroy());
+    (this.hazards||[]).forEach(h=>{ h.spr.destroy();
+      if(h.ring)h.ring.destroy(); if(h.cross)h.cross.destroy(); });
     this.enemies=[]; this.bullets=[]; this.gems=[]; this.orbiters=[]; this.ebullets=[]; this.hazards=[];
     this.map=currentMap(); RUN_TIME=this.map.dur; BOSS_AT=RUN_TIME-30;
     this.runMode=Meta.setup.mode||"normal";           // v13 mode
@@ -5040,13 +5181,40 @@ class Play extends Phaser.Scene{
     }
   }
   telegraphFx(e){
-    const p=this.player, dx=p.x-e.spr.x, dy=p.y-e.spr.y, d=Math.hypot(dx,dy)||1;
-    const len=e.type==="boss"?560:430, wdt=e.type==="boss"?118:72;
+    /* v17 telegraph bentuk berbeda per tipe — terbaca dari BENTUK saja,
+       bukan warna saja: charger = garis jalur + chevron arah,
+       boss = cincin ganda + takik radial, spitter = lingkaran + silang
+       (di logika spit). */
+    const p=this.player, dx=p.x-e.spr.x, dy=p.y-e.spr.y;
     const g=this.add.graphics().setDepth(58); // v14 telegraph di atas efek/sprite
-    g.fillStyle(0xff5d73,.22).fillRect(0,-wdt/2,len,wdt);
-    g.lineStyle(3,0xffd166,.9).strokeRect(0,-wdt/2,len,wdt);
-    g.lineStyle(2,0xff5d73,.95).lineBetween(0,0,len,0);
-    g.setPosition(e.spr.x,e.spr.y).setRotation(Math.atan2(dy,dx));
+    if(e.type==="boss"){
+      const R=e.r+64;
+      g.lineStyle(7,0xff5d73,.95).strokeCircle(0,0,R);
+      g.lineStyle(3,0xffd166,.95).strokeCircle(0,0,R*0.72);
+      g.lineStyle(3,0xfff3d6,.8).strokeCircle(0,0,R*1.18);
+      for(let i=0;i<8;i++){ const a=i/8*Math.PI*2;
+        g.lineStyle(6,0xffd166,.95)
+         .lineBetween(Math.cos(a)*R*0.86,Math.sin(a)*R*0.86,
+                      Math.cos(a)*R*1.12,Math.sin(a)*R*1.12); }
+      /* takik arah charge: segitiga besar menunjuk pemain */
+      const a=Math.atan2(dy,dx);
+      g.fillStyle(0xffd166,.95).fillTriangle(
+        Math.cos(a)*(R+44),Math.sin(a)*(R+44),
+        Math.cos(a+2.6)*(R+6),Math.sin(a+2.6)*(R+6),
+        Math.cos(a-2.6)*(R+6),Math.sin(a-2.6)*(R+6));
+      g.setPosition(e.spr.x,e.spr.y);
+      this.tweens.add({targets:g,scaleX:1.07,scaleY:1.07,duration:280,yoyo:true,repeat:1});
+    }else{
+      const len=430, wdt=72;
+      g.fillStyle(0xff5d73,.22).fillRect(0,-wdt/2,len,wdt);
+      g.lineStyle(3,0xffd166,.9).strokeRect(0,-wdt/2,len,wdt);
+      g.lineStyle(2,0xff5d73,.95).lineBetween(0,0,len,0);
+      /* chevron >>> sepanjang jalur: arah charge terbaca tanpa warna */
+      g.lineStyle(6,0xfff3d6,.92);
+      for(let x=64;x<len-30;x+=72){
+        g.lineBetween(x,-20,x+26,0); g.lineBetween(x+26,0,x,20); }
+      g.setPosition(e.spr.x,e.spr.y).setRotation(Math.atan2(dy,dx));
+    }
     g.setAlpha(0); this.tweens.add({targets:g,alpha:1,duration:140});
     if(e.teleFx) e.teleFx.destroy();
     e.teleFx=g;
@@ -5135,23 +5303,51 @@ class Play extends Phaser.Scene{
   }
   applyElement(e,element,dmg){
     if(!e||e.hp<=0) return;
-    if(element==="poison"){ e.poisonT=3.2; e.poisonStacks=Math.min(3,(e.poisonStacks||0)+1);
-      e.poisonDps=Math.max(e.poisonDps||0,dmg*.34)*1; e.spr.setTint(0xbff5d8); }
+    if(element==="poison"){ const big=e.elite||e.type==="boss";
+      e.poisonT=3.2;
+      /* v17: racun Tabib menumpuk lebih dalam ke elite/boss (5 lapis,
+         dps/lapis x1,3) — DoT menembus perisai DPS soft-cap boss */
+      e.poisonStacks=Math.min(big?5:3,(e.poisonStacks||0)+1);
+      e.poisonDps=Math.max(e.poisonDps||0,dmg*.34*(big?1.3:1)); e.spr.setTint(0xbff5d8); }
     else if(element==="frost"){ e.slowT=Math.max(e.slowT||0,1.5); e.spr.setTint(0xbffcf2); }
     else if(element==="fire"){ e.burnT=2.4; e.burnDps=Math.max(e.burnDps||0,dmg*.3); }
     else if(element==="shadow"){ e.markT=2.5; }
   }
-  dmgNumber(x,y,txt,color,crit=false){
+  dmgNumber(x,y,txt,color,crit=false,enemy=null){
     const heal=String(txt).includes("♥");
     if(!Settings.dmgNumbers&&!heal) return;      // v14 toggle angka damage
     if(!heal&&!crit&&typeof txt==="number"&&txt<3) return; // DoT kecil tidak spam
+    /* v17: angka damage ditumpuk per musuh — hit beruntun dalam 0,35 dtk
+       menjumlah ke satu angka yang membesar, bukan spam angka kecil */
+    const now=performance.now();
+    if(enemy&&typeof txt==="number"&&enemy._dnText&&enemy._dnText.active&&
+       now<(enemy._dnUntil||0)){
+      const t=enemy._dnText;
+      enemy._dnTotal=(enemy._dnTotal||0)+txt;
+      enemy._dnUntil=now+350;
+      const big=crit||enemy._dnCrit; enemy._dnCrit=big;
+      this.tweens.killTweensOf(t);
+      t.setPosition(enemy.spr.x,enemy.spr.y-enemy.r-14)
+        .setText(big?enemy._dnTotal+"!":enemy._dnTotal)
+        .setColor(big?"#ffd166":"#fff6e3").setFontSize(big?30:21)
+        .setAlpha(1).setScale(1.28);
+      this.tweens.add({targets:t,scaleX:big?1.18:1,scaleY:big?1.18:1,
+        duration:140,ease:"Back.easeOut"});
+      this.tweens.add({targets:t,y:t.y-46,alpha:0,duration:620,delay:180,
+        ease:"Cubic.easeOut",onComplete:()=>{ t.setVisible(false).setActive(false);
+          if(enemy._dnText===t){ enemy._dnText=null; enemy._dnTotal=0; enemy._dnCrit=false; }
+          this._dnCount--; if(this._dnPool.length<26) this._dnPool.push(t); else t.destroy(); }});
+      return;
+    }
     const cap=crit?22:15;
     if((this._dnCount||0)>=cap) return; this._dnCount=(this._dnCount||0)+1;
     if(!this._dnPool) this._dnPool=[];
     let t=this._dnPool.pop();
     if(!t) t=this.add.text(x,y,"",{fontFamily:"Segoe UI,system-ui,sans-serif",
       fontStyle:"bold",stroke:"#17143a",strokeThickness:3}).setOrigin(.5);
-    t.setPosition(x+(Math.random()-.5)*16,y).setText(crit?txt+"!":txt)
+    if(enemy&&typeof txt==="number"){
+      enemy._dnText=t; enemy._dnTotal=txt; enemy._dnCrit=!!crit; enemy._dnUntil=now+350; }
+    t.setPosition(enemy?enemy.spr.x:x+(Math.random()-.5)*16,y).setText(crit?txt+"!":txt)
       .setColor(crit?"#ffd166":(color||"#fff6e3"))
       .setFontSize(crit?30:19).setDepth(62).setAlpha(1).setVisible(true).setActive(true)
       .setScale(crit?.55:1);
@@ -5159,6 +5355,7 @@ class Play extends Phaser.Scene{
       duration:crit?150:1,ease:"Back.easeOut"});
     this.tweens.add({targets:t,y:y-(crit?58:44),alpha:0,duration:crit?680:560,
       ease:"Cubic.easeOut",onComplete:()=>{ t.setVisible(false).setActive(false);
+        if(enemy&&enemy._dnText===t){ enemy._dnText=null; enemy._dnTotal=0; enemy._dnCrit=false; }
         this._dnCount--; if(this._dnPool.length<26) this._dnPool.push(t); else t.destroy(); }});
   }
 
@@ -5193,6 +5390,7 @@ class Play extends Phaser.Scene{
     }
   }
   fire(){
+    this._fireSquashUntil=performance.now()+170; // v17 squash tembak tidak ditimpa squash jalan
     const kit=this.stats.kit, range=this.stats.range||560;
     this.player.setScale((this.playerBaseScale||.62)*1.12,(this.playerBaseScale||.62)*0.9); setTimeout(()=>this.player&&this.player.setScale(this.playerBaseScale||.62),90);
     const p=this.player;
@@ -5232,7 +5430,7 @@ class Play extends Phaser.Scene{
         if(e.hp<e.maxHp*.3) dmg*=1+this.stats.exec*.6;
         this.applyElement(e,"fire",dmg);
         const kb=18*(this.stampHas("hentak")?2.4:1);
-        this.hurtEnemy(e,dmg,Math.cos(baseAng)*kb,Math.sin(baseAng)*kb,crit);
+        this.hurtEnemy(e,dmg,Math.cos(baseAng)*kb,Math.sin(baseAng)*kb,crit,"melee");
         this.basicHitFx(e,dmg);
         this.hitFx(e.spr.x,e.spr.y,crit);
       });
@@ -5250,7 +5448,7 @@ class Play extends Phaser.Scene{
           const dmg=this.stats.dmg*1.35*this.basicDmgMul()*
             (this.stats.twinSlash>0?(.35+.25*this.stats.twinSlash):.6);
           this.applyElement(e,"fire",dmg);
-          this.hurtEnemy(e,dmg,Math.cos(baseAng)*12,Math.sin(baseAng)*12);
+          this.hurtEnemy(e,dmg,Math.cos(baseAng)*12,Math.sin(baseAng)*12,false,"melee");
         });
       }
       if(this.stats.fireChain>0&&hitList.length){
@@ -5331,19 +5529,45 @@ class Play extends Phaser.Scene{
     const bs=this.playerBaseScale||1; this.tweens.add({targets:this.player,scaleX:bs*1.07,scaleY:bs*0.94,duration:60,yoyo:true});
   }
 
-  hurtEnemy(e,dmg,kx,ky,crit=false){
+  hurtEnemy(e,dmg,kx,ky,crit=false,src=null){
     if(e.hp<=0) return;
     if(e.markT>0) dmg*=1.25; // tanda bayangan Pemburu
     if(e.type==="warden") dmg*=0.55;
-    if(e.type==="boss"&&this.map&&this.map.id==="reruntuhan"&&e.hp>e.maxHp*0.66) dmg*=0.75; // v14 perisai dilunakkan
+    /* v17 Resonansi Penyanyi: stack refrain/echo di elite/boss menaikkan
+       semua damage Penyanyi ke target itu +6%/lapis (maks 5) */
+    if(this.stats&&this.stats.kit==="penyanyi"&&e.resStacks) dmg*=1+0.06*e.resStacks;
+    /* v17 rem snowball: tebasan melee Ksatria ke elite/boss x0,88
+       (kerumunan tetap penuh — fun tebasan tidak dikurangi) */
+    if(src==="melee"&&(e.elite||e.type==="boss")) dmg*=0.88;
+    if(e.type==="boss"&&this.map&&this.map.id==="reruntuhan"&&e.hp>e.maxHp*0.66) dmg*=0.85; // v17 perisai 0,75->0,85
+    /* v17 Perisai Gerhana (soft-cap DPS): damage masuk ke boss di atas
+       cap=maxHp/9 per detik hanya dihitung x0,15 kelebihannya; elite
+       cap=max(650,maxHp/5). Build snowball tetap lebih cepat, tapi boss
+       tidak lagi tumbang 1-2 detik. Racun DoT menembus cap ini. */
+    if(e.type==="boss"||e.elite){
+      const cap=e.type==="boss"?e.maxHp/9:Math.max(650,e.maxHp/5);
+      const win=Math.floor(this.time||0);
+      if(e._capWin!==win){ e._capWin=win; e._capUsed=0; }
+      const room=Math.max(0,cap-(e._capUsed||0));
+      e._capUsed=(e._capUsed||0)+dmg;
+      if(dmg>room) dmg=room+(dmg-room)*0.15;
+    }
     e.hp-=dmg; e.hitT=0.09;
     e.spr.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     if(e.type!=="boss"){ const imp=13/(e.mass||1);
       e.kvx=(e.kvx||0)+(kx||0)*imp; e.kvy=(e.kvy||0)+(ky||0)*imp; }
-    this.dmgNumber(e.spr.x,e.spr.y-e.r-8,Math.round(dmg),null,crit);
-    if(crit) Snd.critHit(); else Snd.hit();
+    this.dmgNumber(e.spr.x,e.spr.y-e.r-8,Math.round(dmg),null,crit,e);
+    if(crit){ Snd.critHit();
+      if(e.type==="boss"||e.elite||dmg>=120) hapticBuzz(15); } // v17 hit besar
+    else Snd.hit();
     if(e.hp<=0) this.killEnemy(e);
     else if(e===this.boss) this.syncHud();
+  }
+  /* v17: refrain/echo Penyanyi menumpuk Resonansi di elite/boss */
+  addResonance(e){
+    if(!e||!(e.elite||e.type==="boss")) return 0;
+    e.resStacks=Math.min(5,(e.resStacks||0)+1); e.resT=6;
+    return e.resStacks;
   }
 
   killEnemy(e){
@@ -5398,6 +5622,7 @@ class Play extends Phaser.Scene{
     this.shardFx(this.player.x,this.player.y,0xff8fa0,8,230,460);
     this.player.setTint(0xef7a6b).setTintMode(Phaser.TintModes.FILL);
     this.shakeCam(160,0.008); Snd.hurt();
+    if(dmg>=18) hapticBuzz(35); // v17 kena hit besar
     this.burst(this.player.x,this.player.y,0xef7a6b,12);
     this.syncHud();
     if(this.stats.hp<=0){ this.stats.hp=0; this.endGame(false); }
@@ -5465,6 +5690,7 @@ class Play extends Phaser.Scene{
       uf.classList.remove("show"); void uf.offsetWidth; uf.classList.add("show");
       clearTimeout(this._ultT); this._ultT=setTimeout(()=>uf.classList.remove("show"),820); }
     this.ringFx(this.player.x,this.player.y,0xffd166,190,520,.9);
+    hapticBuzz([30,40,30]); // v17 ultimate
     this.showSpecialPhase();
     Snd.ult(); this.syncSpecialHud(); // v16: cue ultimate sendiri
     return true;
@@ -6017,7 +6243,9 @@ class Play extends Phaser.Scene{
         :`Terbangun: Lv ${Math.min(pr.level,pr.needLevel)}/${pr.needLevel} · ${pr.sigName} ${pr.sigLv}/${pr.sigMax}`}`+
       `${this.eclipseForm?" · ☾ <b>"+ECLIPSE_FORMS[this.eclipseForm].name+"</b>":""}`+
       `${this.enhanceCount?" · Enhance rank "+this.enhanceCount:""}</div>`+
-      `<div class="pbRow">${currentMode().name}${this.endless?" · ∞ "+fmt(this.time-this.endlessAt):""} · ♥ Ikatan Lv${bondInfo(s.kit).lv} · ↻${this.rerolls} ✕${this.eliminates} ⚓${this.holdsLeft}</div>`;
+      `<div class="pbRow">${currentMode().name}${this.endless?" · ∞ "+fmt(this.time-this.endlessAt):""} · ♥ Ikatan Lv${bondInfo(s.kit).lv} · ↻${this.rerolls} ✕${this.eliminates} ⚓${this.holdsLeft}</div>`+
+      (poolBanCount()?`<div class="pbRow">⊘ Pool: ${Object.keys(Meta.poolBan).map(id=>displayFor(upgradeById(id),s.kit).name).join(", ")} nonaktif</div>`:"")+
+      `<div class="pbRow">◆ Perisai Gerhana: DPS ke boss di atas cap diredam (kelebihan ×0,15) · racun &amp; Resonansi menembus sebagian</div>`;
   }
 
   levelPool(){
@@ -6025,6 +6253,7 @@ class Play extends Phaser.Scene{
     // eksklusif hanya untuk pemiliknya.
     return UPGRADES.filter(u=>{
       if(!heroAllowed(u,this.stats.kit)) return false;
+      if(isPoolBanned(u.id)&&u.id!==SIGNATURE_SKILL[this.stats.kit]) return false; // v17 customize pool
       if(this.eliminated&&this.eliminated.has(u.id)) return false;
       if((this.upLevels[u.id]||0)>=u.max) return false;
       const owned=(this.upLevels[u.id]||0)>0;
@@ -6079,7 +6308,12 @@ class Play extends Phaser.Scene{
     this.levelPicks=this.drawLevelPicks();
     const lh=$("levelHint"); if(lh) lh.style.display=this.tutorial?"block":"none";
     this.renderLevelChoices();
-    setTimeout(()=>{ if(this.mode==="levelup") showOnlyScreen("levelup"); },420);
+    /* v17: kartu baru bisa dipilih 250ms setelah tampil (anti salah
+       sentuh dari joystick/dash yang masih ditekan) */
+    this.levelReadyAt=performance.now()+420+250;
+    hapticBuzz(25); // v17 level-up terasa di tangan
+    setTimeout(()=>{ if(this.mode==="levelup"){ showOnlyScreen("levelup");
+      this.armLevelCards(); } },420);
     this.syncHud();
   }
   renderLevelChoices(){
@@ -6110,20 +6344,31 @@ class Play extends Phaser.Scene{
     $("elimBtn")?.classList.toggle("armed",!!this.elimArmed);
     $("holdBtn")?.classList.toggle("armed",!!this.holdArmed);
   }
+  armLevelCards(){
+    this.levelReadyAt=performance.now()+250;
+    const token=(this._armToken=(this._armToken||0)+1);
+    $("choices")?.classList.add("arming");
+    $("rngTools")?.classList.add("arming");
+    setTimeout(()=>{ if(this._armToken===token){
+      $("choices")?.classList.remove("arming");
+      $("rngTools")?.classList.remove("arming"); } },255);
+  }
+  levelArming(){ return performance.now()<(this.levelReadyAt||0); }
   tapLevelCard(u){
     if(this.mode!=="levelup") return;
+    if(this.levelArming()) return; // v17 input delay 250ms
     if(this.elimArmed){ this.eliminateCard(u); return; }
     if(this.holdArmed){ this.holdCard(u); return; }
     this.chooseUpgrade(u);
   }
   rerollLevel(){
-    if(this.mode!=="levelup"||(this.rerolls??0)<=0) return false;
+    if(this.mode!=="levelup"||(this.rerolls??0)<=0) return false; // tombol diblokir CSS arming 250ms
     this.rerolls--; this.elimArmed=false; this.holdArmed=false;
     // kartu hold yang sedang tampil ikut ter-reroll? tidak: tetap dipegang
     const held=(this.levelPicks||[]).find(u=>u._held);
     if(held) this.heldCard=held;
     this.levelPicks=this.drawLevelPicks();
-    this.renderLevelChoices(); Snd.level();
+    this.renderLevelChoices(); this.armLevelCards(); Snd.level();
     return true;
   }
   eliminateCard(u){
@@ -6139,7 +6384,7 @@ class Play extends Phaser.Scene{
       this.fallbackCards().find(f=>!rest.some(y=>y.id===f.id));
     if(fresh) rest.push(fresh);
     this.levelPicks=rest.slice(0,3);
-    this.renderLevelChoices(); Snd.level();
+    this.renderLevelChoices(); this.armLevelCards(); Snd.level();
     return true;
   }
   holdCard(u){
@@ -6152,7 +6397,7 @@ class Play extends Phaser.Scene{
     if(pool.length) rest.push(pool[Math.floor(Math.random()*pool.length)]);
     else { const f=this.fallbackCards().find(f=>!rest.some(y=>y.id===f.id)); if(f) rest.push(f); }
     this.levelPicks=rest.slice(0,3);
-    this.renderLevelChoices(); Snd.level();
+    this.renderLevelChoices(); this.armLevelCards(); Snd.level();
     return true;
   }
 
@@ -6371,7 +6616,9 @@ class Play extends Phaser.Scene{
         if(dist2(p.x,p.y,e.spr.x,e.spr.y)<R*R){
           const a=Math.atan2(e.spr.y-p.y,e.spr.x-p.x);
           this.applyElement(e,"frost",s.dmg);
-          this.hurtEnemy(e,s.dmg*(.65+.3*s.echo),Math.cos(a)*30,Math.sin(a)*30);
+          const big=e.elite||e.type==="boss";
+          if(big) this.addResonance(e); // v17 stack ke elite/boss
+          this.hurtEnemy(e,s.dmg*(.65+.3*s.echo)*(big?1.6:1),Math.cos(a)*30,Math.sin(a)*30);
         }});
     }
   }
@@ -6740,6 +6987,15 @@ class Play extends Phaser.Scene{
       if(this.dashT>0) this.dashTrailFx();
     }
     if(il<=0.01) p.setRotation(Math.sin(this.animT*2.1)*0.018);
+    /* v17 squash-stretch jalan: badan memampat/memanjang mengikuti langkah,
+       bayangan melebar saat memampat (dinamis, bukan tempelan statis) */
+    this._walkPhase=(this._walkPhase||0)+dt*(il>0.01?11:2.4);
+    const sq=Math.sin(this._walkPhase)*(il>0.01?0.055:0.02);
+    this._pSquash=sq;
+    if(performance.now()>(this._fireSquashUntil||0)){
+      const bs=this.playerBaseScale||.62;
+      p.setScale(bs*(1-sq*0.7),bs*(1+sq));
+    }
     { const want=this._poseT>0?"attack":il>0.01?"walk":"idle";
       if(want!==this._animState){ this._animState=want;
         p.play(`${this.skinKey||"hero-"+this.stats.kit}-${want}`,true); } }
@@ -6843,7 +7099,9 @@ class Play extends Phaser.Scene{
           if(dist2(p.x,p.y,e.spr.x,e.spr.y)<205*205){
             const a=Math.atan2(e.spr.y-p.y,e.spr.x-p.x);
             this.applyElement(e,"frost",s.dmg);
-            this.hurtEnemy(e,s.dmg*.9,Math.cos(a)*24,Math.sin(a)*24); }}); // v14 refrain .7->.9
+            const big=e.elite||e.type==="boss";
+            if(big) this.addResonance(e); // v17 stack ke elite/boss
+            this.hurtEnemy(e,s.dmg*.9*(big?2.4:1),Math.cos(a)*24,Math.sin(a)*24); }}); // v14 refrain .7->.9; v17 x2,4 ke elite/boss
       }
     }
     this.updateExclusive(dt);
@@ -6992,6 +7250,7 @@ class Play extends Phaser.Scene{
         if(e.hp<=0){ this.killEnemy(e); continue; } }
       if(e.slowT>0){ e.slowT-=dt; if(e.slowT<=0&&!(e.hitT>0)) this.restoreEnemyTint(e); }
       if(e.markT>0) e.markT-=dt;
+      if(e.resStacks){ e.resT=(e.resT||0)-dt; if(e.resT<=0) e.resStacks=0; } // v17 Resonansi luruh
       /* Behavior state (padanan LimboAI): approach / strafe / retreat /
          telegraph / charge / recover — tiap tipe punya kepribadian. */
       e.stateT-=dt;
@@ -7026,9 +7285,14 @@ class Play extends Phaser.Scene{
       e.spr.x=clamp(e.spr.x,36,WORLD.w-36); e.spr.y=clamp(e.spr.y,36,WORLD.h-36);
       e.spr.setFlipX(dx<0);
       e.spr.setRotation(Math.sin(e.wob*.72)*(e.type==="boss"?.012:e.type==="sprinter"?.04:.022));
-      const squash=1+Math.sin(e.wob)*0.05;
+      /* v17 squash-stretch per tipe: sprinter lentur, charger memanjang
+         saat menerjang, boss berat hampir tidak memampat */
+      const amp=e.type==="sprinter"?.09:e.type==="boss"?.02:e.type==="brute"||e.type==="warden"?.03:.055;
+      const squash=1+Math.sin(e.wob)*amp;
+      e._squash=squash-1;
       const base=e.baseScale||.55;
-      e.spr.setScale(base*(2-squash),base*squash);
+      if(e.charging>0) e.spr.setScale(base*1.18,base*0.86);
+      else e.spr.setScale(base*(2-squash),base*squash);
       if(e.hitT>0){ e.hitT-=dt; if(e.hitT<=0) this.restoreEnemyTint(e); }
       // lentera pengawal
       e.orbT-=dt;
@@ -7064,8 +7328,18 @@ class Play extends Phaser.Scene{
       }
       if(e.type==="spitter"){ e.spitT-=dt;
         if(e.spitT<=0&&d<560){ e.spitT=3.4;
-          const spr=this.add.image(p.x+(Math.random()-.5)*90,p.y+(Math.random()-.5)*70,"hazard").setDepth(-300);
-          this.hazards.push({spr,t:5}); } }
+          const tx=p.x+(Math.random()-.5)*90, ty=p.y+(Math.random()-.5)*70;
+          const spr=this.add.image(tx,ty,"hazard").setDepth(6).setAlpha(.18).setScale(.7);
+          /* v17 telegraph spitter: LINGKARAN + silang menyusut 0,55 dtk
+             sebelum zona aktif — bentuk beda dari garis charger/cincin boss */
+          const ring=this.add.image(tx,ty,"vfxRing").setDepth(57)
+            .setTint(0xff5d73).setAlpha(.95).setScale(1.7,1.25);
+          const cross=this.add.graphics().setDepth(58);
+          cross.lineStyle(5,0xfff3d6,.95)
+            .lineBetween(tx-46,ty-30,tx+46,ty+30)
+            .lineBetween(tx+46,ty-30,tx-46,ty+30);
+          cross.lineStyle(3,0xffd166,.9).strokeCircle(tx,ty,52);
+          this.hazards.push({spr,t:5,warn:0.55,ring,cross,tx,ty}); } }
       if(e.type==="leech"&&this.gems.length){
         let bg=null,bd=420*420;
         for(const g of this.gems){ if(g.heart||g.rainbow||g.stamp||g.forge||g.fragment) continue;
@@ -7101,7 +7375,17 @@ class Play extends Phaser.Scene{
       b.spr.x+=b.vx*dt; b.spr.y+=b.vy*dt; b.life-=dt;
       if(dist2(b.spr.x,b.spr.y,p.x,p.y)<34*34){ this.hurtPlayer(b.dmg); b.life=0; }
       if(b.life<=0){ b.spr.destroy(); this.ebullets.splice(i,1); } }
-    for(let i=this.hazards.length-1;i>=0;i--){ const h=this.hazards[i]; h.t-=dt;
+    for(let i=this.hazards.length-1;i>=0;i--){ const h=this.hazards[i];
+      if(h.warn>0){ /* v17 fase telegraph spitter: belum melukai */
+        h.warn-=dt;
+        const k=Math.max(0,h.warn/0.55);
+        if(h.ring) h.ring.setScale(.85+k*.85,.62+k*.63).setAlpha(.55+.4*(1-k));
+        h.spr.setAlpha(.18+.3*(1-k)).setScale(.7+.3*(1-k));
+        if(h.warn<=0){ if(h.ring){h.ring.destroy();h.ring=null;}
+          if(h.cross){h.cross.destroy();h.cross=null;}
+          h.spr.setAlpha(.8).setScale(1); }
+        continue; }
+      h.t-=dt;
       h.spr.setAlpha(.55+.3*Math.sin(this.time*6));
       if(h.friendly){ [...this.enemies].forEach(e=>{
           if(Math.abs(e.spr.x-h.spr.x)<(h.r||62)&&Math.abs(e.spr.y-h.spr.y)<(h.r||62)*.62){
@@ -7320,6 +7604,11 @@ class Play extends Phaser.Scene{
     const s1=this.spawnEnemy("shade",false),s2=this.spawnEnemy("brute",false);
     s1.spr.setPosition(this.player.x+420,this.player.y);
     s2.spr.setPosition(this.player.x+438,this.player.y);
+    /* v17 deterministik: magnet lebih besar bisa memicu level-up yang
+       membekukan update di tengah tes separation */
+    s1.hp=s2.hp=9999; s1.maxHp=s2.maxHp=9999;
+    s1.state=s2.state="approach"; s1.stateT=s2.stateT=5;
+    this.xp=0; this.xpNext=99999; this.mode="playing";
     const gap0=Math.abs(s2.spr.x-s1.spr.x);
     for(let i=0;i<12;i++) this.update(0,16.7);
     ok("separation antar musuh",Math.hypot(s2.spr.x-s1.spr.x,s2.spr.y-s1.spr.y)>gap0+8);
@@ -7371,7 +7660,7 @@ class Play extends Phaser.Scene{
       const sums=[...document.querySelectorAll("#setup .accSum")].every(x=>x.textContent.trim().length>0);
       const weaponOpen=secs[3].classList.contains("open");
       secs[0].querySelector(".accHead").click();
-      return secs.length===6&&open0===1&&open1===1&&weaponOpen&&sticky&&sums; })());
+      return secs.length===7&&open0===1&&open1===1&&weaponOpen&&sticky&&sums; })());
     ok("aset art v9 termuat", window.__artReady===true&&
       HERO_ORDER.every(h=>this.textures.exists("hero-"+h))&&
       ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade","brute"]
@@ -7403,7 +7692,7 @@ class Play extends Phaser.Scene{
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
     ok("v16 chip + seamless tanpa border-image + aset sendiri",
-      document.querySelector(".versionchip").textContent==="v16"&&
+      document.querySelector(".versionchip").textContent==="v17"&&
       this.textures.exists("proj-vfx")&&
       !getComputedStyle(document.querySelector(".card")).borderImageSource.includes("ui-panel")&&
       !getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn")&&
@@ -8367,7 +8656,7 @@ class Play extends Phaser.Scene{
       const okRes=t.includes("Pendamping: Kunang Penyembuh")&&
         t.includes("Risiko: Ombak Rapat, Saku Sempit")&&
         t.includes("Fragmen baru: Kaca Fajar");
-      const chip=document.querySelector(".versionchip").textContent==="v16";
+      const chip=document.querySelector(".versionchip").textContent==="v17";
       Meta.companions=snap.comp; Meta.setup.companion=snap.sel;
       Meta.setup.risks=snap.risks; Meta.fragments=snap.frag;
       saveMeta(); syncMapUI(); this.startGame();
@@ -8386,7 +8675,7 @@ class Play extends Phaser.Scene{
         fragments:{"frag-padang-1":true,"frag-x":true},
         bond:{penjaga:999999,hantu:5}});
       const attrTotal=Object.values(m.setup.attrs).reduce((a,b)=>a+b,0);
-      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===16&&
+      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===17&&
         m.perks.hp===3&&m.perks.dmg===0&&!("zzz" in m.perks)&&
         m.collection.ksatria===true&&!("pedang" in m.collection)&&!("hantu" in m.collection)&&
         m.equipped.character==="penjaga"&&m.equipped.weapon==="lentera"&&
@@ -8412,13 +8701,13 @@ class Play extends Phaser.Scene{
       return !fixed&&m.stars===40&&m.wins===2&&m.totalKills===640&&
         m.equipped.character==="tabib"&&m.perks.hp===1&&m.perks.dmg===1&&
         m.setup.attrs.vit===2&&Object.keys(m.fragments).length===0&&
-        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===16;
+        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===17;
     })());
     ok("v16 crit overflow jadi damage",(()=>{
       const mulOk=Math.abs(critOverflowMul(0.8)-1)<1e-9&&
         Math.abs(critOverflowMul(1)-1)<1e-9&&
         Math.abs(critOverflowMul(1.2)-1.10)<1e-9&&
-        Math.abs(critOverflowMul(2)-1.5)<1e-9;
+        Math.abs(critOverflowMul(2)-1.255)<1e-9&&Math.abs(critOverflowMul(3)-1.30)<1e-9; // v17 diminishing+cap
       let alwaysCrit=true,mulOk2=true;
       for(let i=0;i<30;i++){ const cr=critRoll(1.2);
         if(!cr.crit) alwaysCrit=false;
@@ -8478,7 +8767,7 @@ class Play extends Phaser.Scene{
       return sumOk&&bdOk&&bondOk&&statOk&&nearOk;
     })());
     ok("v16 UI label X banner pause results tujuan pencapaian",(()=>{
-      const chip=document.querySelector(".versionchip").textContent==="v16";
+      const chip=document.querySelector(".versionchip").textContent==="v17";
       const resume=$("resumeBtn")&&$("resumeBtn").textContent.includes("Lanjut");
       const retry=$("retryBtn")&&$("retryBtn").textContent.includes("Ulang Setup Sama");
       const shop=$("endShopBtn")&&$("endShopBtn").textContent.includes("Toko");
@@ -8528,6 +8817,114 @@ class Play extends Phaser.Scene{
       this.startGame();
       return cues&&compOk&&ducked&&persisted&&randomOk&&fragOk&&noEllipsisChip;
     })());
+    ok("v17 balance boss soft-cap melee shield racun resonansi",(()=>{
+      const snap={char:Meta.equipped.character,map:Meta.setup.map,
+        coll:{...Meta.collection},ban:{...Meta.poolBan}};
+      Meta.collection={penjaga:true,lentera:true,amber:true};
+      Meta.equipped.character="penjaga"; Meta.setup.map="padang"; Meta.poolBan={};
+      saveMeta(); this.startGame(); this.spawnBoss();
+      this.time=10.5;
+      let hp0=this.boss.hp; this.hurtEnemy(this.boss,10000,0,0);
+      const capDrop=hp0-this.boss.hp; // cap 344 + kelebihan x0,15
+      hp0=this.boss.hp; this.hurtEnemy(this.boss,1000,0,0);
+      const dampedDrop=hp0-this.boss.hp; // jendela sama: x0,15
+      this.time+=2; hp0=this.boss.hp; this.hurtEnemy(this.boss,100,0,0);
+      const normalDrop=hp0-this.boss.hp;
+      this.time+=2; hp0=this.boss.hp;
+      this.hurtEnemy(this.boss,100,0,0,false,"melee");
+      const meleeDrop=hp0-this.boss.hp;
+      const elite=this.spawnEnemy("brute",true);
+      elite.spr.setPosition(this.player.x+420,this.player.y);
+      for(let i=0;i<7;i++) this.applyElement(elite,"poison",100);
+      const poisonOk=elite.poisonStacks===5&&
+        Math.abs(elite.poisonDps-100*.34*1.3)<1e-9;
+      this.stats.kit="penyanyi";
+      for(let i=0;i<7;i++) this.addResonance(elite);
+      this.time+=2; hp0=elite.hp; this.hurtEnemy(elite,100,0,0);
+      const resDrop=hp0-elite.hp; // 5 lapis = +30%
+      Meta.setup.map="reruntuhan"; saveMeta(); this.startGame(); this.spawnBoss();
+      this.time=20.5; hp0=this.boss.hp; this.hurtEnemy(this.boss,100,0,0);
+      const shieldDrop=hp0-this.boss.hp; // perisai 0,85
+      Meta.equipped.character=snap.char; Meta.setup.map=snap.map;
+      Meta.collection=snap.coll; Meta.poolBan=snap.ban; saveMeta(); this.startGame();
+      return capDrop>1500&&capDrop<2000&&Math.abs(dampedDrop-150)<1&&
+        Math.abs(normalDrop-100)<1&&Math.abs(meleeDrop-88)<1&&
+        poisonOk&&Math.abs(resDrop-130)<1&&Math.abs(shieldDrop-85)<1;
+    })());
+    ok("v17 customize pool maks4 signature pool sanitize persist",(()=>{
+      const snap={char:Meta.equipped.character,ban:{...Meta.poolBan}};
+      Meta.equipped.character="penjaga"; Meta.poolBan={}; saveMeta();
+      const bans=["orbit","nova","chain","frost"].map(id=>togglePoolBan(id).ok);
+      const fifth=togglePoolBan("multi").ok===false;
+      const sigReject=togglePoolBan("homing").ok===false; // signature penjaga
+      const persisted=!!JSON.parse(localStorage.getItem("lentera-bintang-meta")).poolBan.orbit;
+      this.startGame();
+      const pool=this.levelPool().map(u=>u.id);
+      const poolOk=!pool.includes("orbit")&&!pool.includes("nova")&&
+        pool.includes("homing")&&pool.includes("multi");
+      const clean=sanitizeMeta({collection:{penjaga:true,lentera:true,amber:true},
+        equipped:{character:"penjaga",weapon:"lentera",skin:"amber"},
+        poolBan:{orbit:true,nova:true,chain:true,frost:true,multi:true,homing:true,zzz:true}});
+      const sanOk=Object.keys(clean.poolBan).length<=4&&
+        !clean.poolBan.homing&&!clean.poolBan.zzz;
+      const unban=togglePoolBan("orbit").ok&&!isPoolBanned("orbit");
+      Meta.equipped.character=snap.char; Meta.poolBan=snap.ban; saveMeta();
+      syncSetupUI(); this.startGame();
+      return bans.every(Boolean)&&fifth&&sigReject&&persisted&&poolOk&&sanOk&&unban;
+    })());
+    ok("v17 feel delay kartu magnet dmg-stack haptic sentuh44 squash",(()=>{
+      this.startGame();
+      const magnetOk=baseStats().magnet>=213;
+      this.levelUp();
+      const arming=this.mode==="levelup"&&this.levelArming();
+      const pick=(this.levelPicks||[])[0];
+      if(pick) this.tapLevelCard(pick);
+      const ignored=this.mode==="levelup";
+      this.levelReadyAt=0;
+      if(pick) this.tapLevelCard(pick);
+      const chosen=this.mode==="playing";
+      const e=this.spawnEnemy("shade",false);
+      e.spr.setPosition(this.player.x+300,this.player.y);
+      e.hp=9999; e.maxHp=9999; this._dnCount=0;
+      this.hurtEnemy(e,10,0,0); this.hurtEnemy(e,15,0,0);
+      const stackOk=e._dnTotal===25&&!!e._dnText;
+      const snapH=Settings.haptic;
+      Settings.haptic=false; saveSettings();
+      const hapticOff=hapticBuzz(10)===false&&
+        JSON.parse(localStorage.getItem("lentera-bintang-settings")).haptic===false;
+      Settings.haptic=snapH; saveSettings(); syncSettingsUI();
+      Meta.seenSkills.orbit=true; saveMeta(); openCollection();
+      const tab=document.querySelector("#collTabs .hubTab");
+      const tog=document.querySelector("[data-pool-toggle]");
+      /* rect ikut scale stage; target sentuh dinilai dari min-height CSS */
+      const touchOk=parseFloat(getComputedStyle(tab).minHeight)>=44&&
+        (!tog||parseFloat(getComputedStyle(tog).minHeight)>=44);
+      hideScreens(); this.startGame();
+      this.joy.active=true; this.joy.x=1; this.joy.y=0;
+      for(let i=0;i<12;i++) this.update(0,16.7);
+      this.joy.active=false; this.joy.x=0;
+      const squashOk=(this._walkPhase||0)>0&&Math.abs(this._pSquash||0)>0.001;
+      return magnetOk&&arming&&ignored&&chosen&&stackOk&&hapticOff&&touchOk&&squashOk;
+    })());
+    ok("v17 telegraph bentuk charger boss spitter",(()=>{
+      this.startGame(); this.stats.hp=9999; this.stats.maxHp=9999;
+      const ch=this.spawnEnemy("charger",false);
+      ch.spr.setPosition(this.player.x+220,this.player.y);
+      this.telegraphFx(ch);
+      const chargerOk=!!ch.teleFx;
+      this.spawnBoss(); this.telegraphFx(this.boss);
+      const bossOk=!!this.boss.teleFx;
+      const sp=this.spawnEnemy("spitter",false);
+      sp.spr.setPosition(this.player.x+160,this.player.y);
+      sp.spitT=0; sp.speed=0;
+      for(let i=0;i<3;i++) this.update(0,16.7);
+      const hz=this.hazards.find(h=>h.warn!==undefined);
+      const warnOk=!!hz&&hz.warn>0&&!!hz.ring&&!!hz.cross;
+      for(let i=0;i<50;i++) this.update(0,16.7);
+      const activeOk=!hz||(hz.warn<=0&&!hz.ring&&!hz.cross);
+      this.startGame();
+      return chargerOk&&bossOk&&warnOk&&activeOk;
+    })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
     el.style.cssText="position:fixed;left:0;bottom:0;z-index:99;background:#000;color:#7f7;"+
@@ -8560,7 +8957,7 @@ $("randomHeroBtn").addEventListener("click",()=>{
   if(!others.length){ Snd.denied();
     showToast("🎲 Baru <b>1 hero</b> terbuka — buka hero lain di Toko"); return; }
   const pick=others[Math.floor(Math.random()*others.length)];
-  Meta.equipped.character=pick.id; saveMeta();
+  Meta.equipped.character=pick.id; unbanSignatureFor(pick.id); saveMeta();
   syncSetupUI(); syncCharacterUI();
   if(window.LB) window.LB.applySkin();
   if(window.updatePlyPreview) window.updatePlyPreview();
@@ -8570,9 +8967,9 @@ $("rerollBtn").addEventListener("click",()=>{ if(window.LB) window.LB.rerollLeve
 $("stampSellBtn").addEventListener("click",()=>{ if(window.LB) window.LB.sellStamp(); });
 $("stampLeaveBtn").addEventListener("click",()=>{ if(window.LB) window.LB.leaveStamp(); });
 $("bengkelLeaveBtn").addEventListener("click",()=>{ if(window.LB) window.LB.closeBengkel(false); });
-$("elimBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup") return;
+$("elimBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup"||LB.levelArming()) return;
   LB.elimArmed=!LB.elimArmed; LB.holdArmed=false; LB.syncRngTools(); });
-$("holdBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup") return;
+$("holdBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup"||LB.levelArming()) return;
   LB.holdArmed=!LB.holdArmed; LB.elimArmed=false; LB.syncRngTools(); });
 $("muteBtn").addEventListener("click",()=>{
   Snd.init(); Snd.muted=!Snd.muted; Settings.muted=Snd.muted;
@@ -8638,6 +9035,7 @@ $("setMusic").addEventListener("input",e=>{ Settings.music=+e.target.value; save
 $("setSfx").addEventListener("input",e=>{ Settings.sfx=+e.target.value; saveSettings(); Snd.init(); Snd.applyVolumes(); syncSettingsUI(); Snd.gem(3); });
 $("setShake").addEventListener("click",()=>{ Settings.shake=!Settings.shake; saveSettings(); syncSettingsUI(); });
 $("setDmgNum").addEventListener("click",()=>{ Settings.dmgNumbers=!Settings.dmgNumbers; saveSettings(); syncSettingsUI(); });
+$("setHaptic").addEventListener("click",()=>{ Settings.haptic=!Settings.haptic; saveSettings(); syncSettingsUI(); if(Settings.haptic) hapticBuzz(20); });
 $("setAimStick").addEventListener("click",()=>{ Settings.aimStick=!Settings.aimStick; saveSettings(); syncSettingsUI(); });
 $("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); if(window.LB) window.LB.applyAmbientQuality(); });
 $("setJoy").addEventListener("change",e=>{ Settings.joy=e.target.value; saveSettings(); });
@@ -8720,6 +9118,13 @@ function syncCollection(tab){
   document.querySelectorAll("#collTabs .hubTab").forEach(b=>
     b.classList.toggle("sel",b.dataset.tab===collTab));
   const grid=$("collGrid"); grid.innerHTML=""; grid.className="collGrid";
+  const pInfo=$("poolInfo");
+  if(pInfo){
+    const show=collTab==="active"||collTab==="passive";
+    pInfo.style.display=show?"flex":"none";
+    if(show) pInfo.innerHTML=`<span>⊘ Pool level-up: ${poolBanCount()}/${POOL_BAN_MAX} dinonaktifkan</span>`+
+      `<small>Ketuk tombol di kartu untuk nonaktifkan/aktifkan · skill khas hero terpasang terkunci</small>`;
+  }
   const card=(iconHtml,title,desc,seen,seenLabel)=>{
     const d=document.createElement("div");
     d.className="collCard"+(seen?"":" locked");
@@ -8728,10 +9133,27 @@ function syncCollection(tab){
     grid.appendChild(d);
   };
   if(collTab==="active"||collTab==="passive"){
-    UPGRADES.filter(u=>u.kind===collTab).forEach(u=>
-      card(artIcon(u.id),u.name,
-        `${u.exclusive?"KHAS "+unlockById(u.exclusive).name+" · ":""}${u.desc} Lv${u.max}`,
-        !!Meta.seenSkills[u.id],u.kind==="active"?"SKILL AKTIF":"PASIF"));
+    UPGRADES.filter(u=>u.kind===collTab).forEach(u=>{
+      const seen=!!Meta.seenSkills[u.id], banned=isPoolBanned(u.id);
+      const isSig=u.id===SIGNATURE_SKILL[Meta.equipped.character];
+      const d=document.createElement("div");
+      d.className="collCard"+(seen?"":" locked")+(banned?" banned":"");
+      d.dataset.poolCard=u.id;
+      d.innerHTML=`${artIcon(u.id)}<b>${seen?u.name:"???"}</b><small>${
+        seen?`${u.exclusive?"KHAS "+unlockById(u.exclusive).name+" · ":""}${u.desc} Lv${u.max}`:""}</small>`;
+      const t=document.createElement("button"); t.type="button";
+      t.className="poolToggle"+(banned?" on":"");
+      t.dataset.poolToggle=u.id;
+      t.setAttribute("aria-pressed",banned?"true":"false");
+      if(!seen){ t.disabled=true; t.textContent="Temukan dulu"; }
+      else if(isSig){ t.disabled=true; t.textContent="KHAS · jalur Terbangun"; }
+      else t.textContent=banned?"NONAKTIF · ketuk: aktifkan":"Aktif di pool · ketuk: nonaktifkan";
+      t.onclick=e=>{ e.stopPropagation();
+        poolToggleClick(u.id,()=>syncCollection(collTab)); };
+      d.appendChild(t);
+      d.onclick=()=>{ if(seen) d.classList.toggle("open"); else Snd.denied(); };
+      grid.appendChild(d);
+    });
   }else if(collTab==="combine"){
     const lvls=(window.LB&&window.LB.upLevels&&Object.keys(window.LB.upLevels).length)
       ?window.LB.upLevels:(Meta.lastRunLevels||{});
@@ -8789,7 +9211,8 @@ const CLOSE_ACTIONS={
   character:()=>showOnlyScreen(characterReturn),
   pause:()=>window.LB&&window.LB.resumeGame(),
   endscreen:()=>window.LB&&window.LB.quitToMenu(),
-  levelup:()=>{ if(window.LB){ window.LB.stats.hp=Math.min(window.LB.stats.maxHp,window.LB.stats.hp+15);
+  levelup:()=>{ if(window.LB&&window.LB.levelArming&&window.LB.levelArming()) return;
+    if(window.LB){ window.LB.stats.hp=Math.min(window.LB.stats.maxHp,window.LB.stats.hp+15);
     hideScreens(); window.LB.mode="playing"; window.LB.syncHud(); } },
   reward:()=>window.LB&&window.LB.chooseReward({apply:()=>{ Meta.stars+=6; }}),
   risk:()=>window.LB&&window.LB.leaveSlot(),

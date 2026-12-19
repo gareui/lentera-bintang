@@ -707,3 +707,66 @@ buka `index.html` lewat server statis apa pun.
   (±101 ms rata-rata di mesin QC ini) bukan patokan HP asli — alokasi
   image/tween tetap jauh di bawah ambang; peluang Super 18%, crit
   overflow, dan bunyi cue baru perlu playtest Klein di HP.
+
+## v17 — balance terukur, customize pool, feel mobile, rim-light
+- **Balance (sim `node test/balance-sim.mjs`, sebelum → sesudah)** —
+  bossTTK semua hero/map/mode **1,1–19,7 dtk → 4,5–12,5 dtk** (target
+  4–14 tercapai di semua 36 kombinasi). Per hero: Ksatria 1,1–6,3 →
+  **4,5–8,8**; Pemburu 2,1–7,7 → **5,9–9,1**; Penyanyi 7,0–19,7 →
+  **8,0–12,5**; Tabib 5,9–16,5 → **7,7–10,9**; Penjaga 4,7–14,2 →
+  **7,9–12,0**; Arsitek 4,3–13,1 → **7,7–12,1**. Reruntuhan tetap paling
+  keras (normal 8,8–12,5). Level@boss 17–38 → 17–39, ult/run 12–42 →
+  12–43, eliteTTK akhir 2,1–27,4 → 4,2–18,9.
+- **Mekanik balance**: Penyanyi **Resonansi** — refrain (×2,4 ke
+  elite/boss) & echo (×1,6) menumpuk stack +6% damage/lapis (maks 5,
+  luruh 6 dtk); Tabib racun menumpuk **5 lapis + dps ×1,3** ke
+  elite/boss (DoT menembus soft-cap); rem snowball — crit overflow
+  **diminishing + cap +30%** (150%=+15%, 200%=+22,5%), tebasan melee
+  Ksatria ke elite/boss ×0,88 (kerumunan tetap penuh), **Perisai
+  Gerhana soft-cap DPS boss** (cap=maxHp/9 per dtk, kelebihan ×0,15;
+  elite cap=max(650,maxHp/5)) agar build snowball tidak menumbangkan
+  boss 1–2 dtk; perisai boss Reruntuhan 0,75 → **0,85**. Sim diperbarui
+  jujur mengikuti konstanta ini (bossMul per hero, soft-cap, shield,
+  magnet).
+- **Customize pool orisinal**: di **Koleksi** (tab Aktif/Pasif, tombol di
+  kartu + penghitung 0/4) dan **Setup › Pool Level-Up** (chip semua
+  skill) pemain menonaktifkan **maks 4** skill aktif/pasif dari pool
+  level-up, tersimpan (`Meta.poolBan`, sanitize whitelist+cap).
+  Skill khas hero yang sedang dipakai tidak bisa dinonaktifkan (satu-
+  satunya jalur Terbangun); ganti hero otomatis mengaktifkannya lagi.
+  Skill nonaktif tampil redup berlabel NONAKTIF; pool level-up &
+  Bengkel menyaringnya; pause menampilkan daftar nonaktif.
+- **Feel mobile**: kartu level-up **input delay 250ms** setelah tampil
+  (anti salah sentuh, kartu redup saat arming; reroll/eliminate/hold/
+  skip ikut), magnet dasar **185 → 213 (+15%)**, angka damage
+  **ditumpuk per musuh** (hit beruntun 0,35 dtk menjumlah ke satu angka
+  membesar), **haptic ringan** `navigator.vibrate` pada hit besar/
+  ultimate/level-up/kena hit besar dengan setting **Getar (Haptic)**
+  on/off (throttle 90ms, diam sebelum tap pertama), target sentuh
+  tombol kecil **minimal 44px** (tab, pose, reroll, mode, risiko,
+  toggle, atribut ±, tutup tutorial, kepala accordion).
+- **Aset prosedural ditingkatkan** (`test/make-own-assets.py --sprites`,
+  regenerasi 20 sheet hero/musuh/boss): **rim-light** tepi atas/kiri
+  (warna glow hero / lilac musuh / inti boss) + **outline kontras**
+  gelap tepi bawah/kanan agar siluet mini-pixel terbaca di lantai
+  gelap. Animasi **squash-stretch jalan** pemain & musuh per tipe
+  (sprinter lentur, charger memanjang saat menerjang, boss berat) +
+  **bayangan dinamis** melebar/memudar mengikuti squash. **Telegraph
+  bentuk per tipe**: charger = garis jalur + chevron arah, spitter =
+  lingkaran + silang menyusut 0,55 dtk sebelum zona aktif, boss =
+  cincin ganda + takik radial + segitiga arah — terbaca tanpa warna
+  saja. Aset Gemini di `assets/` tidak dihapus.
+- Floor v16 dijaga; save aditif (`poolBan`, `settings.haptic`,
+  `saveVersion: 17`; save v16 sehat termigrasi tanpa kehilangan
+  progres). Tes internal **167/167**, QC `node test/qc-v17.mjs` PASS
+  (klik nyata 844×390 + 740×360 migrasi save/koleksi pool ban 4 +
+  tolak ke-5/setup pool unban/atribut 44px/haptic toggle/gameplay
+  pool saring/delay kartu/ telegraph/soft-cap/pause, performa
+  kerumunan 55 musuh + pendamping 18 alokasi image / ±796 tween, nol
+  console error, nol overflow), screenshot `test/qc-v17-shots/`, chip
+  **v17**, cache-busting `?v=17`. Batas jujur: angka sim analitik
+  (asumsi +9% DPS/level, bossMul turunan mekanik) bukan pengganti
+  playtest HP Klein — rasa soft-cap boss, kekuatan Resonansi/racun,
+  dan haptic perlu verdict-nya; frame time headless SwiftShader
+  (±100 ms skenario ekstrem) bukan patokan HP asli, alokasi
+  image/tween jauh di bawah ambang.

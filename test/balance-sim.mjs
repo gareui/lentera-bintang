@@ -1,4 +1,10 @@
-// Simulasi pacing analitik Lentera Bintang (v14).
+// Simulasi pacing analitik Lentera Bintang (v17).
+// v17: bossMul per hero (Penyanyi Resonansi+refrain/echo ke boss/elite ~x1.45,
+// Tabib racun stack 5 + dps x1.3 ke boss/elite ~x1.40, Ksatria melee ke
+// boss/elite x0.88, Pemburu crit-overflow diminishing ~x0.97), perisai DPS
+// soft-cap boss (cap=maxHp/9 per dtk, kelebihan x0.15; elite cap
+// max(650,maxHp/5)), perisai Reruntuhan 0.75->0.85, magnet dasar +15%
+// (permata tertinggal 8%->6,5%). Target bossTTK semua hero 4-14 dtk.
 // Model detik-per-detik dari konstanta nyata index.html: spawn interval/batch,
 // skala HP musuh 1+t/68 (v14), XP per tipe, kurva XP 5+(lv-1)*5.5, elite x6 HP (v14),
 // mini-boss x18.2, boss 3100*bossHp (v14), adrenalin kill+4/elite+25.
@@ -14,12 +20,12 @@ const MAPS = [
 ];
 const HEROES = [
   // baseDps: dmg16*1.06(attr) / fireMs * kitMul * critAvg * efisiensi
-  { id:'penjaga',  baseDps:16.96/0.430*1.0*1.055*1.12, aoe:1.25 },
-  { id:'tabib',    baseDps:16.96/0.482*0.8*1.055*1.35, aoe:1.35 }, // +racun DoT
-  { id:'pemburu',  baseDps:16.96*1.18/0.335*1.0*1.21*0.92, aoe:1.15 },
-  { id:'arsitek',  baseDps:16.96/0.550*1.5*1.055*0.95, aoe:1.3 },
-  { id:'penyanyi', baseDps:16.96/0.452*0.78*1.055*1.0, aoe:1.9 }, // v14 mul .62->.78,
-  { id:'ksatria',  baseDps:16.96*1.1/0.396*1.35*1.055*0.85, aoe:1.8 }, // v14 mul 1.55->1.35,
+  { id:'penjaga',  baseDps:16.96/0.430*1.0*1.055*1.12, aoe:1.25, bossMul:1 },
+  { id:'tabib',    baseDps:16.96/0.482*0.8*1.055*1.35, aoe:1.35, bossMul:1.40 }, // +racun DoT; v17 stack boss/elite
+  { id:'pemburu',  baseDps:16.96*1.18/0.335*1.0*1.21*0.92, aoe:1.15, bossMul:0.97 }, // v17 crit overflow diminishing
+  { id:'arsitek',  baseDps:16.96/0.550*1.5*1.055*0.95, aoe:1.3, bossMul:1 },
+  { id:'penyanyi', baseDps:16.96/0.452*0.78*1.055*1.0, aoe:1.9, bossMul:1.45 }, // v14 mul .62->.78; v17 Resonansi boss/elite
+  { id:'ksatria',  baseDps:16.96*1.1/0.396*1.35*1.055*0.85, aoe:1.8, bossMul:0.88 }, // v14 mul 1.55->1.35; v17 melee vs boss/elite
 ];
 // rata-rata HP & XP musuh per fase (dari tabel spawnEnemy + campuran spawn)
 function enemyAvg(t, dur) {
@@ -52,7 +58,7 @@ function simulate(hero, map, mode) {
     const killRate = dealt/(hp*hpMul);
     kills += killRate;
     adrenaline = Math.min(100, adrenaline + killRate*4);
-    xp += killRate*xpEach*map.xpMul*(mode==='pekat'?1.15:1)*0.92; // 8% permata tertinggal
+    xp += killRate*xpEach*map.xpMul*(mode==='pekat'?1.15:1)*0.935; // v17 magnet +15%: 6,5% permata tertinggal
     while (xp>=xpNext) {
       xp-=xpNext; level++; xpNext=Math.round(5+(level-1)*5.5);
       dps*=1.09; if (firstLevel===null) firstLevel=t;
@@ -68,13 +74,18 @@ function simulate(hero, map, mode) {
     if (t%60===0) dpsAt[t]=Math.round(dps);
   }
   lvAtBoss = level;
-  const bossHp = 3100*map.bossHp*(map.id==='reruntuhan'?1/0.87:1); // v14 perisai 0.75 di >66% HP
-  const bossTtk = bossHp/(dps*1.0); // single target, tanpa AoE bonus
+  const bossHpRaw = 3100*map.bossHp;
+  const bossHp = bossHpRaw*(map.id==='reruntuhan'?1.06:1); // v17 perisai 0.85 di >66% HP (efektif +6%)
+  // v17 perisai DPS soft-cap: di atas cap/dtk, kelebihan hanya x0.15
+  const softCap=(d,cap)=>d<=cap?d:cap+(d-cap)*0.15;
+  const bossDps = softCap(dps*hero.bossMul, bossHpRaw/9);
+  const bossTtk = bossHp/bossDps; // single target, tanpa AoE bonus
   const eliteHpLate = 150*(1+(dur*0.85)/68)*6*map.hpMul*(mode==='pekat'?1.15:1);
+  const eliteDps = softCap(dps*hero.bossMul, Math.max(650,eliteHpLate/5));
   return { hero:hero.id, map:map.id, mode, level:lvAtBoss, kills:Math.round(kills),
     firstLevel, ults, peakAlive:Math.round(peakAlive),
     dpsBoss:Math.round(dps), bossTtk:+bossTtk.toFixed(1),
-    eliteTtkLate:+(eliteHpLate/(dps)).toFixed(1), dpsAt };
+    eliteTtkLate:+(eliteHpLate/eliteDps).toFixed(1), dpsAt };
 }
 const rows=[];
 for (const map of MAPS) for (const mode of ['normal','pekat'])
