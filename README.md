@@ -1132,3 +1132,61 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   bukan painterly; keterbacaan identitas di kerumunan padat dan rasa
   frame attack 4-frame perlu playtest Klein di HP, dan frame time
   headless SwiftShader bukan patokan HP asli.
+
+## v24 — misi harian, onboarding, profil, ekspor/impor save
+- **Misi Harian**: 3 misi deterministik per tanggal lokal (seed dari
+  tanggal — hari yang sama = misi yang sama di perangkat mana pun),
+  dipilih dari 6 tipe: kill 150/250/350, Level 12/16/20 dalam 1 run,
+  elite/mini-boss 2/3/4, Forge 1/2×, menang di map tertentu, selesaikan
+  run dengan hero tertentu. Progres **lintas run** (kill di-batch tiap
+  25 + sisa di akhir run agar tidak save tiap kill), reward ★6–20 atau
+  bekal (bekal penuh → ★+8) langsung masuk + **toast** saat selesai.
+  **Reset tengah malam lokal** (cek saat UI/run + interval 30 dtk bila
+  app tetap terbuka). Tampil ringkas sebagai **chip ☀ Misi x/3 di
+  title** (ketuk → panel) dan panel di atas **Koleksi › Pencapaian**
+  dengan bar progres per misi.
+- **Onboarding run pertama** (petunjuk 4 langkah v14 diperkuat): gerak
+  → ambil permata → pilih kartu → **dash/ultimate**, muncul sekali,
+  tombol ✕ skip, pill tidak lagi menghalangi joystick (hanya tombol
+  skip yang bisa diketuk), ultimate menyelesaikan langkah akhir.
+  **Pemain lama tidak diganggu**: sudah pernah menang atau run >3 =
+  petunjuk mati otomatis. Pengaturan **Petunjuk Awal** untuk
+  menampilkan lagi di run berikutnya.
+- **Profil & Statistik** di **Koleksi › Profil**: total run, menang
+  (+%), kill, waktu main, hero favorit, map favorit, Forge, Peti
+  Gerhana, elite tumbang, level terbaik, pencapaian, total Misi
+  Harian selesai — dari counter yang ada + counter aditif baru
+  `heroRuns`/`mapRuns`/`dailyDone` (hero favorit save lama jatuh ke
+  Ikatan tertinggi sampai ada data run baru).
+- **Ekspor/Impor Save** di Pengaturan: kode teks `LB24.…` (base64url
+  JSON meta+settings + checksum, tanpa data sensitif) untuk pindah
+  HP/browser. Ekspor langsung menyalin (fallback salin manual dari
+  kotak). Impor via tempel kode + **konfirmasi 2 ketuk**, sanitize
+  penuh, **save lama di-backup** (`-backup`) sebelum ditimpa, kode
+  rusak/checksum salah **ditolak tanpa mengubah apa pun**.
+- **Simulasi run penuh akhir** (`node test/balance-sim.mjs`, semua
+  hero/map/mode/tantangan): Normal+Pekat 36 kombinasi bossTTK
+  **4,0–12,5 dtk** (target 4–14), level@boss 17–43, bintang/run
+  ~19–23 Normal (~32–36 Pekat Reruntuhan); tantangan Normal — Tanpa
+  Bekal 6,3–12,5 dtk ★~22–25, Gerombolan 2,9–9,7 dtk ★~24–31,
+  Utama Saja 8,8–20,5 dtk ★~25–26 (Reruntuhan memang keras, sudah
+  dicatat sejak v20); Lomba Fajar 382–703 dtk ke 1.000 kill. Tidak ada
+  yang jebol di luar target yang sudah diterima → **tidak ada
+  penyesuaian balance** di v24 (reward Misi Harian ★/bekal harian di
+  luar sim, maks ~★40/hari bila ketiganya bintang).
+- Floor v23 dijaga; save aditif + sanitize (`daily` tanggal/progres/
+  done whitelist, tanggal basi = reset normal; counter profil
+  whitelist hero/map; `saveVersion: 24`; save v23 sehat termigrasi
+  tanpa kehilangan progres). Tes internal **201/201**, QC
+  `node test/qc-v24.mjs` PASS (migrasi save v23, klik nyata
+  844×390 + 740×360 chip misi → panel 3 kartu, misi selesai
+  toast+chip, reset tanggal dimajukan, tab Profil, ekspor kode →
+  impor konfirmasi+backup → kode rusak ditolak, setting petunjuk,
+  onboarding muncul→skip tersimpan, pemain lama bebas petunjuk,
+  performa kerumunan 55 musuh + 2 elite afiks + pendamping Lv3
+  **±30 alokasi image / ±1.000 tween**, nol console error, nol
+  overflow), screenshot `test/qc-v24-shots/`, chip **v24**,
+  cache-busting `?v=24`. Batas jujur: target misi (kill 350/Level 20)
+  dan rasa onboarding perlu playtest Klein di HP; kode save panjang
+  (±3.000 karakter) memang untuk disalin, bukan diketik; frame time
+  headless SwiftShader bukan patokan HP asli.

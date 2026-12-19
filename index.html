@@ -755,14 +755,14 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets-own/title-poster.jpg?v=23") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=24") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets-own/title-poster.jpg?v=23") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets-own/title-poster.jpg?v=24") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -1111,7 +1111,7 @@
     clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
       calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
     background-image:linear-gradient(rgba(13,11,38,.88),rgba(13,11,38,.94)),
-      url(assets-own/tekstur-reruntuhan-lentera.webp?v=23);
+      url(assets-own/tekstur-reruntuhan-lentera.webp?v=24);
     background-size:auto,340px 340px;
     box-shadow:inset 0 0 0 2px rgba(255,209,102,.34),inset 0 3px 0 rgba(255,183,3,.55),
       inset 0 -3px 0 rgba(255,93,115,.28),0 14px 34px rgba(0,0,0,.5)}
@@ -1136,10 +1136,10 @@
   .hudIc{display:inline-block;width:20px;height:20px;vertical-align:-5px}
   .hudIc .artIc{width:20px;height:20px}
   /* Analog: cakram lentera dengan ikon dash ilustrasi di tengah */
-  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=23);
+  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=24);
     background-size:400% 300%;background-position:66.6% 50%;
     box-shadow:inset 0 0 0 3px rgba(255,209,102,.55),0 8px 22px rgba(0,0,0,.55)}
-  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=23);background-size:400% 400%;
+  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=24);background-size:400% 400%;
     background-position:0% 33.3%}
   #joyKnob,#aimKnob{box-shadow:inset 0 0 0 2px var(--skinGlow),0 4px 14px rgba(0,0,0,.6)}
   #specialBtn,#dashBtn{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
@@ -1282,7 +1282,7 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.90) 0%,rgba(8,6,28,.64) 38%,rgba(8,6,28,.10) 62%,rgba(8,6,28,.20) 100%),
       linear-gradient(180deg,rgba(8,6,28,.30),transparent 34%,transparent 66%,rgba(5,4,18,.74)),
-      url("assets-own/title-poster.jpg?v=23") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=24") center/cover no-repeat}
   #adrenWrap,#buildTray,.previewBox{border:none!important;
     background:linear-gradient(165deg,rgba(45,36,104,.72),rgba(20,17,52,.82));
     border-radius:14px;box-shadow:0 8px 24px rgba(5,3,24,.35)}
@@ -1457,7 +1457,24 @@
   #tutorial .tutDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,243,214,.28)}
   #tutorial .tutDots i.on{background:var(--gold);box-shadow:0 0 9px rgba(255,183,3,.9)}
   #tutSkip{border:none;cursor:pointer;width:34px;height:34px;border-radius:50%;font-weight:950;
-    background:rgba(255,243,214,.14);color:#fff3d6;font-family:var(--font)}
+    background:rgba(255,243,214,.14);color:#fff3d6;font-family:var(--font);pointer-events:auto}
+  /* v24: chip misi harian di title + kotak kode save di Pengaturan.
+     Pill tutorial tidak menghalangi joystick: hanya tombol skip yang bisa diketuk. */
+  #tutorial{pointer-events:none}
+  .dailyChip{border:1px solid rgba(255,183,3,.65);cursor:pointer;border-radius:999px;
+    padding:5px 12px;background:linear-gradient(165deg,rgba(64,52,140,.85),rgba(30,25,76,.92));
+    color:#ffd166;font-family:var(--font);font-weight:950;font-size:12px;white-space:nowrap}
+  .dailyChip:active{transform:scale(.96)}
+  .saveBox{grid-column:1/-1;display:flex;flex-direction:column;gap:7px;padding:10px 2px 2px;
+    border-top:1px solid rgba(255,243,214,.18)}
+  .saveBox label{font-weight:950;color:#fff3d6}
+  .saveBox small{color:#aaa0e8;font-weight:750}
+  #saveCode{width:100%;box-sizing:border-box;resize:vertical;min-height:52px;border-radius:10px;
+    border:1px solid rgba(255,183,3,.5);background:rgba(20,17,52,.85);color:#fff3d6;
+    font-family:monospace;font-size:11px;padding:8px;word-break:break-all}
+  .saveBtns{display:flex;gap:8px}.saveBtns .toggle{flex:1}
+  .profileGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-height:430px){.profileGrid{grid-template-columns:repeat(4,1fr)}}
   #levelHint{display:none;color:#ffd166;font-weight:950;margin:2px 0 0;font-size:15px}
   #pause .card{max-height:94vh;width:min(680px,96vw);display:flex;flex-direction:column}
   #pauseBuild{overflow-y:auto;min-height:0;padding-right:4px}
@@ -1965,13 +1982,13 @@
         </nav>
         </section>
       <section class="titleArt" aria-hidden="true">
-      <img class="keyart" src="assets-own/title-poster.jpg?v=23" alt="Key art Lentera Bintang" width="1600" height="900">
+      <img class="keyart" src="assets-own/title-poster.jpg?v=24" alt="Key art Lentera Bintang" width="1600" height="900">
       </section>
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
       <div id="nextGoal" role="status"></div>
-      <div class="titleMeta"><span class="versionchip">v23</span></div>
+      <div class="titleMeta"><button class="dailyChip" id="dailyChip" aria-label="Misi Harian">☀ Misi 0/3</button><span class="versionchip">v24</span></div>
     </footer>
   </div>
 
@@ -1979,7 +1996,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v23</div></div>
+      <div class="versionchip">v24</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Portrait dan sprite karakter"></div>
@@ -2010,7 +2027,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v23</div></div>
+      <div class="versionchip">v24</div></div>
       <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="riskRow" id="riskRow" aria-label="Modifier risiko sukarela"></div><div class="chalRow" id="chalRow" aria-label="Tantangan preset sukarela"></div><div class="mapGrid" id="mapGrid"></div>
       <div id="prepRow" aria-label="Persiapan: bekal dan alat bantu">
         <div class="prepGroup"><div class="prepLab">BEKAL · 1 RUN</div><div class="prepChips" id="bekalChips"></div></div>
@@ -2024,7 +2041,7 @@
   </div>
   <div class="screen" id="garden" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v23</span></div>
+      <div class="brandline"><span class="versionchip">v24</span></div>
       <h2>Kebun Lentera</h2><p class="tag" id="gardenInfo"></p>
       <div class="gardenGrid" id="gardenGrid"></div>
       <p class="tag">Benih ★2 · tumbuh 10 menit (tetap tumbuh saat offline) · panen = Bekal / ★</p>
@@ -2076,7 +2093,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v23</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v24</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <div class="previewArt" id="sheetPly" role="img" aria-label="Portrait dan sprite character sheet"></div>
@@ -2113,19 +2130,26 @@
       <div class="setrow"><label>Efek (VFX)</label>
         <select id="setParticles"><option value="low">Rendah</option><option value="medium">Sedang</option><option value="high">Tinggi</option></select></div>
       <div class="setrow"><label>Kurangi Efek</label><button class="toggle" id="setReduceFx" aria-label="Kurangi efek untuk HP lemah"></button></div>
+      <div class="setrow"><label>Petunjuk Awal</label><button class="toggle" id="setTutorial" aria-label="Tampilkan lagi petunjuk awal">TAMPILKAN LAGI</button></div>
       <div class="setrow"><label>Joystick</label>
         <select id="setJoy"><option value="dynamic">Dinamis</option><option value="fixed">Tetap</option></select></div>
       <div class="setrow"><label>Analog Serangan</label><button class="toggle" id="setAimStick" aria-label="Analog serangan kanan"></button></div>
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v23</span></div>
+      <div class="saveBox">
+        <label for="saveCode">Kode Save</label>
+        <textarea id="saveCode" rows="3" spellcheck="false" placeholder="Ekspor: kode muncul di sini · Impor: tempel kode di sini" aria-label="Kode save Lentera Bintang"></textarea>
+        <div class="saveBtns"><button class="toggle" id="exportSaveBtn">⧉ Ekspor + Salin</button><button class="toggle" id="importSaveBtn">Impor</button></div>
+        <small>Pindah HP/browser: ekspor, simpan kodenya, impor di tempat baru. Impor menimpa save ini (save lama dibackup dulu).</small>
+      </div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v24</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v23</span></div>
+      <div class="brandline"><span class="versionchip">v24</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -2160,7 +2184,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v23</span></div>
+      <div class="brandline"><span class="versionchip">v24</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -2170,6 +2194,7 @@
         <button class="hubTab" data-tab="frag">Fragmen</button>
         <button class="hubTab" data-tab="ach">Pencapaian</button>
         <button class="hubTab" data-tab="build">Build</button>
+        <button class="hubTab" data-tab="profil">Profil</button>
       </div>
       <div class="poolInfo" id="poolInfo" style="display:none"></div>
       <div class="collGrid" id="collGrid"></div>
@@ -2293,7 +2318,7 @@ const fmt = s => Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 /* v16: save divalidasi penuh (sanitizeMeta di bawah, setelah data game
    terdefinisi). Save korup di-backup sebelum ditimpa; save lama sehat
    hanya bertambah field, progres tidak hilang. */
-const SAVE_VERSION=23;
+const SAVE_VERSION=24;
 const numClamp=(v,def,min,max)=>{
   const n=typeof v==="number"?v:(typeof v==="string"&&v.trim()!==""?Number(v):NaN);
   return Number.isFinite(n)?clamp(Math.floor(n),min,max):def; };
@@ -2353,12 +2378,15 @@ Meta.bond=Object.assign({},Meta.bond||{});              // XP ikatan per hero
 Meta.counters=Object.assign({elites:0,forges:0,stamps:0,bengkel:0,awakens:0,eclipse:0,
   hardWins:0,endlessBest:0,endlessKills:0,bestLevel:0,maps:{},
   fajarWins:0,nyawaWins:0,bossFast:0,bossBestSec:0,maxForgesRun:0,wallKills:0,
-  chalUtama:0,chalBekal:0,chalGerombolan:0,affixKills:0,arenaEvents:0,bossPhase2:0},Meta.counters||{});
+  chalUtama:0,chalBekal:0,chalGerombolan:0,affixKills:0,arenaEvents:0,bossPhase2:0,dailyDone:0},Meta.counters||{});
 Meta.records=(Meta.records&&typeof Meta.records==="object"&&!Array.isArray(Meta.records))?Meta.records:{}; // v18 rekor per map+mode
 Meta.counters.maps=Object.assign({},Meta.counters.maps||{});
+Meta.counters.heroRuns=Object.assign({},Meta.counters.heroRuns||{}); // v24 profil
+Meta.counters.mapRuns=Object.assign({},Meta.counters.mapRuns||{});
+Meta.daily=(Meta.daily&&typeof Meta.daily==="object"&&!Array.isArray(Meta.daily))?Meta.daily:null; // v24 misi harian
 Meta.setup.mode=["normal","pekat","endless","fajar"].includes(Meta.setup.mode)?Meta.setup.mode:"normal";
 
-Meta.tutorialDone=!!Meta.tutorialDone||Meta.runs>1; // v14: save lama tidak diganggu tutorial
+Meta.tutorialDone=!!Meta.tutorialDone||Meta.wins>0||Meta.runs>3; // v14/v24: pemain lama tidak diganggu petunjuk
 /* v15: fragmen lentera, modifier risiko, pendamping — skema hanya bertambah */
 Meta.fragments=Object.assign({},Meta.fragments||{});
 Meta.companions=Object.assign({},Meta.companions||{});
@@ -2640,6 +2668,7 @@ function checkAchievements(notify=true){
 }
 function renderAchievements(box){
   if(!box) return; box.innerHTML="";
+  renderDailyPanel(box); // v24 misi harian di panel Pencapaian
   const done=ACHIEVEMENTS.filter(a=>Meta.achievements[a.id]).length;
   const head=document.createElement("div"); head.className="achCard done"; head.style.gridColumn="1/-1";
   head.innerHTML=`<b>🏆 ${done}/${ACHIEVEMENTS.length} pencapaian</b><small>Reward bintang langsung masuk saat tercapai.</small>`;
@@ -2670,6 +2699,233 @@ function nextGoal(){
   return {id:a.id,name:a.name,prog:p,goal:a.goal,stars:a.stars,
     text:`🎯 <b>${a.name}</b> ${p.toLocaleString("id-ID")}/${a.goal.toLocaleString("id-ID")} · ★+${a.stars}`};
 }
+
+/* ================= v24: Misi Harian, Profil, Ekspor/Impor Save =================
+   Misi Harian: 3 misi deterministik dari tanggal lokal (seed FNV+LCG,
+   tanggal sama = misi sama di perangkat mana pun), progres lintas run,
+   reward bintang/bekal langsung masuk + toast, reset tengah malam lokal
+   (ensureDaily dipanggil di sync UI/run + interval 30 dtk saat app terbuka).
+   Orisinal Gerhana Amber, teks ringkas. */
+let _dailyDateOverride=null; // hanya untuk QC reset (tanggal dimajukan)
+function dailyDateStr(d){
+  if(_dailyDateOverride) return _dailyDateOverride;
+  d=d||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+const DAILY_TYPES=["kill","level","elite","forge","winmap","hero"];
+function dailyMissionsFor(dateStr){
+  let seed=2166136261;
+  const key="lb-daily-"+dateStr;
+  for(let i=0;i<key.length;i++) seed=Math.imul(seed^key.charCodeAt(i),16777619);
+  let st=seed>>>0;
+  const rnd=()=>{ st=(Math.imul(st,1664525)+1013904223)>>>0; return st/4294967296; };
+  const pick=arr=>arr[Math.floor(rnd()*arr.length)];
+  const types=[...DAILY_TYPES];
+  for(let i=types.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [types[i],types[j]]=[types[j],types[i]]; }
+  return types.slice(0,3).map(type=>{
+    if(type==="kill"){ const target=pick([150,250,350]);
+      return {id:type,type,ic:"✦",target,reward:{stars:target/25},
+        label:`Kalahkan ${target} musuh`}; }
+    if(type==="level"){ const target=pick([12,16,20]);
+      return {id:type,type,ic:"⬆",target,reward:{stars:target===12?8:target===16?12:16},
+        label:`Capai Level ${target} dalam 1 run`}; }
+    if(type==="elite"){ const target=pick([2,3,4]);
+      return {id:type,type,ic:"♛",target,reward:{bekal:pick(BEKAL).id},
+        label:`Tumbangkan ${target} elite/mini-boss`}; }
+    if(type==="forge"){ const target=pick([1,2]);
+      return {id:type,type,ic:"⚒",target,reward:{stars:target===1?12:20},
+        label:`Forge ${target}× Combine`}; }
+    if(type==="winmap"){ const m=pick(MAPS);
+      return {id:type,type,ic:"☾",target:1,map:m.id,
+        reward:{stars:m.id==="reruntuhan"?20:m.id==="rawa"?16:14},
+        label:`Menang di ${m.name}`}; }
+    const h=pick(UNLOCKS.filter(u=>u.kind==="character"));
+    return {id:type,type,ic:"🏮",target:1,hero:h.id,reward:{bekal:pick(BEKAL).id},
+      label:`Selesaikan run dengan ${h.name}`};
+  });
+}
+function dailyRewardText(m){
+  return m.reward.bekal?bekalById(m.reward.bekal).ic+" "+bekalById(m.reward.bekal).name
+    :"★+"+m.reward.stars;
+}
+function ensureDaily(){
+  const today=dailyDateStr();
+  if(!Meta.daily||Meta.daily.date!==today){
+    Meta.daily={date:today,prog:{},done:{}};
+    saveMeta();
+  }
+  if(!Meta.daily.prog) Meta.daily.prog={};
+  if(!Meta.daily.done) Meta.daily.done={};
+  return Meta.daily;
+}
+function dailyDoneCount(){
+  const d=ensureDaily();
+  return dailyMissionsFor(d.date).filter(m=>d.done[m.id]).length;
+}
+/* progres misi: mode "add" (kill/elite/forge) atau "max" (level).
+   match={k:"map"|"hero",v:id} untuk misi menang-map / pakai-hero.
+   Kill di-batch pemanggil (tiap 25 + sisa di akhir run) agar tidak
+   saveMeta tiap kill di kerumunan. */
+function dailyProgress(type,amount,mode,match){
+  amount=amount==null?1:amount;
+  const d=ensureDaily();
+  const m=dailyMissionsFor(d.date).find(x=>x.type===type);
+  if(!m||d.done[m.id]) return false;
+  if(match&&m[match.k]!==match.v) return false;
+  const before=d.prog[m.id]||0;
+  const after=mode==="max"?Math.max(before,amount):before+amount;
+  if(after<=before) return false;
+  d.prog[m.id]=Math.min(after,m.target);
+  if(d.prog[m.id]>=m.target){
+    d.done[m.id]=true;
+    Meta.counters.dailyDone=(Meta.counters.dailyDone||0)+1;
+    let rewardTxt;
+    if(m.reward.bekal&&bekalStock(m.reward.bekal)<BEKAL_CAP){
+      Meta.bekal[m.reward.bekal]=bekalStock(m.reward.bekal)+1;
+      rewardTxt=dailyRewardText(m);
+    }else if(m.reward.bekal){ Meta.stars+=8; rewardTxt="★+8 (bekal penuh)"; }
+    else { Meta.stars+=m.reward.stars; rewardTxt="★+"+m.reward.stars; }
+    saveMeta(); Snd.achievement();
+    showToast(`☀ <b>Misi Harian selesai</b> · ${m.label} · ${rewardTxt}`);
+    syncMetaUI();
+    return true;
+  }
+  saveMeta();
+  return false;
+}
+function renderDailyPanel(box){
+  const d=ensureDaily(), missions=dailyMissionsFor(d.date);
+  const doneN=missions.filter(m=>d.done[m.id]).length;
+  const head=document.createElement("div"); head.className="achCard done";
+  head.style.gridColumn="1/-1"; head.classList.add("dailyHead");
+  head.innerHTML=`<b>☀ Misi Harian · ${doneN}/3 selesai</b><small>Reset tengah malam · progres lintas run · reward langsung masuk.</small>`;
+  box.appendChild(head);
+  missions.forEach(m=>{
+    const p=Math.min(d.prog[m.id]||0,m.target), isDone=!!d.done[m.id];
+    const el=document.createElement("div");
+    el.className="achCard dailyCard"+(isDone?" done":""); el.dataset.daily=m.id;
+    el.innerHTML=`<b>${isDone?"☀":"☆"} ${m.ic} ${m.label}</b>`+
+      `<div class="achBar"><i style="width:${Math.round(p/m.target*100)}%"></i></div>`+
+      `<div class="achMeta"><span>${p}/${m.target}</span>`+
+      `<span>${isDone?"SELESAI":dailyRewardText(m)}</span></div>`;
+    box.appendChild(el);
+  });
+}
+window.dailyMissionsFor=dailyMissionsFor; window.dailyProgress=dailyProgress;
+window.ensureDaily=ensureDaily; window.dailyDateStr=dailyDateStr;
+window.__lbSetDailyDate=s=>{ _dailyDateOverride=s||null; };
+
+/* v24 Profil & Statistik: dari counter yang sudah ada + heroRuns/mapRuns
+   aditif (run lama sebelum v24: hero favorit jatuh ke Ikatan tertinggi). */
+function profileStats(){
+  const heroRuns=Meta.counters.heroRuns||{}, mapRuns=Meta.counters.mapRuns||{};
+  let favHero=null,favHeroN=0;
+  for(const [id,n] of Object.entries(heroRuns))
+    if(n>favHeroN){ favHero=id; favHeroN=n; }
+  let favHeroNote=favHero?favHeroN+" run":"";
+  if(!favHero){
+    let bestBond=0;
+    for(const u of UNLOCKS.filter(x=>x.kind==="character")){
+      const xp=Meta.bond[u.id]||0;
+      if(xp>bestBond){ bestBond=xp; favHero=u.id; } }
+    favHeroNote=favHero?"Ikatan Lv"+bondInfo(favHero).lv:"";
+  }
+  let favMap=null,favMapN=0;
+  for(const [id,n] of Object.entries(mapRuns))
+    if(n>favMapN){ favMap=id; favMapN=n; }
+  const totalSec=Meta.totalTime||0;
+  const timeTxt=totalSec>=3600?Math.floor(totalSec/3600)+"j "+Math.floor(totalSec%3600/60)+"m":fmt(totalSec);
+  return {runs:Meta.runs||0,wins:Meta.wins||0,
+    winRate:Meta.runs?Math.round((Meta.wins||0)/Meta.runs*100):0,
+    kills:Meta.totalKills||0,gems:Meta.totalGems||0,timeTxt,
+    favHero:favHero?unlockById(favHero).name:"—",favHeroNote,
+    favMap:favMap?(MAPS.find(m=>m.id===favMap)||{}).name||"—":"—",
+    favMapNote:favMap?favMapN+" run":"",
+    forges:Meta.counters.forges||0,chests:Meta.chests||0,
+    elites:Meta.counters.elites||0,bestLevel:Meta.counters.bestLevel||0,
+    achievements:Object.keys(Meta.achievements||{}).filter(k=>Meta.achievements[k]).length,
+    dailyDone:Meta.counters.dailyDone||0};
+}
+function renderProfile(grid){
+  const p=profileStats();
+  grid.className="profileGrid";
+  const rows=[
+    ["▶ Run",p.runs,"total mulai run"],["♛ Menang",p.wins,p.winRate+"% dari run"],
+    ["✦ Kill",p.kills.toLocaleString("id-ID"),"total musuh kalah"],
+    ["◷ Waktu main",p.timeTxt,"total di arena"],
+    ["🏮 Hero favorit",p.favHero,p.favHeroNote||"belum ada data"],
+    ["☾ Map favorit",p.favMap,p.favMapNote||"belum ada data"],
+    ["⚒ Forge",p.forges,"Combine ditempa"],["▦ Peti Gerhana",p.chests,"peti boss dibuka"],
+    ["♛ Elite tumbang",p.elites,"elite + mini-boss"],
+    ["⬆ Level terbaik",p.bestLevel,"dalam 1 run"],
+    ["🏆 Pencapaian",p.achievements+"/"+ACHIEVEMENTS.length,"selesai"],
+    ["☀ Misi Harian",p.dailyDone,"total selesai"],
+  ];
+  rows.forEach(([label,val,note])=>{
+    const d=document.createElement("div"); d.className="achCard profileCard";
+    d.innerHTML=`<b>${label}</b><div class="achMeta"><span style="font-size:17px;color:#ffd166">${val}</span></div><small>${note}</small>`;
+    grid.appendChild(d);
+  });
+}
+window.profileStats=profileStats;
+
+/* v24 Ekspor/Impor Save: kode teks base64url JSON {meta+settings} +
+   checksum FNV. Tanpa data sensitif (hanya progres game). Impor:
+   sanitize penuh, save lama di-backup sebelum ditimpa, kode rusak
+   ditolak tanpa mengubah apa pun. */
+const SAVE_CODE_PREFIX="LB24.";
+function saveChecksum(str){
+  let h=2166136261;
+  for(let i=0;i<str.length;i++) h=Math.imul(h^str.charCodeAt(i),16777619);
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+function b64urlEncode(str){
+  const bytes=new TextEncoder().encode(str); let bin="";
+  bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(code){
+  if(!/^[A-Za-z0-9_-]+$/.test(code)) throw new Error("charset");
+  const b64=code.replace(/-/g,"+").replace(/_/g,"/");
+  const bin=atob(b64+"=".repeat((4-b64.length%4)%4));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function exportSaveCode(){
+  const body=JSON.stringify({app:"lentera-bintang",v:SAVE_VERSION,meta:Meta,settings:Settings});
+  return SAVE_CODE_PREFIX+b64urlEncode(JSON.stringify({sum:saveChecksum(body),body}));
+}
+function parseSaveCode(code){
+  try{
+    const clean=String(code||"").trim();
+    if(!clean.startsWith(SAVE_CODE_PREFIX)) return null;
+    const wrapped=JSON.parse(b64urlDecode(clean.slice(SAVE_CODE_PREFIX.length)));
+    if(!wrapped||typeof wrapped.body!=="string"||wrapped.sum!==saveChecksum(wrapped.body)) return null;
+    const payload=JSON.parse(wrapped.body);
+    if(!payload||payload.app!=="lentera-bintang"||
+       !payload.meta||typeof payload.meta!=="object"||Array.isArray(payload.meta)) return null;
+    return {meta:sanitizeMeta(payload.meta),settings:sanitizeSettings(payload.settings||{})};
+  }catch(e){ return null; }
+}
+function importSaveCode(code){
+  const parsed=parseSaveCode(code);
+  if(!parsed) return {ok:false,reason:"Kode rusak / bukan kode Lentera Bintang"};
+  store.backup("meta",store.raw("meta")||JSON.stringify(Meta));
+  store.backup("settings",store.raw("settings")||JSON.stringify(Settings));
+  for(const k of Object.keys(Meta)) if(!(k in parsed.meta)) delete Meta[k];
+  Object.assign(Meta,parsed.meta);
+  Object.assign(Settings,parsed.settings);
+  Snd.muted=Settings.muted;
+  saveMeta(); saveSettings(); ensureDaily(); checkAchievements(false); // v24 progres impor dihargai diam-diam
+  syncSettingsUI(); syncMetaUI(); syncSetupUI(); syncCharacterUI(); syncMapUI();
+  if(window.updateArtPreview) window.updateArtPreview();
+  if(window.LB){ window.LB.applySkin(); window.LB.applyAmbientQuality(); }
+  return {ok:true};
+}
+window.exportSaveCode=exportSaveCode; window.parseSaveCode=parseSaveCode;
+window.importSaveCode=importSaveCode;
+
 const currentMap=()=>MAPS.find(m=>m.id===Meta.setup.map)||MAPS[0];
 const startSkill=()=>START_SKILLS.find(x=>x.id===Meta.setup.skill)||START_SKILLS[0];
 const UNLOCKS=[
@@ -2917,11 +3173,16 @@ function syncSettingsUI(){
     hp.classList.toggle("on",Settings.haptic); }
   const rf=$("setReduceFx"); if(rf){ rf.textContent=Settings.reduceFx?"NYALA":"MATI";
     rf.classList.toggle("on",Settings.reduceFx); }
+  const tb=$("setTutorial"); if(tb){ tb.textContent=Meta.tutorialDone?"TAMPILKAN LAGI":"AKAN MUNCUL";
+    tb.classList.toggle("on",!Meta.tutorialDone); }
   applyAimMode();
   $("setDisplay").value=Settings.display;
   const mb=$("muteBtn"); if(mb){ mb.textContent=Snd.muted?"MATI":"NYALA"; mb.classList.toggle("on",!Snd.muted); }
 }
 function syncMetaUI(){
+  ensureDaily(); // v24 reset tengah malam saat UI disegarkan
+  const dc=$("dailyChip");
+  if(dc) dc.textContent=`☀ Misi ${dailyDoneCount()}/3`;
   $("metaBar").innerHTML=
     `<span class="metachip">★ ${Meta.stars}</span>`+
     `<span class="metachip">♛ ${Meta.wins}</span>`+
@@ -3165,7 +3426,7 @@ function syncMapUI(){
     const b=document.createElement("button");
     b.className="mapCard"+(Meta.setup.map===m.id?" sel":"");
     b.title=m.desc+" "+m.foes;
-    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=23);background-size:cover;background-position:center"></div>
+    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=24);background-size:cover;background-position:center"></div>
       <div class="mapBody"><h3>${m.name}</h3>
       <div class="mapMeta"><span>${Meta.setup.mode==="fajar"?"✦ 1.000 kill":"◷ "+fmt(m.dur)}</span><span>${m.diff}</span><span>${Meta.setup.mode==="fajar"?"Spawn standar · meta netral":{padang:"Seimbang",rawa:"XP +25% · cepat +10%",reruntuhan:"DMG +15% · HP +22%"}[m.id]}</span><span class="bossChip">${Meta.setup.mode==="fajar"?"◆ Tanpa boss":m.boss.replace("Boss: ","◆ ")}</span><span class="recordChip">🏆 ${recordText(Meta.setup.mode,m.id)}</span></div></div>`;
     b.onclick=()=>{ Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
@@ -3497,7 +3758,7 @@ function artIcon(id){
     const i=ART_ICON_ORDER[cat].indexOf(id); if(i<0) continue;
     const [file,cols,rows]=ART_SHEETS[cat];
     const idx=cat==="ultimate"?i+6:i, c=idx%cols, r=Math.floor(idx/cols);
-    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=23);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
+    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=24);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
   }
   if(id==="fallback-heal") return artIcon("hp");
   if(id==="fallback-star") return artIcon("nova");
@@ -3508,16 +3769,16 @@ function artIcon(id){
 }
 const HERO_ORDER=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria"];
 function portraitArt(heroId,cls="optPortrait"){
-  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=23);background-size:400% 300%;background-position:0% 0%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=24);background-size:400% 300%;background-position:0% 0%"></span>`;
 }
 /* v10.1: ikon Slot Gerhana khusus (api,es,petir,racun,lentera,mata bulan,bintang wild) */
 function slotArt(idx){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=23);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
+  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=24);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
 }
 function propArt(idx,cls="artIc"){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=23);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=24);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
 }
 function unlockIcon(u){
   if(u.kind==="character") return portraitArt(u.id);
@@ -3543,8 +3804,8 @@ function updateArtPreview(){
   const paint=(el,heroId,row)=>{
     if(!el) return;
     const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
-    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=23);background-position:${c*50}% ${r*100}%"></span>`+
-      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=23);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
+    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=24);background-position:${c*50}% ${r*100}%"></span>`+
+      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=24);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
   };
   paint($("plyPreview"),Meta.equipped.character,0);
   paint($("sheetPly"),hero,sheetPoseRow);
@@ -3838,7 +4099,7 @@ function sanitizeMetaDetailed(raw){
     for(const k of ["elites","forges","stamps","bengkel","awakens","eclipse",
                     "hardWins","endlessBest","endlessKills","bestLevel",
                     "fajarWins","nyawaWins","bossFast","bossBestSec","maxForgesRun","wallKills",
-                    "chalUtama","chalBekal","chalGerombolan","affixKills","arenaEvents","bossPhase2"]){
+                    "chalUtama","chalBekal","chalGerombolan","affixKills","arenaEvents","bossPhase2","dailyDone"]){
       const v=rawC?rawC[k]:undefined;
       counters[k]=v===undefined?0:numClamp(v,0,0,9999999);
       if(v!==undefined&&counters[k]!==v) fixed=true; }
@@ -3849,7 +4110,44 @@ function sanitizeMetaDetailed(raw){
       for(const [k,v] of Object.entries(rawMaps)){
         if(MAPS.some(m=>m.id===k)&&v===true) counters.maps[k]=true;
         else fixed=true; }
+    /* v24 profil: run per hero/map, whitelist id */
+    const intSub=(key,allowed)=>{
+      const rawSub=rawC?rawC[key]:undefined, sub={};
+      if(rawSub!==undefined&&(!rawSub||typeof rawSub!=="object"||Array.isArray(rawSub))) fixed=true;
+      if(rawSub&&typeof rawSub==="object"&&!Array.isArray(rawSub))
+        for(const [k,v] of Object.entries(rawSub)){
+          if(!allowed.includes(k)){ fixed=true; continue; }
+          const cv=numClamp(v,0,0,999999);
+          if(cv!==v) fixed=true;
+          if(cv>0) sub[k]=cv; }
+      return sub; };
+    counters.heroRuns=intSub("heroRuns",UNLOCKS.filter(u=>u.kind==="character").map(u=>u.id));
+    counters.mapRuns=intSub("mapRuns",MAPS.map(m=>m.id));
     out.counters=counters; }
+  /* v24 misi harian: tanggal hari ini + progres/done whitelist tipe misi.
+     Tanggal basi (kemarin) = reset normal tengah malam, bukan korup. */
+  { const rawD=(r.daily&&typeof r.daily==="object"&&!Array.isArray(r.daily))?r.daily:null;
+    if(r.daily!==undefined&&r.daily!==null&&!rawD) fixed=true;
+    const today=dailyDateStr();
+    if(!rawD||rawD.date!==today){
+      if(rawD&&typeof rawD.date==="string"&&!/^\d{4}-\d{2}-\d{2}$/.test(rawD.date)) fixed=true;
+      out.daily={date:today,prog:{},done:{}};
+    }else{
+      const prog={},done={};
+      const rawProg=(rawD.prog&&typeof rawD.prog==="object"&&!Array.isArray(rawD.prog))?rawD.prog:null;
+      if(rawD.prog!==undefined&&!rawProg) fixed=true;
+      if(rawProg) for(const [k,v] of Object.entries(rawProg)){
+        if(!DAILY_TYPES.includes(k)){ fixed=true; continue; }
+        const cv=numClamp(v,0,0,99999);
+        if(cv!==v) fixed=true;
+        if(cv>0) prog[k]=cv; }
+      const rawDone=(rawD.done&&typeof rawD.done==="object"&&!Array.isArray(rawD.done))?rawD.done:null;
+      if(rawD.done!==undefined&&!rawDone) fixed=true;
+      if(rawDone) for(const [k,v] of Object.entries(rawDone)){
+        if(DAILY_TYPES.includes(k)&&v===true) done[k]=true;
+        else fixed=true; }
+      out.daily={date:today,prog,done};
+    } }
 
   /* lastBuild: guard Array.isArray untuk upgrades/evolutions */
   if(r.lastBuild===undefined||r.lastBuild===null) out.lastBuild=null;
@@ -4006,7 +4304,7 @@ function sanitizeMetaDetailed(raw){
   /* v18 Lomba Fajar terkunci sampai menang 1x (save lama sudah menang = terbuka) */
   if(out.setup.mode==="fajar"&&out.wins<1){ out.setup.mode="normal"; fixed=true; }
 
-  out.tutorialDone=r.tutorialDone===true||out.runs>1;
+  out.tutorialDone=r.tutorialDone===true||out.wins>0||out.runs>3; // v24 pemain lama bebas petunjuk
   if(r.tutorialDone!==undefined&&typeof r.tutorialDone!=="boolean") fixed=true;
   out.saveVersion=SAVE_VERSION;
   return {meta:out,fixed};
@@ -4207,20 +4505,20 @@ class Play extends Phaser.Scene{
   constructor(){ super("play"); }
   preload(){
     // v9: sheet art mini pixel (WebP) — hero 4x3, musuh/boss 4 frame, props, tekstur
-    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=23",{frameWidth:208,frameHeight:176}));
+    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=24",{frameWidth:208,frameHeight:176}));
     ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade"]
-      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=23",{frameWidth:208,frameHeight:176}));
-    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=23",{frameWidth:232,frameHeight:200});
+      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=24",{frameWidth:208,frameHeight:176}));
+    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=24",{frameWidth:232,frameHeight:200});
     ["padang","rawa","reruntuhan"].forEach(m=>{
-      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=23",{frameWidth:272,frameHeight:240});
-      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=23");
+      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=24",{frameWidth:272,frameHeight:240});
+      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=24");
     });
-    this.load.spritesheet("props","assets-own/props.webp?v=23",{frameWidth:256,frameHeight:256});
+    this.load.spritesheet("props","assets-own/props.webp?v=24",{frameWidth:256,frameHeight:256});
     // v10: ikon ilustrasi dipakai juga sebagai proyektil/VFX arena
-    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=23",{frameWidth:128,frameHeight:128});
-    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=23",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=24",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=24",{frameWidth:128,frameHeight:128});
     // v10.1: sprite proyektil/VFX asli 4x3 hadap kanan
-    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=23",{frameWidth:192,frameHeight:144});
+    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=24",{frameWidth:192,frameHeight:144});
     this.load.on("loaderror",f=>{ window.__artLoadError=(window.__artLoadError||[]).concat(f.key); });
   }
   makeArtAnims(){
@@ -5253,6 +5551,7 @@ class Play extends Phaser.Scene{
     $("bossbar").style.display="none";
     /* v14 tutorial run pertama: 4 langkah ikon, tanpa teks panjang */
     this.tutorial=!Meta.tutorialDone; this.tutStep=0; this.dashUsed=false;
+    this._dailyKillBatch=0; this._dailyWinCounted=false; // v24
     this.ultCdUntil=0; this._adrBucket=6; this._adrBucketAt=0; this._bossAddT=5; // v22
     this._lowHpAt=0; Snd.intensity=0; Snd.intensityTarget=0;
     const lh=$("lowHp"); if(lh){ lh.style.opacity="0"; lh.classList.remove("critical"); }
@@ -5298,7 +5597,11 @@ class Play extends Phaser.Scene{
   }
 
   startGame(){
-    Snd.init(); Snd.duck(false); Meta.runs++; saveMeta(); this.resetRun(true); this.mode="playing";
+    Snd.init(); Snd.duck(false); Meta.runs++;
+    /* v24 profil: run per hero/map */
+    Meta.counters.heroRuns[Meta.equipped.character]=(Meta.counters.heroRuns[Meta.equipped.character]||0)+1;
+    Meta.counters.mapRuns[Meta.setup.map]=(Meta.counters.mapRuns[Meta.setup.map]||0)+1;
+    ensureDaily(); saveMeta(); this.resetRun(true); this.mode="playing";
     this.syncTutorial(); // v14: resetRun berjalan sebelum mode playing
     hideScreens();
     $("hudLayer").style.display="block";
@@ -5362,6 +5665,11 @@ class Play extends Phaser.Scene{
     this.hideBossIntro(false); this.arenaEvent=null; this.arenaFogT=0;
     Snd.intensity=0; Snd.intensityTarget=0; const lhEl=$("lowHp"); if(lhEl) lhEl.style.opacity="0";
     const won=win||this.endlessWon;
+    /* v24 misi harian: sisa batch kill + selesai run hero + menang map */
+    if(this._dailyKillBatch){ dailyProgress("kill",this._dailyKillBatch); this._dailyKillBatch=0; }
+    dailyProgress("hero",1,"add",{k:"hero",v:this.stats?this.stats.kit:Meta.equipped.character});
+    if(won&&!this._dailyWinCounted){ this._dailyWinCounted=true;
+      dailyProgress("winmap",1,"add",{k:"map",v:this.map.id}); }
     const endlessSec=this.endless?Math.max(0,Math.floor(this.time-this.endlessAt)):0;
     /* v16: rincian bintang run + menang/bertahan + pekat + risiko,
        jumlahnya persis total yang masuk */
@@ -5644,8 +5952,8 @@ class Play extends Phaser.Scene{
   syncTutorial(){
     const el=$("tutorial"); if(!el) return;
     if(!this.tutorial||this.mode!=="playing"){ el.style.display="none"; return; }
-    const steps=[["🕹","Gerak — senjata menembak sendiri"],["◆","Ambil kristal XP"],
-      ["⬆","Naik level — pilih 1 kartu"],["💨","Dash untuk menghindar"]];
+    const steps=[["🕹","Gerak — senjata menembak sendiri"],["◆","Ambil permata XP"],
+      ["⬆","Naik level — pilih 1 kartu"],["💨","Dash / Ultimate ✦ saat penuh"]];
     const st=steps[Math.min(this.tutStep,3)];
     $("tutIc").textContent=st[0]; $("tutText").textContent=st[1];
     [...$("tutDots").children].forEach((d,i)=>d.classList.toggle("on",i<=this.tutStep));
@@ -6846,6 +7154,9 @@ class Play extends Phaser.Scene{
 
   killEnemy(e){
     e.hp=0; this.kills++;
+    /* v24 misi kill di-batch tiap 25 (sisa di-flush akhir run) */
+    this._dailyKillBatch=(this._dailyKillBatch||0)+1;
+    if(this._dailyKillBatch>=25){ dailyProgress("kill",this._dailyKillBatch); this._dailyKillBatch=0; }
     const {x,y}=e.spr;
     this.clearTelegraph(e);
     this.deathFx(x,y,e.type,e.elite,e.artType||e.type);
@@ -6880,7 +7191,7 @@ class Play extends Phaser.Scene{
     this.dropGem(x,y,e.xp+(e.stolen||0));
     if(this.stats.lifesteal) this.healPlayer(this.stats.lifesteal);
     if(e.midBoss){ this.midBoss=null; this.runStars+=this.runMode==="pekat"?5:3;
-      Meta.counters.elites++; saveMeta(); checkAchievements();
+      Meta.counters.elites++; saveMeta(); checkAchievements(); dailyProgress("elite",1); // v24
       this.dropStamp(x,y-44);
       this.maybeDropFragment(x+6,y-70,"midBoss");
       this.dropHeart(x+30,y+12); this.dropMagnet(x-34,y-16);
@@ -6890,7 +7201,7 @@ class Play extends Phaser.Scene{
     else if(e.elite){ this.dropStamp(x,y-44); // v12: segel terjamin dari elite
       this.maybeDropFragment(x-6,y-70,"elite");
       this.dropHeart(x+26,y+10); this.runStars+=this.runMode==="pekat"?2:1;
-      Meta.counters.elites++; saveMeta(); checkAchievements();
+      Meta.counters.elites++; saveMeta(); checkAchievements(); dailyProgress("elite",1); // v24
       this.progressQuest("elite",1);
       if(deadAffix){ /* v21 reward afiks lebih: bintang + permata besar */
         this.runStars+=1; this.dropGem(x,y-24,12);
@@ -6993,6 +7304,7 @@ class Play extends Phaser.Scene{
     if(this.mode!=="playing"||this.special) return false;
     if((this.adrenaline||0)<100){ Snd.denied(); return false; }
     this.adrenaline=0; this.ultCdUntil=this.time+20; // v22
+    if(this.tutorial&&this.tutStep>=3) this.finishTutorial(); // v24 ultimate = langkah akhir
     const kit=kitFor(this.stats.kit);
     const targets=this.specialTargets(5);
     this.special={phase:0,t:0,kit:this.stats.kit,
@@ -7697,6 +8009,7 @@ class Play extends Phaser.Scene{
   }
   levelUp(){
     this.xp-=this.xpNext; this.level++;
+    dailyProgress("level",this.level,"max"); // v24
     this.xpNext=Math.round(5+(this.level-1)*5.5);
     this.mode="levelup"; this.hideShrinePointer(); Snd.level();
     this.levelFx();
@@ -7931,7 +8244,7 @@ class Play extends Phaser.Scene{
     if(this.heldCard&&(this.heldCard.id===c.a||this.heldCard.id===c.b)) this.heldCard=null;
     this.combined[c.id]=true; c.apply(this.stats);
     this.noteForge();
-    Meta.seenCombines[c.id]=true; Meta.counters.forges++; saveMeta(); checkAchievements();
+    Meta.seenCombines[c.id]=true; Meta.counters.forges++; saveMeta(); checkAchievements(); dailyProgress("forge",1); // v24
     this.rebuildOrbiters(); this.syncBuildTray();
     hideScreens(); this.mode="playing";
     this.banner("COMBINE: "+c.name.toUpperCase(),"SATU SLOT AKTIF BEBAS KEMBALI");
@@ -9355,7 +9668,7 @@ class Play extends Phaser.Scene{
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
     ok("v16 chip + seamless tanpa border-image + aset sendiri",
-      document.querySelector(".versionchip").textContent==="v23"&&
+      document.querySelector(".versionchip").textContent==="v24"&&
       this.textures.exists("proj-vfx")&&
       !getComputedStyle(document.querySelector(".card")).borderImageSource.includes("ui-panel")&&
       !getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn")&&
@@ -10192,7 +10505,7 @@ class Play extends Phaser.Scene{
       const shown=this.tutorial&&$("tutorial").style.display==="flex"&&
         $("tutText").textContent.includes("Gerak");
       this.advanceTutorial(1);
-      const step2=$("tutText").textContent.includes("kristal");
+      const step2=$("tutText").textContent.includes("permata");
       this.advanceTutorial(3);
       this.dashReadyAt=0; this.tryDash();
       const done=!this.tutorial&&Meta.tutorialDone===true&&
@@ -10319,7 +10632,7 @@ class Play extends Phaser.Scene{
       const okRes=t.includes("Pendamping: Kunang Penyembuh")&&
         t.includes("Risiko: Ombak Rapat, Saku Sempit")&&
         t.includes("Fragmen baru: Kaca Fajar");
-      const chip=document.querySelector(".versionchip").textContent==="v23";
+      const chip=document.querySelector(".versionchip").textContent==="v24";
       Meta.companions=snap.comp; Meta.setup.companion=snap.sel;
       Meta.setup.risks=snap.risks; Meta.fragments=snap.frag;
       saveMeta(); syncMapUI(); this.startGame();
@@ -10338,7 +10651,7 @@ class Play extends Phaser.Scene{
         fragments:{"frag-padang-1":true,"frag-x":true},
         bond:{penjaga:999999,hantu:5}});
       const attrTotal=Object.values(m.setup.attrs).reduce((a,b)=>a+b,0);
-      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===23&&
+      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===24&&
         m.perks.hp===8&&m.perks.dmg===0&&!("zzz" in m.perks)&&
         m.collection.ksatria===true&&!("pedang" in m.collection)&&!("hantu" in m.collection)&&
         m.equipped.character==="penjaga"&&m.equipped.weapon==="lentera"&&
@@ -10364,7 +10677,7 @@ class Play extends Phaser.Scene{
       return !fixed&&m.stars===40&&m.wins===2&&m.totalKills===640&&
         m.equipped.character==="tabib"&&m.perks.hp===1&&m.perks.dmg===1&&
         m.setup.attrs.vit===2&&Object.keys(m.fragments).length===0&&
-        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===23;
+        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===24;
     })());
     ok("v16 crit overflow jadi damage",(()=>{
       const mulOk=Math.abs(critOverflowMul(0.8)-1)<1e-9&&
@@ -10430,7 +10743,7 @@ class Play extends Phaser.Scene{
       return sumOk&&bdOk&&bondOk&&statOk&&nearOk;
     })());
     ok("v16 UI label X banner pause results tujuan pencapaian",(()=>{
-      const chip=document.querySelector(".versionchip").textContent==="v23";
+      const chip=document.querySelector(".versionchip").textContent==="v24";
       const resume=$("resumeBtn")&&$("resumeBtn").textContent.includes("Lanjut");
       const retry=$("retryBtn")&&$("retryBtn").textContent.includes("Ulang Setup Sama");
       const shop=$("endShopBtn")&&$("endShopBtn").textContent.includes("Toko");
@@ -10444,7 +10757,7 @@ class Play extends Phaser.Scene{
       syncMetaUI();
       const goalOk=$("nextGoal").textContent.includes("🎯");
       renderAchievements($("shopAchGrid"));
-      const cards=[...$("shopAchGrid").querySelectorAll(".achCard")].slice(1);
+      const cards=[...$("shopAchGrid").querySelectorAll(".achCard:not(.dailyCard):not(.dailyHead)")].slice(1); // v24 panel misi di atas
       const firstDone=cards.findIndex(c=>c.classList.contains("done"));
       const lastOpen=cards.map((c,i)=>c.classList.contains("done")?-1:i)
         .reduce((a,b)=>Math.max(a,b),-1);
@@ -10728,7 +11041,7 @@ class Play extends Phaser.Scene{
         counters:{fajarWins:2,nyawaWins:1,bossFast:3,maxForgesRun:2,endlessBest:200},
         records:{fajar:{padang:{time:321.44,zzz:9},mars:{time:1}},
           endless:{rawa:{sec:200,score:750,kills:40}},aneh:{padang:{time:1}}}});
-      return clean.saveVersion===23&&clean.setup.mode==="normal"&&
+      return clean.saveVersion===24&&clean.setup.mode==="normal"&&
         clean.setup.risks.nyawa===true&&clean.setup.risks.rapat===false&&
         clean.counters.fajarWins===2&&clean.counters.maxForgesRun===2&&
         clean.records.fajar.padang.time===321.4&&!clean.records.fajar.mars&&
@@ -10878,7 +11191,7 @@ class Play extends Phaser.Scene{
         setup:{skill:"orbit",map:"padang",mode:"normal",companion:"none",
           bekal:"sup",support:"perisai",attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}},
         perks:{hp:99,dmg:8}});
-      const sanOk=clean.saveVersion===23&&clean.bekal.sup===3&&clean.bekal.roti===2&&
+      const sanOk=clean.saveVersion===24&&clean.bekal.sup===3&&clean.bekal.roti===2&&
         !("aneh" in clean.bekal)&&clean.compLv.kunang===3&&clean.compLv.magnet===2&&
         !("naga" in clean.compLv)&&clean.garden.length===4&&
         clean.garden[0].at<=Date.now()&&clean.garden[2]===null&&
@@ -11051,7 +11364,7 @@ class Play extends Phaser.Scene{
           passives:[{id:"dmg",lv:4}],combines:["cincin-gerhana","aneh"],
           stamps:["bara","aneh"],companion:"kunang",compLv:9,bekal:"sup",
           support:"perisai",upgrades:[],evolutions:[]}});
-      const okClean=clean.saveVersion===23&&clean.stars===77&&
+      const okClean=clean.saveVersion===24&&clean.stars===77&&
         clean.forgePin==="cincin-gerhana"&&clean.setup.challenge==="utama"&&
         clean.counters.chalUtama===1&&clean.counters.chalGerombolan===3&&
         clean.records.normal.padang.challenge==="gerombolan"&&
@@ -11218,7 +11531,7 @@ class Play extends Phaser.Scene{
         setup:{skill:"orbit",map:"padang",mode:"normal",challenge:"utama",
           attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}},
         counters:{affixKills:7,arenaEvents:5,bossPhase2:2,maps:{padang:true}}});
-      const migOk=clean.saveVersion===23&&clean.stars===64&&
+      const migOk=clean.saveVersion===24&&clean.stars===64&&
         clean.counters.affixKills===7&&clean.counters.arenaEvents===5&&
         clean.counters.bossPhase2===2;
       const dirty=sanitizeMeta({counters:{affixKills:-3,arenaEvents:"x"}});
@@ -11366,7 +11679,91 @@ class Play extends Phaser.Scene{
         artIcon("sabitfajar").includes("skillIc")&&
         artIcon("multi").includes("icons-aktif")&&
         artIcon("clone").includes("icons-aktif");
-      return texOk&&dawnOk&&SAVE_VERSION===23;
+      return texOk&&dawnOk&&SAVE_VERSION===24;
+    })());
+    ok("v24 misi harian deterministik reward reset tengah malam",(()=>{
+      const snap={daily:JSON.parse(JSON.stringify(Meta.daily||null)),
+        stars:Meta.stars,bekal:{...Meta.bekal},dailyDone:Meta.counters.dailyDone||0};
+      window.__lbSetDailyDate("2026-12-20"); ensureDaily();
+      const m1=dailyMissionsFor("2026-12-20"), m2=dailyMissionsFor("2026-12-20");
+      const detOk=m1.length===3&&new Set(m1.map(m=>m.type)).size===3&&
+        JSON.stringify(m1)===JSON.stringify(m2)&&
+        m1.every(m=>DAILY_TYPES.includes(m.type)&&m.target>=1&&m.label.length>3);
+      /* selesaikan misi pertama apa pun tipenya, reward harus masuk */
+      const m=m1[0], stars0=Meta.stars,
+        bekal0=Object.values(Meta.bekal).reduce((a,b)=>a+b,0);
+      const match=m.type==="winmap"?{k:"map",v:m.map}
+        :m.type==="hero"?{k:"hero",v:m.hero}:null;
+      const doneOk=dailyProgress(m.type,m.target,m.type==="level"?"max":"add",match)===true&&
+        !!Meta.daily.done[m.id]&&dailyDoneCount()===1&&
+        (Meta.stars>stars0||Object.values(Meta.bekal).reduce((a,b)=>a+b,0)>bekal0)&&
+        Meta.counters.dailyDone===snap.dailyDone+1;
+      const chipOk=$("dailyChip").textContent.includes("1/3");
+      /* tanggal dimajukan = reset progres + misi tanggal baru */
+      window.__lbSetDailyDate("2026-12-21"); ensureDaily();
+      const resetOk=Meta.daily.date==="2026-12-21"&&
+        Object.keys(Meta.daily.prog).length===0&&
+        Object.keys(Meta.daily.done).length===0&&dailyDoneCount()===0;
+      window.__lbSetDailyDate(null);
+      Meta.daily=snap.daily; Meta.stars=snap.stars; Meta.bekal=snap.bekal;
+      Meta.counters.dailyDone=snap.dailyDone; ensureDaily(); saveMeta(); syncMetaUI();
+      return detOk&&doneOk&&chipOk&&resetOk;
+    })());
+    ok("v24 onboarding pemain lama bebas skip tidak menghalangi setting tampil lagi",(()=>{
+      const oldWin=sanitizeMeta({runs:1,wins:1,tutorialDone:false}).tutorialDone===true;
+      const oldRuns=sanitizeMeta({runs:4,wins:0,tutorialDone:false}).tutorialDone===true;
+      const fresh=sanitizeMeta({runs:1,wins:0,tutorialDone:false}).tutorialDone===false;
+      const pillOk=getComputedStyle($("tutorial")).pointerEvents==="none"&&
+        getComputedStyle($("tutSkip")).pointerEvents==="auto";
+      const btnOk=!!$("setTutorial")&&/TAMPILKAN LAGI|AKAN MUNCUL/.test($("setTutorial").textContent);
+      return oldWin&&oldRuns&&fresh&&pillOk&&btnOk;
+    })());
+    ok("v24 profil statistik counter hero map sanitize",(()=>{
+      const clean=sanitizeMeta({counters:{heroRuns:{penjaga:3,aneh:9},
+        mapRuns:{padang:2,xxx:1},dailyDone:5,forges:7}});
+      const sanOk=clean.counters.heroRuns.penjaga===3&&!clean.counters.heroRuns.aneh&&
+        clean.counters.mapRuns.padang===2&&!clean.counters.mapRuns.xxx&&
+        clean.counters.dailyDone===5&&clean.counters.forges===7;
+      const p=profileStats();
+      const profOk=p.runs===Meta.runs&&p.wins===Meta.wins&&
+        p.kills===(Meta.totalKills||0)&&typeof p.favHero==="string"&&p.favHero.length>0&&
+        typeof p.favMap==="string"&&p.forges===(Meta.counters.forges||0)&&
+        p.chests===(Meta.chests||0)&&!!document.querySelector('[data-tab="profil"]');
+      return sanOk&&profOk;
+    })());
+    ok("v24 ekspor impor save round-trip kode rusak ditolak backup",(()=>{
+      const code=exportSaveCode();
+      const parsed=parseSaveCode(code);
+      const roundOk=code.startsWith("LB24.")&&!!parsed&&
+        parsed.meta.stars===Meta.stars&&parsed.meta.wins===Meta.wins&&
+        parsed.settings.music===Settings.music;
+      const corruptOk=parseSaveCode("halo dunia")===null&&
+        parseSaveCode(code.slice(0,-6)+"AAAAAA")===null&&
+        parseSaveCode("")===null&&parseSaveCode(null)===null;
+      const stars0=Meta.stars;
+      Meta.stars=stars0+777; saveMeta();
+      const imp=importSaveCode(code);
+      const impOk=imp.ok===true&&Meta.stars===stars0&&
+        !!localStorage.getItem("lentera-bintang-meta-backup");
+      const badImp=importSaveCode("LB24.rusaksekali");
+      const badOk=badImp.ok===false&&Meta.stars===stars0;
+      return roundOk&&corruptOk&&impOk&&badOk;
+    })());
+    ok("v24 sanitize daily korup migrasi v23 tanpa kehilangan progres",(()=>{
+      const mig=sanitizeMeta({stars:321,wins:3,runs:40,saveVersion:23,
+        collection:{penjaga:true,lentera:true,amber:true,tabib:true}});
+      const migOk=mig.saveVersion===24&&mig.stars===321&&mig.wins===3&&
+        mig.collection.tabib===true&&mig.daily.date===dailyDateStr()&&
+        Object.keys(mig.daily.prog).length===0&&mig.counters.dailyDone===0;
+      const dirty=sanitizeMeta({daily:{date:dailyDateStr(),
+        prog:{kill:-5,aneh:10,elite:2},done:{kill:true,aneh:true,elite:"ya"}}});
+      const dirtyOk=!dirty.daily.prog.kill&&!dirty.daily.prog.aneh&&
+        dirty.daily.prog.elite===2&&dirty.daily.done.kill===true&&
+        !dirty.daily.done.aneh&&!dirty.daily.done.elite;
+      const stale=sanitizeMeta({daily:{date:"2020-01-01",prog:{kill:99},done:{kill:true}}});
+      const staleOk=stale.daily.date===dailyDateStr()&&
+        Object.keys(stale.daily.prog).length===0;
+      return migOk&&dirtyOk&&staleOk&&SAVE_VERSION===24;
     })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
@@ -11457,6 +11854,40 @@ $("slotLeaveBtn").addEventListener("click",()=>window.LB&&window.LB.leaveSlot())
 $("charHubBtn").addEventListener("click",()=>{ Snd.init(); openCharacter("menu"); });
 $("shopHubBtn").addEventListener("click",()=>{ Snd.init(); openShop("menu"); });
 $("collectionBtn").addEventListener("click",()=>{ Snd.init(); openCollection(); });
+$("dailyChip").addEventListener("click",()=>{ Snd.init(); openCollection(); syncCollection("ach"); }); // v24
+$("setTutorial").addEventListener("click",()=>{ // v24 tampilkan lagi petunjuk awal
+  Meta.tutorialDone=!Meta.tutorialDone; saveMeta(); syncSettingsUI();
+  showToast(Meta.tutorialDone?"🕹 Petunjuk awal <b>mati</b>":"🕹 Petunjuk awal <b>muncul di run berikutnya</b>");
+});
+$("exportSaveBtn").addEventListener("click",async()=>{ // v24
+  const code=exportSaveCode(), box=$("saveCode");
+  box.value=code; box.select();
+  let copied=false;
+  try{ await navigator.clipboard.writeText(code); copied=true; }catch(e){}
+  showToast(copied?"⧉ <b>Kode save tersalin</b> — simpan di tempat aman"
+                  :"⧉ <b>Kode save dibuat</b> — salin manual dari kotak");
+});
+$("importSaveBtn").addEventListener("click",()=>{ // v24 konfirmasi 2 ketuk
+  const btn=$("importSaveBtn"), box=$("saveCode");
+  if(!btn.dataset.armed){
+    if(!parseSaveCode(box.value)){ Snd.denied();
+      showToast("⚠ <b>Kode rusak</b> / bukan kode Lentera Bintang — save tidak diubah"); return; }
+    btn.dataset.armed="1"; btn.textContent="Yakin? Timpa save";
+    showToast("⚠ Impor <b>menimpa save ini</b> (backup otomatis) — ketuk lagi untuk lanjut");
+    setTimeout(()=>{ delete btn.dataset.armed; btn.textContent="Impor"; },5000);
+    return;
+  }
+  delete btn.dataset.armed; btn.textContent="Impor";
+  const r=importSaveCode(box.value);
+  if(r.ok){ Snd.achievement(); showToast("☀ <b>Save terimpor</b> — selamat datang kembali, Penjaga"); }
+  else { Snd.denied(); showToast("⚠ <b>"+r.reason+"</b> — save tidak diubah"); }
+});
+/* v24 reset misi tengah malam walau app tetap terbuka */
+setInterval(()=>{ const before=Meta.daily&&Meta.daily.date;
+  ensureDaily();
+  if(before&&Meta.daily.date!==before){ syncMetaUI();
+    showToast("☀ <b>Misi Harian baru</b> — 3 misi segar hari ini"); }
+},30000);
 $("gardenBtn").addEventListener("click",()=>{ Snd.init(); openGarden(); });
 function shopTab(which){
   [["tabGacha","gachaPane"],["tabPerks","perksPane"],["tabAch","achPane"]].forEach(([t,p])=>{
@@ -11685,6 +12116,8 @@ function syncCollection(tab){
           d.querySelector("small").style.display="block"; }
       });
     });
+  }else if(collTab==="profil"){
+    renderProfile(grid); // v24
   }else if(collTab==="ach"){
     grid.className="achGrid"; renderAchievements(grid);
   }else{
