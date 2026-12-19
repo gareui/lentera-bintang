@@ -755,14 +755,14 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets/title-poster.jpg?v=10") center/cover no-repeat}
+      url("assets/title-poster.jpg?v=10.1") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets/title-poster.jpg?v=10") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets/title-poster.jpg?v=10.1") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -1111,7 +1111,7 @@
     clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
       calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
     background-image:linear-gradient(rgba(13,11,38,.88),rgba(13,11,38,.94)),
-      url(assets/tekstur-reruntuhan-lentera.webp?v=10);
+      url(assets/tekstur-reruntuhan-lentera.webp?v=10.1);
     background-size:auto,340px 340px;
     box-shadow:inset 0 0 0 2px rgba(255,209,102,.34),inset 0 3px 0 rgba(255,183,3,.55),
       inset 0 -3px 0 rgba(255,93,115,.28),0 14px 34px rgba(0,0,0,.5)}
@@ -1136,10 +1136,10 @@
   .hudIc{display:inline-block;width:20px;height:20px;vertical-align:-5px}
   .hudIc .artIc{width:20px;height:20px}
   /* Analog: cakram lentera dengan ikon dash ilustrasi di tengah */
-  #joyBase,#aimBase{background-image:url(assets/icons-pasif.webp?v=10);
+  #joyBase,#aimBase{background-image:url(assets/icons-pasif.webp?v=10.1);
     background-size:400% 300%;background-position:66.6% 50%;
     box-shadow:inset 0 0 0 3px rgba(255,209,102,.55),0 8px 22px rgba(0,0,0,.55)}
-  #aimBase{background-image:url(assets/icons-aktif.webp?v=10);background-size:400% 400%;
+  #aimBase{background-image:url(assets/icons-aktif.webp?v=10.1);background-size:400% 400%;
     background-position:0% 33.3%}
   #joyKnob,#aimKnob{box-shadow:inset 0 0 0 2px var(--skinGlow),0 4px 14px rgba(0,0,0,.6)}
   #specialBtn,#dashBtn{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
@@ -1162,6 +1162,72 @@
   .slotCell .artIc{width:56px;height:56px;margin:0 auto}
   .slotCell.spinning .artIc{animation:slotBlur .16s linear infinite}
   @media (max-height:430px){.slotCell .artIc{width:42px;height:42px}}
+
+  /* v10.1: UI kit ilustrasi asli menggantikan bingkai CSS v10.
+     Panel/kartu nine-slice border-image, tombol/banner stretch art,
+     bar frame art + isi dinamis, analog cakram+kenop lentera. */
+  .card,.panel,.collect,.gachaResult,.hudbox,.opt,.mapCard,.variantCard,.collCard,.slotCell{
+    clip-path:none;border:13px solid transparent;border-radius:0;
+    border-image:url(assets/ui-panel.webp?v=10.1) 17% fill/13px stretch;
+    background:linear-gradient(rgba(13,11,38,.9),rgba(13,11,38,.94));
+    box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .hudbox,.slotCell{border-width:9px;border-image-width:9px}
+  .choice,.rewardcard{clip-path:none;border:15px solid transparent;border-radius:0;
+    border-image:url(assets/ui-card.webp?v=10.1) 15% fill/15px stretch;
+    background:linear-gradient(rgba(13,11,38,.9),rgba(13,11,38,.94));
+    box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .choice.sel,.opt.sel,.mapCard.sel,.variantCard.sel,.collect.equipped,.slotCell.win{
+    box-shadow:0 0 0 2px var(--skinGlow),0 0 24px color-mix(in srgb,var(--skinGlow) 55%,transparent);
+    filter:brightness(1.14)}
+  .menuitem,.menubtn,.iconbtn{clip-path:none;border:none;border-radius:0;
+    background:url(assets/ui-btn.webp?v=10.1) center/100% 100% no-repeat;
+    color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.75);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .menuitem.primary,.bigbtn{clip-path:none;border:none;border-radius:0;
+    background:url(assets/ui-btn-gold.webp?v=10.1) center/100% 210% no-repeat;
+    color:#241d5e;text-shadow:0 1px 0 rgba(255,243,214,.65);
+    box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  .bigbtn{padding-left:58px!important;padding-right:34px}
+  .menuitem.primary{padding-left:88px!important}
+  .menuitem.primary .miIc{display:none}
+  .menuitem.selected{filter:brightness(1.22) drop-shadow(0 0 10px color-mix(in srgb,var(--skinGlow) 65%,transparent))}
+  .menubtn:active,.bigbtn:active,.menuitem:active{filter:brightness(1.18)}
+  /* Bar: frame art di atas, isi bersegmen dinamis di rel tengah */
+  #hpbar,#xpbar,#adrenBar,#bosstrack{position:relative;clip-path:none;border:none;
+    border-radius:0;overflow:visible;background:rgba(10,8,32,.85);
+    box-shadow:none;padding:3px 22px}
+  #hpbar{height:17px}#xpbar{height:15px;padding:2px 26px}
+  #adrenBar{height:13px;padding:2px 18px}#bosstrack{height:17px}
+  #hpbar::after,#xpbar::after,#adrenBar::after,#bosstrack::after{content:"";
+    position:absolute;inset:-3px 0;pointer-events:none;
+    border:0 solid transparent;border-left-width:24px;border-right-width:24px}
+  #hpbar::after,#bosstrack::after{border-image:url(assets/ui-bar-hp.webp?v=10.1) 0 9% fill/0 24px stretch}
+  #xpbar::after{border-image:url(assets/ui-bar-xp.webp?v=10.1) 0 9% fill/0 26px stretch}
+  #adrenBar::after{border-image:url(assets/ui-bar-xp.webp?v=10.1) 0 9% fill/0 20px stretch;
+    filter:hue-rotate(-125deg) saturate(1.25)}
+  #hpfill,#xpfill,#adrenFill,#bossfill{border-radius:2px}
+  /* Analog cakram batu + kenop heksagon lentera */
+  #joyBase,#aimBase{background:url(assets/ui-joy-disc.webp?v=10.1) center/contain no-repeat;
+    border:none;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+  #aimBase{filter:hue-rotate(52deg) saturate(1.3)}
+  #joyKnob,#aimKnob{background:url(assets/ui-joy-knob.webp?v=10.1) center/contain no-repeat;
+    border:none;border-radius:0;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+  #aimKnob{filter:hue-rotate(52deg) saturate(1.35)}
+  #specialBtn,#dashBtn{clip-path:none;border:none;border-radius:0;
+    background:url(assets/ui-joy-disc.webp?v=10.1) center/contain no-repeat;
+    color:#fff3d6;text-shadow:0 2px 4px rgba(0,0,0,.85);
+    box-shadow:0 10px 24px rgba(0,0,0,.55)}
+  #specialBtn.ready{background-image:url(assets/ui-joy-knob.webp?v=10.1);color:#241d5e;
+    text-shadow:0 1px 0 rgba(255,243,214,.7)}
+  /* Banner pita berlentera untuk event + ultimate */
+  #banner,#ultFlash{background:url(assets/ui-banner.webp?v=10.1) center/100% 100% no-repeat;
+    padding:30px 84px 46px;color:#fff3d6;
+    text-shadow:0 3px 0 #17143a,0 0 26px rgba(255,183,3,.55)}
+  #toast,#objective,#specialLabel{border:none;border-radius:0;
+    background:url(assets/ui-btn.webp?v=10.1) center/100% 100% no-repeat;
+    color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.8);padding:12px 30px}
+  .slotCell .artIc{width:58px;height:58px}
+  @media (max-height:430px){.slotCell .artIc{width:44px;height:44px}
+    #banner,#ultFlash{padding:20px 58px 34px}}
 </style>
 </head>
 <body>
@@ -1223,12 +1289,12 @@
         </nav>
         </section>
       <section class="titleArt" aria-hidden="true">
-      <img class="keyart" src="assets/title-poster.jpg?v=10" alt="Key art Lentera Bintang" width="1600" height="900">
+      <img class="keyart" src="assets/title-poster.jpg?v=10.1" alt="Key art Lentera Bintang" width="1600" height="900">
       </section>
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
-      <div class="titleMeta"><span class="versionchip">v10</span></div>
+      <div class="titleMeta"><span class="versionchip">v10.1</span></div>
     </footer>
   </div>
 
@@ -1236,7 +1302,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v10</div></div>
+      <div class="versionchip">v10.1</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Portrait dan sprite karakter"></div>
@@ -1265,7 +1331,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v10</div></div>
+      <div class="versionchip">v10.1</div></div>
       <div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
@@ -1308,7 +1374,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v10</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v10.1</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <div class="previewArt" id="sheetPly" role="img" aria-label="Portrait dan sprite character sheet"></div>
@@ -1348,13 +1414,13 @@
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v10</span></div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v10.1</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v10</span></div>
+      <div class="brandline"><span class="versionchip">v10.1</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -1386,7 +1452,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v10</span></div>
+      <div class="brandline"><span class="versionchip">v10.1</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -1825,7 +1891,7 @@ function syncMapUI(){
     const b=document.createElement("button");
     b.className="mapCard"+(Meta.setup.map===m.id?" sel":"");
     b.title=m.desc+" "+m.foes;
-    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=10);background-size:cover;background-position:center"></div>
+    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=10.1);background-size:cover;background-position:center"></div>
       <div class="mapBody"><h3>${m.name}</h3>
       <div class="mapMeta"><span>◷ ${fmt(m.dur)}</span><span>${m.diff}</span><span>${m.mod.replace("Modifier: ","")}</span><span>${m.boss.replace("Boss: ","◆ ")}</span></div></div>`;
     b.onclick=()=>{ Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
@@ -1949,7 +2015,7 @@ function artIcon(id){
     const i=ART_ICON_ORDER[cat].indexOf(id); if(i<0) continue;
     const [file,cols,rows]=ART_SHEETS[cat];
     const idx=cat==="ultimate"?i+6:i, c=idx%cols, r=Math.floor(idx/cols);
-    return `<span class="artIc" style="background-image:url(assets/${file}.webp?v=10);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
+    return `<span class="artIc" style="background-image:url(assets/${file}.webp?v=10.1);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
   }
   if(id==="fallback-heal") return artIcon("hp");
   if(id==="fallback-star") return artIcon("nova");
@@ -1958,11 +2024,16 @@ function artIcon(id){
 const HERO_ORDER=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria"];
 function portraitArt(heroId,cls="optPortrait"){
   const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
-  return `<span class="${cls}" style="background-image:url(assets/portrait-6-hero.webp?v=10);background-position:${c*50}% ${r*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets/portrait-6-hero.webp?v=10.1);background-position:${c*50}% ${r*100}%"></span>`;
+}
+/* v10.1: ikon Slot Gerhana khusus (api,es,petir,racun,lentera,mata bulan,bintang wild) */
+function slotArt(idx){
+  const c=idx%4,r=Math.floor(idx/4);
+  return `<span class="artIc" style="background-image:url(assets/icons-slot.webp?v=10.1);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
 }
 function propArt(idx,cls="artIc"){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="${cls}" style="background-image:url(assets/props.webp?v=10);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets/props.webp?v=10.1);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
 }
 function unlockIcon(u){
   if(u.kind==="character") return portraitArt(u.id);
@@ -1988,8 +2059,8 @@ function updateArtPreview(){
   const paint=(el,heroId,row)=>{
     if(!el) return;
     const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
-    el.innerHTML=`<span class="pbg" style="background-image:url(assets/portrait-6-hero.webp?v=10);background-position:${c*50}% ${r*100}%"></span>`+
-      `<span class="pspr" style="background-image:url(assets/hero-${heroId}.webp?v=10);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
+    el.innerHTML=`<span class="pbg" style="background-image:url(assets/portrait-6-hero.webp?v=10.1);background-position:${c*50}% ${r*100}%"></span>`+
+      `<span class="pspr" style="background-image:url(assets/hero-${heroId}.webp?v=10.1);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
   };
   paint($("plyPreview"),Meta.equipped.character,0);
   paint($("sheetPly"),hero,sheetPoseRow);
@@ -2123,18 +2194,20 @@ class Play extends Phaser.Scene{
   constructor(){ super("play"); }
   preload(){
     // v9: sheet art mini pixel (WebP) — hero 4x3, musuh/boss 4 frame, props, tekstur
-    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets/hero-"+h+".webp?v=10",{frameWidth:208,frameHeight:176}));
+    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets/hero-"+h+".webp?v=10.1",{frameWidth:208,frameHeight:176}));
     ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade"]
-      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets/enemy-"+t+".webp?v=10",{frameWidth:208,frameHeight:176}));
-    this.load.spritesheet("enemy-brute","assets/enemy-brute.webp?v=10",{frameWidth:232,frameHeight:200});
+      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets/enemy-"+t+".webp?v=10.1",{frameWidth:208,frameHeight:176}));
+    this.load.spritesheet("enemy-brute","assets/enemy-brute.webp?v=10.1",{frameWidth:232,frameHeight:200});
     ["padang","rawa","reruntuhan"].forEach(m=>{
-      this.load.spritesheet("boss-"+m,"assets/boss-"+m+".webp?v=10",{frameWidth:272,frameHeight:240});
-      this.load.image("tekstur-"+m,"assets/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=10");
+      this.load.spritesheet("boss-"+m,"assets/boss-"+m+".webp?v=10.1",{frameWidth:272,frameHeight:240});
+      this.load.image("tekstur-"+m,"assets/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=10.1");
     });
-    this.load.spritesheet("props","assets/props.webp?v=10",{frameWidth:256,frameHeight:256});
+    this.load.spritesheet("props","assets/props.webp?v=10.1",{frameWidth:256,frameHeight:256});
     // v10: ikon ilustrasi dipakai juga sebagai proyektil/VFX arena
-    this.load.spritesheet("icons-aktif","assets/icons-aktif.webp?v=10",{frameWidth:128,frameHeight:128});
-    this.load.spritesheet("icons-pasif","assets/icons-pasif.webp?v=10",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-aktif","assets/icons-aktif.webp?v=10.1",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-pasif","assets/icons-pasif.webp?v=10.1",{frameWidth:128,frameHeight:128});
+    // v10.1: sprite proyektil/VFX asli 4x3 hadap kanan
+    this.load.spritesheet("proj-vfx","assets/proj-vfx.webp?v=10.1",{frameWidth:192,frameHeight:144});
     this.load.on("loaderror",f=>{ window.__artLoadError=(window.__artLoadError||[]).concat(f.key); });
   }
   makeArtAnims(){
@@ -3389,8 +3462,8 @@ class Play extends Phaser.Scene{
     if(this.vfxActiveCount()>=this.vfxBudget()) return null;
     if(!this._vfxPool){ this._vfxPool=[]; this._vfxFx=[]; this._vfxDescPool=[]; }
     let img=this._vfxPool.pop();
-    if(!img){ img=this.add.image(x,y,tex); this._vfxAlloc=(this._vfxAlloc||0)+1; }
-    else img.setTexture(tex);
+    if(!img){ img=this.add.image(x,y,tex,o.frame||0); this._vfxAlloc=(this._vfxAlloc||0)+1; }
+    else img.setTexture(tex,o.frame||0);
     img.setPosition(x,y).setDepth(o.depth==null?35:o.depth)
       .setVisible(true).setActive(true).setFlipX(!!o.flipX)
       .setRotation(o.rot0||0).setScale(o.sx0==null?1:o.sx0,o.sy0==null?(o.sx0==null?1:o.sx0):o.sy0)
@@ -3458,34 +3531,35 @@ class Play extends Phaser.Scene{
     }
   }
   slashFx(x,y,angle,color,scale=1){
-    this.spawnFx("vfxSlash",x,y,{depth:36,tint:color,a0:.95,rot0:angle,rot1:angle,
-      sx0:scale*.55,sx1:scale*1.15,sy1:scale*1.15,dur:.24});
+    this.spawnFx("proj-vfx",x,y,{frame:11,depth:36,tint:color,a0:.95,rot0:angle,rot1:angle,
+      sx0:scale*.42,sx1:scale*.85,sy1:scale*.85,dur:.24});
   }
   /* v7: ayunan slash lebar menyapu mengikuti arah tebasan (melee terbaca) */
   slashSweep(x,y,ang,arc,color,scale=1,dir=1){
-    this.spawnFx("slashArc",x,y,{depth:37,tint:color,a0:.96,aDelay:.45,
+    this.spawnFx("proj-vfx",x,y,{frame:11,depth:37,tint:color,a0:.96,aDelay:.45,
       rot0:ang-arc/2*dir,rot1:ang+arc/2*dir,
-      sx0:scale*.78,sx1:scale*1.22,sy1:scale*1.22,dur:.33});
-    this.spawnFx("slashArc",x,y,{depth:36,tint:0xfff3d6,a0:.5,delay:.045,
-      rot0:ang-arc/2*dir,rot1:ang+arc/2*dir,sx0:scale*.62,dur:.3});
+      sx0:scale*.55,sx1:scale*.9,sy1:scale*.9,dur:.33});
+    this.spawnFx("proj-vfx",x,y,{frame:11,depth:36,tint:0xfff3d6,a0:.5,delay:.045,
+      rot0:ang-arc/2*dir,rot1:ang+arc/2*dir,sx0:scale*.45,dur:.3});
   }
   muzzleFx(kit,ang){
     const p=this.player, x=p.x+Math.cos(ang)*50, y=p.y-8+Math.sin(ang)*50;
-    const conf={penjaga:["proj_star",0xffd166],tabib:["proj_spore",0x7dffb0],
-      pemburu:["proj_crescent",0xb79cff],arsitek:["proj_gear",0xffd166],
-      penyanyi:["proj_wave",0x9ff5ec],ksatria:["proj_flamewave",0xff8c42]}[kit]||["proj_star",0xffd166];
-    this.spawnFx(conf[0],x,y,{depth:36,a0:.9,rot0:ang,rot1:ang+.7,
-      sx0:.5,sx1:1.15,sy1:1.15,dur:.21});
+    const conf={penjaga:[0,0xffd166],tabib:[1,0x7dffb0],
+      pemburu:[2,0xb79cff],arsitek:[3,0xffd166],
+      penyanyi:[4,0x9ff5ec],ksatria:[11,0xff8c42]}[kit]||[0,0xffd166];
+    this.spawnFx("proj-vfx",x,y,{frame:conf[0],depth:36,a0:.9,rot0:ang,rot1:ang+.7,
+      sx0:.34,sx1:.62,sy1:.62,dur:.21});
     this.ringFx(x,y,conf[1],44,260,.65);
   }
   shapeBurst(tex,x,y,n,scale,up=false){
+    const frame=typeof tex==="number"?tex:null; if(frame!==null) tex="proj-vfx";
     let count=Math.max(1,Math.round(n*this.vfxScale()));
     // v7.1: kerumunan ramai -> bentuk dampak dikurangi, siluet tetap muncul
     if((this.enemies||[]).length>35&&count>2) count=Math.max(2,Math.ceil(count/2));
     for(let i=0;i<count;i++){
       const a=Math.random()*Math.PI*2, d=46+Math.random()*86;
       const rot=Math.random()*6.28;
-      if(!this.spawnFx(tex,x,y,{depth:36,a0:.95,sx0:scale*(.7+Math.random()*.6),
+      if(!this.spawnFx(tex,x,y,{frame,depth:36,a0:.95,sx0:scale*(.7+Math.random()*.6),
         rot0:rot,rot1:rot+3.4,x1:x+Math.cos(a)*d,
         y1:y+(up?-Math.abs(Math.sin(a))*d-34:Math.sin(a)*d),
         dur:(480+Math.random()*260)/1000})) break;
@@ -3514,8 +3588,8 @@ class Play extends Phaser.Scene{
     const col=comb["cincin-gerhana"]?0xff8fa0:0xffd166;
     this.ringFx(p.x,p.y,col,R,420,.95);
     this.ringFx(p.x,p.y,0xfff3d6,R*.68,340,.75);
-    this.spawnFx("vfxRing",p.x,p.y,{depth:35,tint:col,a0:.8,rot0:0,rot1:2.4,
-      sx0:R/190,sy0:R/230,sx1:R/76,sy1:R/92,dur:.46});
+    this.spawnFx("proj-vfx",p.x,p.y,{frame:8,depth:35,tint:col,a0:.85,rot0:0,rot1:2.4,
+      sx0:R/300,sy0:R/300,sx1:R/105,sy1:R/105,dur:.46});
     this.shardFx(p.x,p.y,0xffb703,14,320,520);
     if(comb["nova-petir"]){ // combine: nova menyambar 3 musuh terdekat
       this.specialTargets(3).forEach(e=>{ this.lightningFx(p.x,p.y,e.spr.x,e.spr.y);
@@ -3570,6 +3644,9 @@ class Play extends Phaser.Scene{
     // cabang petir kecil dari titik tengah
     const mid=pts[3], ba=Math.random()*Math.PI*2;
     g.lineStyle(2,color,.85).lineBetween(mid.x,mid.y,mid.x+Math.cos(ba)*54,mid.y+Math.sin(ba)*54);
+    const llen=Math.hypot(x2-x1,y2-y1);
+    this.spawnFx("proj-vfx",(x1+x2)/2,(y1+y2)/2,{frame:7,depth:37,a0:.9,
+      rot0:Math.atan2(y2-y1,x2-x1),sx0:Math.max(.4,llen/192),sy0:.55,dur:.23});
     this._vfxExtra=(this._vfxExtra||0)+1; this._vfxActive=this.vfxActiveCount();
     this.tweens.add({targets:g,alpha:0,duration:230,ease:"Cubic.easeOut",
       onComplete:()=>{ g.destroy(); this._vfxExtra--; this._vfxActive=this.vfxActiveCount(); }});
@@ -3578,9 +3655,8 @@ class Play extends Phaser.Scene{
   elementalFx(element,x,y,big=false){
     const n=big?14:7;
     // v7: siluet dampak khas — kristal, lidah api, gelembung, sabit, gear, bintang
-    const shape={frost:"vfxShard",fire:"proj_flamewave",poison:"proj_spore",
-      shadow:"proj_crescent",magnet:"proj_gear",light:"proj_star"}[element];
-    if(shape) this.shapeBurst(shape,x,y,big?7:4,big?.85:.6,element==="fire"||element==="poison");
+    const shape={frost:9,fire:5,poison:10,shadow:2,magnet:3,light:8}[element];
+    if(shape!==undefined) this.shapeBurst(shape,x,y,big?7:4,big?.55:.4,element==="fire"||element==="poison");
     if(element==="frost"){ // beku: kristal es + cincin cyan + retak
       this.ringFx(x,y,0x9ff5ec,big?110:62,420,.9);
       this.shardFx(x,y,0xd9fffa,n,210,560); this.shardFx(x,y,0x22d3c5,5,150,640);
@@ -3704,8 +3780,8 @@ class Play extends Phaser.Scene{
         // tebasan ketiga: gelombang api merambat di tanah, bukan peluru bintang
         for(let i=-1;i<=1;i++){
           const a=baseAng+i*.22;
-          const spr=this.add.image(p.x,p.y-8,"icons-pasif",0).setDepth(12)
-            .setRotation(a).setScale(.72).setTint(equippedUnlock("skin").tint||0xffffff);
+          const spr=this.add.image(p.x,p.y-8,"proj-vfx",5).setDepth(12)
+            .setRotation(a).setScale(.62).setTint(equippedUnlock("skin").tint||0xffffff);
           this.bullets.push({spr,vx:Math.cos(a)*520,vy:Math.sin(a)*520,life:.55,lifeMax:.55,
             pierce:2,hitSet:new Set(),element:"fire",dmgMul:.9,
             kind:"flame",ang:a,speed:520,age:0,spin:0,trailT:0});
@@ -3725,19 +3801,19 @@ class Play extends Phaser.Scene{
       if(kit==="penyanyi") n+=2;                            // gelombang tiga arah
       const spread=this.stats.spread||.14;
       const sixth=kit==="penjaga"&&this.volley%6===0;
-      // v10: proyektil = ikon ilustrasi art per hero, diwarnai jubah terpilih
-      const PROJ={penjaga:[1,.44,9],tabib:[7,.46,0],pemburu:[8,.44,23],
-        arsitek:[9,.52,3.4],penyanyi:[10,.46,0]};
+      // v10.1: sprite proyektil asli per hero, diwarnai jubah terpilih
+      const PROJ={penjaga:[0,.4,0],tabib:[1,.42,0],pemburu:[2,.42,0],
+        arsitek:[3,.44,3.4],penyanyi:[4,.46,0]};
       const [projFrame,baseScale,spin]=PROJ[kit]||PROJ.penjaga;
+      const pierceArrow=this.stats.pierce>0&&kit!=="penyanyi"&&kit!=="pemburu"; // sabit Pemburu tetap identitasnya
       for(let i=0;i<n;i++){
         const ang=baseAng+(i-(n-1)/2)*spread;
-        const spr=this.add.image(p.x,p.y-8,"icons-aktif",sixth?1:projFrame).setDepth(12)
+        const spr=this.add.image(p.x,p.y-8,"proj-vfx",sixth?8:pierceArrow?6:projFrame).setDepth(12)
           .setRotation(ang).setTint(equippedUnlock("skin").tint||0xffffff);
-        let sc=sixth?.62:baseScale;
+        let sc=sixth?.58:pierceArrow?.46:baseScale;
         if(this.stats.shots>1) sc*=.88;                    // Tembakan Ganda: lebih ramping
         if((this.combined||{})["panah-bintang"]) sc*=1.22; // combine: bintang besar
         spr.setScale(sc);
-        if(this.stats.pierce>0&&kit!=="penyanyi") spr.setScale(sc*1.38,sc*.82); // Panah Tembus: memanjang
         const speed=this.stats.projSpeed||640;
         const life=range/speed+.25;
         this.bullets.push({spr,vx:Math.cos(ang)*speed,vy:Math.sin(ang)*speed,
@@ -3893,14 +3969,14 @@ class Play extends Phaser.Scene{
       }else if(sp.kit==="arsitek"){ // gear-gear mengunci mengelilingi karakter
         this.specialFx.push(...this.telegraph(p.x,p.y,210,color,kit.special.phases[0]));
         for(let i=0;i<6;i++){
-          const gear=this.add.image(p.x,p.y,"proj_gear").setDepth(56).setScale(1.5)
+          const gear=this.add.image(p.x,p.y,"proj-vfx",3).setDepth(56).setScale(.82)
             .setData({orbit:{a:i/6*Math.PI*2,r:150},spin:5});
           this.specialFx.push(gear); sp.anim.push(gear);
         }
       }else if(sp.kit==="penyanyi"){ // cincin gelombang aurora konsentris
         [120,185,250].forEach((r,i)=>{
-          const ring=this.add.image(p.x,p.y,"vfxRing").setDepth(54)
-            .setTint([0x9ff5ec,0x22d3c5,0x8b6cff][i]).setAlpha(.85).setScale(r/150,r/190)
+          const ring=this.add.image(p.x,p.y,"proj-vfx",8).setDepth(54)
+            .setTint([0x9ff5ec,0x22d3c5,0x8b6cff][i]).setAlpha(.85).setScale(r/105,r/105)
             .setData({spin:(i%2?-1:1)*1.6});
           this.specialFx.push(ring); sp.anim.push(ring);
         });
@@ -3908,7 +3984,7 @@ class Play extends Phaser.Scene{
       }else if(sp.kit==="tabib"){ // spora ditabur di titik target
         sp.points.slice(0,4).forEach((pt,i)=>{
           this.specialFx.push(...this.telegraph(pt.x,pt.y,105,color,String(i+1)));
-          const spore=this.add.image(pt.x,pt.y-16,"proj_spore").setDepth(56).setScale(1.5)
+          const spore=this.add.image(pt.x,pt.y-16,"proj-vfx",1).setDepth(56).setScale(.82)
             .setData({spin:2.4});
           this.specialFx.push(spore); sp.anim.push(spore);
         });
@@ -3979,11 +4055,11 @@ class Play extends Phaser.Scene{
         });
       }else if(sp.kit==="tabib"){ // spora meluncur lalu mekar jadi bunga rawa
         sp.points.slice(0,4).forEach((pt,i)=>{
-          const spore=this.add.image(p.x,p.y-20,"proj_spore").setDepth(58).setScale(1.3);
+          const spore=this.add.image(p.x,p.y-20,"proj-vfx",1).setDepth(58).setScale(.72);
           this.tweens.add({targets:spore,x:pt.x,y:pt.y,duration:340,delay:i*110,
             ease:"Cubic.easeOut",onComplete:()=>{ spore.destroy();
-              const petal=this.add.image(pt.x,pt.y,"vfxPetal").setDepth(58).setScale(.4);
-              this.tweens.add({targets:petal,scaleX:3.3,scaleY:3.3,rotation:2.2,alpha:0,
+              const petal=this.add.image(pt.x,pt.y,"proj-vfx",10).setDepth(58).setScale(.4);
+              this.tweens.add({targets:petal,scaleX:1.9,scaleY:1.9,rotation:2.2,alpha:0,
                 duration:480,onComplete:()=>petal.destroy()});
               if(this.mode==="playing") blast(pt.x,pt.y,125,2.4,"poison"); }});
         });
@@ -4010,8 +4086,8 @@ class Play extends Phaser.Scene{
         this._poseT=.24; this._poseRot=.5;
       }else if(sp.kit==="arsitek"){ // gear menyatu ke karakter lalu meledak
         for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
-          const gear=this.add.image(p.x+Math.cos(a)*190,p.y+Math.sin(a)*150,"proj_gear")
-            .setDepth(58).setScale(1.55);
+          const gear=this.add.image(p.x+Math.cos(a)*190,p.y+Math.sin(a)*150,"proj-vfx",3)
+            .setDepth(58).setScale(.85);
           this.tweens.add({targets:gear,x:p.x,y:p.y-10,rotation:6,duration:330,
             ease:"Cubic.easeIn",onComplete:()=>gear.destroy()});
         }
@@ -4021,7 +4097,7 @@ class Play extends Phaser.Scene{
         [0,150,300].forEach((delay,i)=>{
           setTimeout(()=>{ if(this.mode!=="playing") return;
             this.ringFx(p.x,p.y,[0x9ff5ec,0x22d3c5,0x8b6cff][i],210+i*70,560,.95);
-            this.shapeBurst("proj_wave",p.x,p.y,3,.9,false);
+            this.shapeBurst(4,p.x,p.y,3,.55,false);
           },delay);
         });
         blast(p.x,p.y,240,2.2,"frost");
@@ -4059,8 +4135,8 @@ class Play extends Phaser.Scene{
           if(i>0) setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active&&targets[i-1].spr.active)
             this.lightningFx(targets[i-1].spr.x,targets[i-1].spr.y,e.spr.x,e.spr.y,0x2ee6a8); },i*120);
           setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active){
-            const petal=this.add.image(e.spr.x,e.spr.y,"vfxPetal").setDepth(58).setScale(.5);
-            this.tweens.add({targets:petal,scaleX:1.9,scaleY:1.9,rotation:-2,alpha:0,
+            const petal=this.add.image(e.spr.x,e.spr.y,"proj-vfx",10).setDepth(58).setScale(.5);
+            this.tweens.add({targets:petal,scaleX:1.35,scaleY:1.35,rotation:-2,alpha:0,
               duration:440,onComplete:()=>petal.destroy()});
             blast(e.spr.x,e.spr.y,95,2.0,"poison"); } },i*120+60);
         });
@@ -4076,7 +4152,7 @@ class Play extends Phaser.Scene{
         blast(t.x,t.y,190,3.6,"shadow");
       }else if(sp.kit==="arsitek"){ // nova cincin gear beterbangan
         for(let i=0;i<10;i++){ const a=i/10*Math.PI*2;
-          const gear=this.add.image(p.x,p.y,"proj_gear").setDepth(58).setScale(1.45);
+          const gear=this.add.image(p.x,p.y,"proj-vfx",3).setDepth(58).setScale(.8);
           this.tweens.add({targets:gear,x:p.x+Math.cos(a)*330,y:p.y+Math.sin(a)*260,
             rotation:9,alpha:0,duration:560,ease:"Cubic.easeOut",
             onComplete:()=>gear.destroy()});
@@ -4087,13 +4163,13 @@ class Play extends Phaser.Scene{
           .setTint(0x9ff5ec).setAlpha(.95).setScale(2.6,2.2);
         this.tweens.add({targets:beam,alpha:0,scaleX:4.2,duration:720,
           ease:"Cubic.easeOut",onComplete:()=>beam.destroy()});
-        this.shapeBurst("proj_wave",p.x,p.y,6,1.1,false);
+        this.shapeBurst(4,p.x,p.y,6,.65,false);
         blast(p.x,p.y,330,2.8,"frost");
         setTimeout(()=>{ if(this.mode==="playing") blast(p.x,p.y,430,3.4,"frost"); },260);
       }else if(sp.kit==="ksatria"){ // rantai ledakan mengikuti retakan
         const next=this.specialTargets(4);
         next.forEach((e,i)=>setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active){
-          const fw=this.add.image(p.x,p.y,"proj_flamewave").setDepth(58).setScale(1.5)
+          const fw=this.add.image(p.x,p.y,"proj-vfx",5).setDepth(58).setScale(.85)
             .setRotation(Math.atan2(e.spr.y-p.y,e.spr.x-p.x));
           this.tweens.add({targets:fw,x:e.spr.x,y:e.spr.y,duration:240,
             onComplete:()=>fw.destroy()});
@@ -4253,14 +4329,14 @@ class Play extends Phaser.Scene{
     this.ringFx(this.player.x,this.player.y,0xff8fa0,190,620,1);
     this.shardFx(this.player.x,this.player.y,0xffd166,26,320,760);
     // ikon combine terbentuk membesar di atas karakter + bentuk khasnya
-    const shape={ "badai-aurora":"vfxShard","cincin-gerhana":"proj_gear",
-      "panah-bintang":"proj_star_big","mahkota-plasma":"proj_flamewave",
-      "pusaran-beku":"proj_crescent","nova-petir":"proj_star",
-      "mahkota-penuntun":"proj_star_big","rawa-beku":"proj_spore",
-      "bayangan-nova":"proj_crescent","katedral-lentera":"proj_gear",
-      "simfoni-gerhana":"proj_wave","korona-berputar":"proj_flamewave",
-      "jantung-korona":"proj_flamewave" }[c.id]||"proj_star";
-    this.shapeBurst(shape,this.player.x,this.player.y-16,8,1.0,false);
+    const shape={ "badai-aurora":7,"cincin-gerhana":8,
+      "panah-bintang":6,"mahkota-plasma":5,
+      "pusaran-beku":9,"nova-petir":7,
+      "mahkota-penuntun":0,"rawa-beku":10,
+      "bayangan-nova":2,"katedral-lentera":3,
+      "simfoni-gerhana":4,"korona-berputar":11,
+      "jantung-korona":5 }[c.id]??0;
+    this.shapeBurst(shape,this.player.x,this.player.y-16,8,.62,false);
     this.slashSweep(this.player.x,this.player.y-10,-Math.PI/2,2.2,0xff8fa0,1.5,1);
     this.progressQuest("combine",1);
     Snd.level(); this.syncHud();
@@ -4284,10 +4360,11 @@ class Play extends Phaser.Scene{
     if(s.homing>0&&tick("homing",Math.max(1.4,2.8-.4*s.homing))){
       const t=this.nearestEnemy(p.x,p.y,720);
       const ang=t?Math.atan2(t.spr.y-p.y,t.spr.x-p.x):(this.face>0?0:Math.PI);
-      const spr=this.add.image(p.x,p.y-14,"proj_star_big").setDepth(12).setRotation(ang).setScale(1.25);
+      const spr=this.add.image(p.x,p.y-14,"proj-vfx",0).setDepth(12).setRotation(ang).setScale(.58)
+        .setTint(equippedUnlock("skin").tint||0xffffff);
       this.bullets.push({spr,vx:Math.cos(ang)*470,vy:Math.sin(ang)*470,life:2.6,lifeMax:2.6,
         pierce:0,hitSet:new Set(),element:"light",dmgMul:1.1+s.homing*.35,knock:9,
-        kind:"penjaga",ang,speed:470,age:0,spin:7,trailT:0,baseScale:1.25,homing:true});
+        kind:"penjaga",ang,speed:470,age:0,spin:0,trailT:0,baseScale:.58,homing:true});
       this.elementalFx("light",p.x,p.y-14,false);
     }
     if(s.swamp>0&&tick("swamp",Math.max(1.9,3.4-.45*s.swamp))){
@@ -4297,6 +4374,7 @@ class Play extends Phaser.Scene{
         .setAlpha(.85).setScale(2.1,1.5);
       this.hazards.push({spr,t:2.6,friendly:true,element:"poison",r:110,
         dps:s.dmg*(.55+.3*s.swamp)});
+      this.spawnFx("proj-vfx",x,y,{frame:10,depth:7,a0:.85,sx0:.7,sx1:1.25,sy1:1.0,dur:2.4});
       this.elementalFx("poison",x,y,true);
       this.ringFx(x,y,0x2ee6a8,110,460,.7);
     }
@@ -4320,7 +4398,7 @@ class Play extends Phaser.Scene{
       if(t){
         this.lightningFx(t.spr.x,t.spr.y-330,t.spr.x,t.spr.y,0xffd166);
         this.ringFx(t.spr.x,t.spr.y,0xffd166,86,420,.9);
-        this.shapeBurst("proj_gear",t.spr.x,t.spr.y-10,3,.8,false);
+        this.shapeBurst(3,t.spr.x,t.spr.y-10,3,.5,false);
         [...this.enemies].forEach(e=>{
           if(dist2(t.spr.x,t.spr.y,e.spr.x,e.spr.y)<96*96)
             this.hurtEnemy(e,s.dmg*(1+.5*s.tower),(e.spr.x-t.spr.x)*.1,(e.spr.y-t.spr.y)*.1);
@@ -4454,14 +4532,14 @@ class Play extends Phaser.Scene{
     this.slot={mode:"calm",spins:0,nudged:false,grid:null,winLines:[]};
     this.renderSlot(); showOnlyScreen("risk"); Snd.boss();
   }
-  slotSymbols(){ return [ /* v10: simbol slot = ikon ilustrasi art */
-    {id:"fire",icon:"dmg",element:"fire",name:"Api"},
-    {id:"frost",icon:"frost",element:"frost",name:"Beku"},
-    {id:"bolt",icon:"chain",element:"star",name:"Petir"},
-    {id:"poison",icon:"swamp",element:"poison",name:"Racun"},
-    {id:"light",icon:"orbit",element:"light",name:"Cahaya"},
-    {id:"shadow",icon:"clone",element:"shadow",name:"Bayangan"},
-    {id:"wild",icon:"nova",element:"star",name:"Bintang (wild)"},
+  slotSymbols(){ return [ /* v10.1: simbol slot = ikon slot khusus */
+    {id:"fire",icon:0,element:"fire",name:"Api"},
+    {id:"frost",icon:1,element:"frost",name:"Beku"},
+    {id:"bolt",icon:2,element:"star",name:"Petir"},
+    {id:"poison",icon:3,element:"poison",name:"Racun"},
+    {id:"light",icon:4,element:"light",name:"Lentera"},
+    {id:"shadow",icon:5,element:"shadow",name:"Mata Bulan"},
+    {id:"wild",icon:6,element:"star",name:"Bintang (wild)"},
   ]; }
   renderSlot(spinning=false){
     const grid=$("slotGrid"); if(!grid||!this.slot) return;
@@ -4470,7 +4548,7 @@ class Play extends Phaser.Scene{
     const win=new Set(this.slot.winLines.flat());
     grid.innerHTML=cells.map((c,i)=>{
       const sym=syms.find(x=>x.id===c)||syms[6];
-      return `<div class="slotCell ${win.has(i)?"win":""} ${spinning?"spinning":""}" style="animation-delay:${(i%3)*75}ms" title="${sym.name}">${artIcon(sym.icon)}</div>`;
+      return `<div class="slotCell ${win.has(i)?"win":""} ${spinning?"spinning":""}" style="animation-delay:${(i%3)*75}ms" title="${sym.name}">${slotArt(sym.icon)}</div>`;
     }).join("");
     $("slotCalmBtn").textContent=this.slot.mode==="calm"?"Tenang":"×2";
     $("slotSpinBtn").textContent=this.slot.spins===0?"SPIN ★0":"SPIN ★1";
@@ -4728,13 +4806,14 @@ class Play extends Phaser.Scene{
     /* aura beku visual berkala */
     if(s.frost>0){ this._frostFxT=(this._frostFxT||0)-dt;
       if(this._frostFxT<=0){ this._frostFxT=.9;
+        this.spawnFx("proj-vfx",p.x,p.y+16,{frame:9,depth:8,a0:.55,sx0:1.5,sx1:2.05,sy1:1.55,dur:.9});
         this.ringFx(p.x,p.y,0x9ff5ec,210,700,.35);
         this.shardFx(p.x,p.y,0xd9fffa,4,150,700);
         this.enemies.forEach(e=>{ // kristal es tumbuh di kaki musuh dalam aura
           if(dist2(p.x,p.y,e.spr.x,e.spr.y)<210*210)
             this.shapeBurst("vfxShard",e.spr.x,e.spr.y+e.r*.7,2,.55,true); });
         if((this.combined||{})["pusaran-beku"])
-          this.shapeBurst("proj_crescent",p.x,p.y,3,.7,false);
+          this.shapeBurst(2,p.x,p.y,3,.45,false);
       } }
 
     /* orbiter */
@@ -4769,11 +4848,11 @@ class Play extends Phaser.Scene{
         const t=1-Math.max(0,b.life)/(b.lifeMax||1);
         b.spr.setScale((b.baseScale||1)*(1+t*1.7)).setAlpha(1-t*.55).setRotation(b.ang);
       }else if(b.spin){ b.spr.rotation+=b.spin*dt; }
-      if(b.kind==="flame") b.spr.setScale(1.65+Math.sin(b.age*26)*.16);
+      if(b.kind==="flame") b.spr.setScale(.62+Math.sin(b.age*26)*.06);
       b.trailT=(b.trailT||0)-dt;
       if(b.trailT<=0){ // ekor cahaya per jenis (v7.1: interval lebih hemat, dari pool)
         b.trailT=b.kind==="pemburu"?.09:b.kind==="flame"?.1:.11;
-        this.spawnFx(b.spr.texture.key,b.spr.x,b.spr.y,{depth:11,
+        this.spawnFx(b.spr.texture.key,b.spr.x,b.spr.y,{frame:Number(b.spr.frame.name)||0,depth:11,
           tint:b.kind==="pemburu"?0x5b3df0:null,
           a0:b.kind==="pemburu"?.34:.24,
           sx0:b.spr.scaleX*.8,sy0:b.spr.scaleY*.8,
@@ -4793,8 +4872,8 @@ class Play extends Phaser.Scene{
           const crit=Math.random()<s.crit; if(crit) dmg*=2.1;
           this.applyElement(e,b.element,dmg);
           if(b.kind==="tabib"){ // spora pecah jadi genangan racun sesaat
-            this.spawnFx("hazard",b.spr.x,b.spr.y+16,{depth:6,tint:0x2ee6a8,a0:.75,
-              sx0:.62,sy0:.5,sx1:.9,sy1:.68,dur:.9});
+            this.spawnFx("proj-vfx",b.spr.x,b.spr.y+16,{frame:10,depth:6,a0:.8,
+              sx0:.5,sy0:.42,sx1:.85,sy1:.66,dur:.9});
           }
           if(b.kind==="arsitek") this.ringFx(b.spr.x,b.spr.y,0xffd166,58,300,.7); // gelombang kejut baut berat
           if(b.kind==="pemburu"&&crit) this.slashSweep(e.spr.x,e.spr.y,a,1.6,0xb79cff,.8,1);
@@ -4920,7 +4999,8 @@ class Play extends Phaser.Scene{
         if(e.shootT<=0&&d<620){ e.shootT=e.type==="boss"?2.6:2.2;
           const n=e.type==="boss"?8:1;
           for(let k=0;k<n;k++){ const a=Math.atan2(dy,dx)+(n>1?k/n*Math.PI*2:0);
-            const spr=this.add.image(e.spr.x,e.spr.y,"icons-pasif",0).setDepth(28).setScale(.3).setTint(0xffc0c8);
+            const spr=this.add.image(e.spr.x,e.spr.y,"proj-vfx",5).setDepth(28).setScale(.34)
+              .setRotation(a).setTint(0xffc0c8);
             this.ebullets.push({spr,vx:Math.cos(a)*265,vy:Math.sin(a)*265,life:2.6,dmg:e.type==="boss"?16:11}); }
           Snd.tone(340,.18,"sawtooth",.05,180); }
       }
@@ -5257,11 +5337,17 @@ class Play extends Phaser.Scene{
       Meta.equipped.skin=saved; this.applySkin(); updateArtPreview();
       return variant; })());
     ok("v10 slot + menu + HUD ikon ilustrasi",
-      this.slotSymbols().every(s=>artIcon(s.icon).includes("icons-"))&&
+      this.slotSymbols().every(s=>slotArt(s.icon).includes("icons-slot"))&&
       !!document.querySelector("#playBtn .miIc .artIc")&&
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
-    ok("v10 chip versi", document.querySelector(".versionchip").textContent==="v10");
+    ok("v10.1 chip versi + UI kit + proyektil/slot art",
+      document.querySelector(".versionchip").textContent==="v10.1"&&
+      this.textures.exists("proj-vfx")&&
+      getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn-gold")&&
+      getComputedStyle($("joyBase")).backgroundImage.includes("ui-joy-disc")&&
+      getComputedStyle($("banner")).backgroundImage.includes("ui-banner")&&
+      slotArt(6).includes("icons-slot"));
     // v5.3 checks
     ok("kit 6 karakter berbeda nyata",(()=>{
       const kits=Object.values(CHAR_KITS);
@@ -5447,7 +5533,7 @@ class Play extends Phaser.Scene{
     })());
     // ===== v7 checks: animasi serangan/ultimate/UI + cadence Forge =====
     ok("proyektil khas 5 karakter jarak jauh",(()=>{
-      const expect={penjaga:1,tabib:7,pemburu:8,arsitek:9,penyanyi:10};
+      const expect={penjaga:0,tabib:1,pemburu:2,arsitek:3,penyanyi:4};
       let allOk=true;
       for(const cid of Object.keys(expect)){
         Meta.equipped.character=cid; this.startGame();
@@ -5457,7 +5543,7 @@ class Play extends Phaser.Scene{
         this.volley=0; this.bullets.forEach(b=>b.spr.destroy()); this.bullets=[];
         this.fire();
         const b=this.bullets[0];
-        if(!b||b.spr.texture.key!=="icons-aktif"||Number(b.spr.frame.name)!==expect[cid]||b.kind!==cid) allOk=false;
+        if(!b||b.spr.texture.key!=="proj-vfx"||Number(b.spr.frame.name)!==expect[cid]||b.kind!==cid) allOk=false;
       }
       Meta.equipped.character="penjaga"; this.startGame();
       return allOk;
@@ -5471,7 +5557,7 @@ class Play extends Phaser.Scene{
       this.fire(); const slashOnly=this.bullets.length===0&&this._poseT>0;
       this.fire(); this.fire();
       const wave=this.bullets.length>=3&&
-        this.bullets.every(b=>b.spr.texture.key==="icons-pasif"&&b.kind==="flame");
+        this.bullets.every(b=>b.spr.texture.key==="proj-vfx"&&Number(b.spr.frame.name)===5&&b.kind==="flame");
       Meta.equipped.character="penjaga"; this.startGame();
       return slashOnly&&wave;
     })());
@@ -5581,7 +5667,7 @@ class Play extends Phaser.Scene{
       const many=Array.from({length:40},()=>({}));
       const keep=this.enemies; this.enemies=many;
       const before=(this._vfxFx||[]).length;
-      this.shapeBurst("proj_star",this.player.x,this.player.y,7,.85,false);
+      this.shapeBurst(0,this.player.x,this.player.y,7,.5,false);
       const spawned=(this._vfxFx||[]).length-before;
       this.enemies=keep; this.updateVfx(2);
       return spawned>0&&spawned<=3;

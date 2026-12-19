@@ -425,3 +425,26 @@ buka `index.html` lewat server statis apa pun.
 - Tes internal **125/125**, QC `node test/qc-v10.mjs` PASS (klik nyata
   844×390 + 740×360, slot, jubah nebula, performa ramai 55 musuh 74 alokasi
   image / 273 tween, nol console error), chip **v10**.
+
+## v10.1 — UI kit, proyektil/VFX, ikon slot khusus (art Gemini Klein)
+- Tiga sheet baru dari Klein dipotong di `test/make-assets.py` (UI kit
+  diekstrak per komponen terhubung karena grid tidak rata; fringe magenta
+  dibersihkan): panel, kartu portrait berlentera, tombol batu, tombol emas
+  berlentera, frame bar HP/XP, cakram + kenop analog, banner pita
+  berlentera, 12 sprite proyektil/VFX, 7 ikon Slot Gerhana.
+- UI kit menggantikan bingkai CSS: panel popup + kartu (border-image
+  nine-slice), tombol utama emas + tombol biasa batu, bar
+  HP/XP/adrenalin/boss berframe art dengan isi bersegmen dinamis, analog
+  cakram batu + kenop lentera heksagon (kanan di-hue-rotate pembeda),
+  banner event/ultimate pita indigo berlentera, toast/objective tombol batu.
+- Proyektil asli per hero (bintang/spora/sabit/gear/gelombang/tebasan api),
+  panah bintang untuk build pierce (sabit Pemburu tetap identitasnya),
+  petir/cincin korona/mahkota es/ledakan rawa/api untuk skill, combine,
+  special, ultimate, orbiter, homing, dan peluru musuh; rotasi mengikuti
+  arah, tint jubah tetap bekerja, semua lewat pool VFX lama.
+- Ikon Slot Gerhana khusus: Api, Beku, Petir, Racun, Lentera, Mata Bulan,
+  Bintang (wild).
+- Total aset ±2,6 MB WebP. Tes internal **125/125**, QC
+  `node test/qc-v101.mjs` PASS (klik nyata 844×390 + 740×360, slot,
+  banner, performa ramai 55 musuh 71 alokasi image / ±265 tween, nol
+  console error), chip **v10.1**, cache-busting `?v=10.1`.

@@ -101,3 +101,64 @@ im.thumbnail((1600, 1600), Image.LANCZOS)
 im.save(OUT / "title-poster.jpg", quality=84)
 print("title-poster.jpg", im.size, (OUT / "title-poster.jpg").stat().st_size // 1024, "KB")
 print("TOTAL", sum(p.stat().st_size for p in OUT.iterdir() if p.suffix in (".webp", ".jpg")) // 1024, "KB")
+
+# --- v10.1: UI kit + proyektil/VFX + ikon slot (paket Gemini v10) ---
+def save_fit(im, box, name, q=88):
+    im = im.copy(); im.thumbnail(box, Image.LANCZOS)
+    im.save(OUT / name, "WEBP", quality=q, method=6)
+    print(name, im.size, (OUT / name).stat().st_size // 1024, "KB")
+
+# Grid UI kit tidak rata (elemen menyeberang batas sel) -> ekstrak 9
+# komponen terhubung terbesar, urut baris lalu kolom.
+def components(path, count):
+    import numpy as np
+    from scipy import ndimage
+    im = clean(Image.open(path))
+    lab, _ = ndimage.label(np.array(im)[:, :, 3] > 12, np.ones((3, 3)))
+    comps = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        area = int((lab[sl] == i).sum())
+        if area > 800:
+            comps.append((area, sl))
+    comps = sorted(comps, key=lambda c: -c[0])[:count]
+    comps.sort(key=lambda c: (round(((c[1][0].start + c[1][0].stop) / 2) / 400),
+                              (c[1][1].start + c[1][1].stop) / 2))
+    out = []
+    for _, sl in comps:
+        box = (sl[1].start, sl[0].start, sl[1].stop, sl[0].stop)
+        crop = im.crop(box)
+        mask = Image.fromarray(((lab[sl] > 0) & (lab[sl] == lab[sl][lab[sl] > 0][0])).astype("uint8") * 255)
+        # hanya komponen ini: piksel komponen lain di bbox dibuang
+        keep = np.array(crop)
+        keep[:, :, 3] = np.where(lab[sl] == lab[sl][np.unravel_index(np.argmax(lab[sl] > 0), lab[sl].shape)],
+                                 keep[:, :, 3], 0)
+        out.append(Image.fromarray(keep))
+    return out
+
+ui = components(SRC / "ui-kit-transparan.png", 9)
+# 1 panel, 2 kartu, 3 tombol batu, 4 tombol emas, 5 bar HP, 6 bar XP,
+# 7 cakram analog, 8 kenop lentera, 9 banner pita
+save_fit(ui[0], (720, 480), "ui-panel.webp")
+save_fit(ui[1], (520, 640), "ui-card.webp")
+save_fit(ui[2], (640, 220), "ui-btn.webp")
+save_fit(ui[3], (640, 220), "ui-btn-gold.webp")
+for idx, nm in [(4, "ui-bar-hp.webp"), (5, "ui-bar-xp.webp")]:
+    bar = ui[idx].resize((720, 132), Image.LANCZOS)
+    px = bar.load()  # kosongkan interior: frame art, isi dinamis dari CSS
+    for y in range(44, 90):
+        for x in range(58, 662):
+            px[x, y] = (10, 8, 32, 0)
+    bar.save(OUT / nm, "WEBP", quality=88, method=6)
+    print(nm, bar.size, (OUT / nm).stat().st_size // 1024, "KB")
+save_fit(ui[6], (320, 320), "ui-joy-disc.webp")
+save_fit(ui[7], (220, 220), "ui-joy-knob.webp")
+save_fit(ui[8], (760, 300), "ui-banner.webp")
+
+# Proyektil/VFX 4x3 hadap kanan: bintang, spora, sabit, gear, gelombang,
+# api, panah, petir, cincin korona, mahkota es, ledakan rawa, tebasan api
+pack(cells(SRC / "proyektil-vfx-transparan.png", 4, 3), 4, 192, 144,
+     "proj-vfx.webp", align="center", pad=4)
+# Ikon slot 4x2: api, es, petir, racun, lentera, mata bulan, bintang wild
+pack(cells(SRC / "ikon-slot-transparan.png", 4, 2)[:7], 4, 160, 160,
+     "icons-slot.webp", align="center", pad=2)
+print("TOTAL v10.1", sum(p.stat().st_size for p in OUT.iterdir() if p.suffix in (".webp", ".jpg")) // 1024, "KB")
