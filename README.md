@@ -137,3 +137,32 @@ buka `index.html` lewat server statis apa pun.
   1280×720, nol overflow/error.
 - Catatan ditunda (belum dikerjakan): item/upgrade belum mengubah tampilan
   nyata pemain dan jumlah skill yang bisa didapat masih minim.
+
+## v5 — ply2d, setup karakter, pilih map, landscape-only
+- **ply2d v0.1.1 (MIT, Daniel White)** vendored di `vendor/ply2d/` untuk
+  preview karakter sprite-stacking 2.5D berputar di setup; warna volume voxel
+  mengikuti skin/skill terpilih. Musuh kecil tetap sprite Phaser agar ponsel ringan.
+- Visual/UI rombak profesional: popup gelap transparan blur, sudut tegas,
+  tipografi serif untuk judul, emoji dikurangi, semua popup punya tombol **×**
+  di pojok kanan atas untuk kembali satu tahap tanpa scroll ke bawah.
+- **Landscape-only**: portrait menampilkan gerbang "Putar perangkat".
+  Sentuhan pertama mengaktifkan layar penuh + landscape (browser melarang
+  fullscreen otomatis sebelum interaksi). Pengaturan punya pilihan
+  "Layar Penuh + Landscape" dan "Keluar Layar Penuh, Tetap Landscape".
+- Main menu bersih: hanya **Mulai** dan **Pengaturan** (+ statistik/versi).
+  Alur: Main Menu → **Setup Karakter** (karakter, skill awal, 5 poin atribut
+  Vitalitas/Kekuatan/Kelincaahan/Magnetisme, senjata, skin, character sheet,
+  berkah) → **Pilih Map** → bertahan.
+- Tiga dunia: Padang Gerhana 6:00, Rawa Kabut 7:00, Reruntuhan Lentera 8:00,
+  masing-masing modifier, musuh khas, dan boss berbeda (Penjaga Gerhana;
+  Ibu Rawa Kabut memanggil anak bayangan; Penguasa Korona berperisai +
+  tembakan radial).
+- Musuh baru: cultist penembak, leech penyerap permata, warden berarmor,
+  summoner pemanggil, spitter zona bahaya. Elite berkala, fase mengikuti durasi.
+- Skill bertambah jadi 16 upgrade + 3 skill awal + 2 evolusi baru
+  (Mahkota Badai, Jantung Rawa). **Item/skill mengubah tampilan pemain**:
+  mahkota sabit, kristal jantung, daun aurora, duri, permata darah, arc
+  petir, kristal es, pedang bayangan, tombak, cincin magnet/nova, sepatu
+  bercahaya, syal panjang, api lentera, jam pasir, lentera tambahan.
+- QC: `node test/qc-v5.mjs` — tes internal, alur menu→setup→map→game,
+  tombol X, pengaturan, gerbang portrait, screenshot 844×390/740×360/1280×720.
