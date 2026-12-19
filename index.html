@@ -652,16 +652,26 @@
   #setup,#mapselect{z-index:35;background:linear-gradient(90deg,rgba(5,4,18,.82),rgba(13,11,38,.55) 55%,rgba(5,4,18,.35))}
   .setupCard{width:min(1120px,97vw);max-height:96dvh;overflow:auto;text-align:left;padding:20px 26px}
   .setupHead{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1px solid rgba(255,209,102,.35);padding-bottom:10px}
-  .setupHead h2{font-size:30px}.setupHead p{color:#cfc7ff;font-weight:650}
-  .setupGrid{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:14px}
-  .previewBox{border:1px solid rgba(255,209,102,.4);background:radial-gradient(70% 55% at 50% 38%,rgba(255,183,3,.22),rgba(10,8,32,.55) 72%);
+  .setupHead h2{font-size:30px}.setupHead .versionchip{margin-right:54px}.setupHead p{color:#cfc7ff;font-weight:650}
+  .setupGrid{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:14px;align-items:start}
+  .previewBox{position:sticky;top:0;align-self:start;border:1px solid rgba(255,209,102,.4);background:radial-gradient(70% 55% at 50% 38%,rgba(255,183,3,.22),rgba(10,8,32,.72) 72%);
     border-radius:8px;padding:12px;text-align:center}
-  #plyPreview{width:240px;height:240px;max-width:100%}
+  .portraitbox{position:sticky;top:0;align-self:start}
+  /* v5.2 accordion/folder setup: satu kategori terbuka, hemat tempat */
+  .setupSection{border:1px solid rgba(255,209,102,.28);border-radius:8px;background:rgba(10,8,32,.42);margin-bottom:9px;overflow:hidden}
+  .accHead{width:100%;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;
+    font-family:var(--font);background:linear-gradient(90deg,rgba(91,61,240,.34),rgba(255,183,3,.10));
+    color:var(--gold2);border:0;padding:11px 13px;font-size:12.5px;font-weight:950;letter-spacing:.13em}
+  .accHead .accSum{margin-left:auto;color:#fff3d6;letter-spacing:.02em;font-size:12.5px;text-transform:none;white-space:nowrap}
+  .accHead i{font-style:normal;color:var(--gold);transition:transform .18s}
+  .setupSection.open .accHead i{transform:rotate(180deg)}
+  .accBody{display:none;padding:11px 12px 12px}
+  .setupSection.open .accBody{display:block}
+  #plyPreview{width:min(252px,100%);height:auto;max-width:100%;image-rendering:pixelated}
   .previewName{font-family:Georgia,serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
   .previewDesc{color:#cfc7ff;font-weight:650;line-height:1.45;margin-top:5px}
   .visualTags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
   .visualTags span{border:1px solid rgba(34,211,197,.55);color:#bffcf2;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:850}
-  .setupSection{margin-bottom:14px}.setupSection>h3{color:var(--gold2);letter-spacing:.16em;font-size:13px;margin-bottom:8px}
   .optGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .opt{pointer-events:auto;cursor:pointer;text-align:left;font-family:var(--font);padding:11px 12px;border-radius:8px;
     background:rgba(23,20,58,.66);color:#fff3d6;border:1px solid rgba(255,243,214,.25)}
@@ -690,14 +700,15 @@
   .mapCard.sel{border-color:var(--gold);box-shadow:0 0 28px rgba(255,183,3,.35)}
   @media (max-height:560px){
     .setupCard{padding:12px 18px}.setupHead h2{font-size:23px}.setupGrid{grid-template-columns:220px 1fr;gap:14px;margin-top:9px}
-    #plyPreview{width:168px;height:168px}.opt{padding:8px 10px}.opt small{font-size:11.5px}
+    #plyPreview{width:196px;height:auto}.opt{padding:8px 10px}.opt small{font-size:11.5px}
     .setupSection{margin-bottom:9px}.mapArt{height:92px}.mapBody{padding:10px 13px}
   }
 
   @media (max-height:560px){
     .setupCard{max-height:98dvh}
     .previewDesc,.previewBox .hint{display:none}
-    #plyPreview{width:168px;height:198px;image-rendering:pixelated}
+    #plyPreview{width:202px;height:auto;image-rendering:pixelated}
+    .setupHead p{display:none}
     .previewName{font-size:18px}
     .visualTags span{font-size:10px;padding:2px 7px}
     .mapGrid{margin-top:10px;gap:10px}
@@ -708,7 +719,7 @@
     .setupActions{margin-top:9px}.setupActions .bigbtn{margin-top:0;padding:10px 34px;font-size:18px}
     #menu .keyart{filter:saturate(.82) brightness(.92) drop-shadow(0 24px 38px rgba(0,0,0,.6))}
   }
-  /* v5.1: build upgrade kecil di pojok HUD, bukan ditempel ke karakter */
+  /* v5.2: build upgrade kecil di pojok HUD, bukan ditempel ke karakter */
   #buildTray{position:absolute;left:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:12;pointer-events:none;
     display:flex;align-items:center;gap:7px;max-width:min(430px,52vw);padding:6px 8px;border-radius:6px;
     border:1px solid rgba(255,183,3,.45);background:rgba(10,8,32,.66);backdrop-filter:blur(7px);color:#fff3d6}
@@ -719,15 +730,15 @@
   .buildIcon small{position:absolute;right:-3px;bottom:-4px;min-width:14px;height:14px;padding:0 2px;border-radius:999px;
     background:var(--gold);color:#241d5e;font-size:9px;font-weight:950;display:flex;align-items:center;justify-content:center}
   .buildEmpty{font-size:11px;color:#cfc7ff;font-weight:750}
-  #sheetPly{width:238px;height:238px;max-width:100%;image-rendering:pixelated}
+  #sheetPly{width:min(240px,100%);height:auto;max-width:100%;image-rendering:pixelated}
   .equipTags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:9px}
   .equipTags span{border:1px solid rgba(34,211,197,.55);color:#bffcf2;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:850}
   @media (max-width:900px),(max-height:520px){
     #buildTray{left:8px;bottom:8px;max-width:46vw;padding:5px 7px}
     .buildIcon{width:23px;height:23px;font-size:13px}
-    #sheetPly{width:148px;height:176px}
+    #sheetPly{width:168px;height:auto}
   }
-  /* v5.1 character sheet varian + pose */
+  /* v5.2 character sheet varian + pose */
   #character .darkcard{max-height:96dvh;overflow:auto}
   .poseRow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .poseBtn{pointer-events:auto;cursor:pointer;border:1px solid rgba(255,209,102,.5);border-radius:6px;
@@ -741,18 +752,18 @@
   .variantCard.sel{border-color:var(--gold);box-shadow:0 0 18px rgba(255,183,3,.32)}
   .variantCard.locked{opacity:.55}
   @media (max-height:560px){.variantGrid{grid-template-columns:repeat(3,1fr)}.variantCard canvas{width:54px;height:54px}}
-  /* v5.1 poster key art terpisah (assets/title-poster.jpg), bukan gambar in-game */
+  /* v5.2 poster key art terpisah (assets/title-poster.jpg), bukan gambar in-game */
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets/title-poster.jpg?v=5.1") center/cover no-repeat}
+      url("assets/title-poster.jpg?v=5.2") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets/title-poster.jpg?v=5.1") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets/title-poster.jpg?v=5.2") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -841,7 +852,7 @@
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
-      <div class="titleMeta"><span>Landscape · Layar penuh disarankan</span><span class="versionchip">v5.1</span></div>
+      <div class="titleMeta"><span>Landscape · Layar penuh disarankan</span><span class="versionchip">v5.2</span></div>
     </footer>
   </div>
 
@@ -850,7 +861,7 @@
     <div class="card setupCard">
       <div class="setupHead"><div><div class="brandline">PERSIAPAN PENJAGA</div><h2>Setup Karakter</h2>
       <p>Equipment sebelum bermain: karakter, skill awal, atribut, senjata, dan jubah tercermin di character sheet dan tampilan awal penjaga. Upgrade power saat run tampil kecil di pojok HUD, tidak ditempel ke karakter.</p></div>
-      <div class="versionchip">v5.1</div></div>
+      <div class="versionchip">v5.2</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <canvas id="plyPreview" width="360" height="360" aria-label="Preview karakter 2.5D ply2d"></canvas>
@@ -860,12 +871,11 @@
           <p class="hint">Preview sprite-stacking 2.5D oleh ply2d (MIT), berputar otomatis.</p>
         </section>
         <div>
-          <section class="setupSection"><h3>KARAKTER — SIAPA YANG DIMAINKAN</h3><div class="optGrid" id="charOpts"></div></section>
-          <section class="setupSection"><h3>SKILL AWAL — KEMAMPUAN SEJAK RUN DIMULAI</h3><div class="optGrid" id="skillOpts"></div></section>
-          <section class="setupSection"><h3>ATRIBUT — BAGI 5 POIN, <span id="attrPoints"></span> TERSISA</h3>
-            <div class="attrGrid" id="attrGrid"></div></section>
-          <section class="setupSection"><h3>SENJATA AWAL — CARA MENYERANG</h3><div class="optGrid" id="weaponOpts"></div></section>
-          <section class="setupSection"><h3>JUBAH — TAMPILAN PENJAGA</h3><div class="optGrid" id="skinOpts"></div></section>
+          <section class="setupSection open"><button type="button" class="accHead"><span>KARAKTER — SIAPA YANG DIMAINKAN</span><b class="accSum" id="sumChar"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="charOpts"></div></div></section>
+          <section class="setupSection"><button type="button" class="accHead"><span>SKILL AWAL — KEMAMPUAN SEJAK RUN DIMULAI</span><b class="accSum" id="sumSkill"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="skillOpts"></div></div></section>
+          <section class="setupSection"><button type="button" class="accHead"><span>ATRIBUT — BAGI 5 POIN, <span id="attrPoints"></span> TERSISA</span><b class="accSum" id="sumAttr"></b><i>▾</i></button><div class="accBody"><div class="attrGrid" id="attrGrid"></div></div></section>
+          <section class="setupSection"><button type="button" class="accHead"><span>SENJATA AWAL — CARA MENYERANG</span><b class="accSum" id="sumWeapon"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="weaponOpts"></div></div></section>
+          <section class="setupSection"><button type="button" class="accHead"><span>JUBAH — TAMPILAN PENJAGA</span><b class="accSum" id="sumSkin"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="skinOpts"></div></div></section>
         </div>
       </div>
       <div class="setupActions">
@@ -882,7 +892,7 @@
     <div class="card setupCard">
       <div class="setupHead"><div><div class="brandline">DUNIA BERTAHAN</div><h2>Pilih Map</h2>
       <p>Setiap dunia punya modifier, musuh khas, boss, dan durasi run berbeda.</p></div>
-      <div class="versionchip">v5.1</div></div>
+      <div class="versionchip">v5.2</div></div>
       <div class="mapGrid" id="mapGrid"></div>
       <div class="setupActions">
         <span class="hint">Tombol × di pojok untuk kembali ke setup</span>
@@ -926,7 +936,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline">CHARACTER SHEET <span class="versionchip">v5.1</span></div>
+      <div class="brandline">CHARACTER SHEET <span class="versionchip">v5.2</span></div>
       <h2>Penjaga Gerhana Amber</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
@@ -967,7 +977,7 @@
       <div class="setrow"><label>Sensitivitas joystick<small>Seberapa cepat penjaga merespons gerakan</small></label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Mode layar<small>Landscape selalu dipertahankan; pilihan langsung diterapkan</small></label>
         <select id="setDisplay"><option value="fullscreen">Layar Penuh + Landscape</option><option value="windowed">Keluar Layar Penuh, Tetap Landscape</option></select></div>
-      <p class="hint" style="text-align:center">Perubahan tersimpan otomatis. Tombol × di pojok untuk kembali.</p><div class="settingsversion">Lentera Bintang <span class="versionchip">v5.1</span></div>
+      <p class="hint" style="text-align:center">Perubahan tersimpan otomatis. Tombol × di pojok untuk kembali.</p><div class="settingsversion">Lentera Bintang <span class="versionchip">v5.2</span></div>
     </div>
   </div>
 
@@ -1005,7 +1015,7 @@
   </div>
 </div>
 
-<script src="vendor/phaser.min.js?v=5.1"></script>
+<script src="vendor/phaser.min.js?v=5.2"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1023,7 +1033,7 @@ function hideScreens(){
     if("inert" in el) el.inert=true;
   });
 }
-const WORLD = { w: 3600, h: 2250 }; // v5.1 arena diperluas 2,25x agar kerumunan tidak sempit
+const WORLD = { w: 3600, h: 2250 }; // v5.2 arena diperluas 2,25x agar kerumunan tidak sempit
 let RUN_TIME = 360, BOSS_AT = 330;
 const MAPS=[
  {id:"padang",name:"Padang Gerhana",dur:360,diff:"Normal",m1:"#2b2163",m2:"#17143a",tint:0x12b5a5,alpha:0,
@@ -1226,6 +1236,18 @@ function optButton(item,selected,locked,onClick){
 }
 function syncSetupUI(){
   const c=equippedUnlock("character"),w=equippedUnlock("weapon"),sk=equippedUnlock("skin");
+  // v5.2 accordion: ketuk kepala folder membuka isinya, folder lain menutup.
+  document.querySelectorAll("#setup .setupSection").forEach(sec=>{
+    const head=sec.querySelector(".accHead");
+    if(head&&!head.dataset.bound){ head.dataset.bound="1";
+      head.onclick=()=>{ const was=sec.classList.contains("open");
+        document.querySelectorAll("#setup .setupSection").forEach(x=>x.classList.remove("open"));
+        if(!was) sec.classList.add("open"); }; }
+  });
+  const attrTotal=Object.values(Meta.setup.attrs).reduce((a,b)=>a+b,0);
+  if($("sumChar")){ $("sumChar").textContent=c.name; $("sumSkill").textContent=startSkill().name;
+    $("sumAttr").textContent=attrTotal+"/5 poin"; $("sumWeapon").textContent=w.name;
+    $("sumSkin").textContent=sk.name; }
   $("previewName").textContent=c.name;
   $("previewDesc").textContent=`${c.desc} Senjata ${w.name}. Skill awal ${startSkill().name}.`;
   $("visualTags").innerHTML=visualTagsFor().map(t=>`<span>${t}</span>`).join("");
@@ -1907,14 +1929,14 @@ class Play extends Phaser.Scene{
       a.setAlpha(.34+.18*(0.5+0.5*Math.sin(t*.45+ph)));
       a.setScale(a.scaleX,1+Math.sin(t*.6+ph)*.14);
     });
-    if(this.shrine) this.shrine.setScale(1+Math.sin(t*3.4)*.035);
+    if(this.shrine) this.shrine.setScale(1.18+Math.sin(t*3.4)*.04);
     if(p&&Settings.particles!=="low"&&Math.random()<dt*2.2)
       this.shardFx(p.x+(Math.random()-.5)*520,p.y+(Math.random()-.5)*320,0xffd166,1,55,900);
   }
   applySkin(){
     const sk=equippedUnlock("skin"), c=equippedUnlock("character"), w=equippedUnlock("weapon");
     if(this.player){ this.player.clearTint();
-      const base=this.plyTextureKeys&&this.plyTextureKeys.includes("player")?0.84:1.12;
+      const base=this.plyTextureKeys&&this.plyTextureKeys.includes("player")?1.06:1.12;
       this.playerBaseScale=base*(c.id==="pemburu"?0.95:c.id==="tabib"?1.06:1);
       this.player.setScale(this.playerBaseScale); }
     if(this.glow) this.glow.setTint(sk.glow||0xffb703);
@@ -2174,8 +2196,8 @@ class Play extends Phaser.Scene{
       spitter: {hp:72, speed:62,  dmg:12, r:30, xp:5},
     }[type];
     const hp=base.hp*scale*(elite?7:1)*((this.map&&this.map.hpMul)||1);
-    const spr=this.add.image(x,y,type).setDepth(8).setScale(0.8);
-    if(elite) spr.setScale(1.24).setTint(0xffd9a0);
+    const spr=this.add.image(x,y,type).setDepth(8).setScale(1.05);
+    if(elite) spr.setScale(1.52).setTint(0xffd9a0);
     const e={spr,type,hp,maxHp:hp,speed:base.speed*(0.9+Math.random()*.25)*(1+this.curse)*(this.fogT>0?0.78:1),
              dmg:base.dmg*(elite?1.6:1),r:base.r*(elite?1.5:1),xp:base.xp*(elite?6:1),
              elite:!!elite,hitT:0,orbT:0,wob:Math.random()*6.28,chargeT:2+Math.random()*2,charging:0,telegraph:0,
@@ -2189,7 +2211,7 @@ class Play extends Phaser.Scene{
     this.bossSpawned=true;
     const p=this.player;
     const x=clamp(p.x+620,120,WORLD.w-120), y=clamp(p.y-260,120,WORLD.h-120);
-    const spr=this.add.image(x,y,"boss").setDepth(9).setScale(0.94);
+    const spr=this.add.image(x,y,"boss").setDepth(9).setScale(1.12);
     const bossHp=Math.round(3400*(this.map?this.map.bossHp:1));
     this.boss={spr,type:"boss",hp:bossHp,maxHp:bossHp,speed:this.map.id==="rawa"?58:66,dmg:26,r:82,xp:60,
                elite:true,hitT:0,orbT:0,wob:0,chargeT:4,charging:0,telegraph:0,
@@ -2753,7 +2775,7 @@ class Play extends Phaser.Scene{
       e.spr.setFlipX(dx<0);
       e.spr.setRotation(Math.sin(e.wob*.72)*(e.type==="boss"?.018:e.type==="sprinter"?.075:.045));
       const squash=1+Math.sin(e.wob)*0.05;
-      const base=e.type==="boss"?0.94:e.elite?1.24:0.8;
+      const base=e.type==="boss"?1.12:e.elite?1.52:1.05;
       e.spr.setScale(base*squash,base*(2-squash)*0.5+base*0.5);
       if(e.hitT>0){ e.hitT-=dt; if(e.hitT<=0&&!(e.type==="boss"&&e.charging>0)) e.spr.clearTint(); }
       // lentera pengawal
@@ -2839,7 +2861,7 @@ class Play extends Phaser.Scene{
         g.spr.x+=dx/d*pull*dt; g.spr.y+=dy/d*pull*dt; }
       else { g.spr.x+=g.vx*dt; g.spr.y+=g.vy*dt; g.vx*=0.88; g.vy*=0.88;
              g.spr.y+=Math.sin(g.t*5)*12*dt; }
-      g.spr.setScale(1+Math.sin(g.t*6)*0.14);
+      g.spr.setScale(1.3+Math.sin(g.t*6)*0.16);
       if(d<40){
         this.pickupFx(g.spr.x,g.spr.y,!!g.heart);
         if(g.heart){ s.hp=Math.min(s.maxHp,s.hp+30);
@@ -2948,8 +2970,8 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v5.1", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v5.1"));
+    ok("chip versi v5.2", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v5.2"));
     ok("title menu profesional bersih",document.querySelectorAll("#menu .menuitem").length===2&&
       !!document.querySelector("#menu .logo")&&!!document.querySelector("#menu .titleArt .keyart")&&
       $("playBtn").classList.contains("primary"));
@@ -3040,6 +3062,20 @@ class Play extends Phaser.Scene{
       this.levelFx(); this.novaFx(160); const tg=this.spawnEnemy("charger",false); this.telegraphFx(tg);
       const hasTele=!!tg.teleFx; this.clearTelegraph(tg);
       return this.vfxScale()>0&&hasTele&&!tg.teleFx; })());
+    ok("accordion setup + preview sticky",(()=>{ openSetup();
+      const secs=[...document.querySelectorAll("#setup .setupSection")];
+      const open0=secs.filter(x=>x.classList.contains("open")).length;
+      secs[3].querySelector(".accHead").click();
+      const open1=secs.filter(x=>x.classList.contains("open")).length;
+      const sticky=getComputedStyle(document.querySelector(".previewBox")).position==="sticky";
+      const sums=[...document.querySelectorAll("#setup .accSum")].every(x=>x.textContent.trim().length>0);
+      const weaponOpen=secs[3].classList.contains("open");
+      secs[0].querySelector(".accHead").click();
+      return secs.length===5&&open0===1&&open1===1&&weaponOpen&&sticky&&sums; })());
+    ok("audit aset ply2d tanpa crop",(()=>{ const a=window.__plyAudit||{};
+      const keys=["player","shade","sprinter","brute","charger","splitter","cultist","leech","warden",
+        "summoner","spitter","boss","arch","pillar","brokenWall","tree","stone","shrine","gem","gemBig","heart"];
+      return keys.every(k=>a[k]&&a[k].margin>=4&&a[k].srcW>0&&a[k].srcH>0); })());
     ok("ply2d keseluruhan game", (window.__plySprites&&window.__plySprites.count>=18)&&
       ["player","boss","shade","arch","pillar","brokenWall","shrine","tree","lampPost"].every(k=>(this.plyTextureKeys||[]).includes(k)));
     this.startGame();
@@ -3215,7 +3251,7 @@ function crescentVoxels(v,cx,cy,cz,r,c){
 function guardianVolume(charId,weaponId,skinId,skillId,pose="berdiri"){
   const skin=SKINS[skinId]||SKINS.amber, ch=CHARS[charId]||CHARS.penjaga;
   const attrs=(window.Meta&&Meta.setup.attrs)||{vit:2,pow:1,agi:1,mag:1};
-  const v=V(28,18,34,"penjaga-"+charId+"-"+weaponId+"-"+skinId+"-"+skillId+"-"+pose);
+  const v=V(30,20,42,"penjaga-"+charId+"-"+weaponId+"-"+skinId+"-"+skillId+"-"+pose);
   // jubah bertingkat menyempit ke atas (siluet dewasa, bukan chibi)
   for(let z=0;z<17;z+=2){
     const t=z/16, hw=Math.round(9-t*3.4), hd=Math.round(6-t*2);
@@ -3283,41 +3319,143 @@ function guardianVolume(charId,weaponId,skinId,skillId,pose="berdiri"){
 
 /* ---------- Musuh & boss ---------- */
 function enemyVolume(type){
-  const conf={
-    shade:{body:[59,47,119],accent:AMBER,horn:GOLD},
-    sprinter:{body:[214,61,92],accent:GOLD,horn:CORAL},
-    brute:{body:[44,42,94],accent:AMBER,horn:GOLD},
-    charger:{body:[74,43,122],accent:CORAL,horn:GOLD},
-    splitter:{body:[15,143,131],accent:GOLD,horn:AURORA},
-    cultist:{body:[44,33,69],accent:CORAL,horn:CORAL},
-    leech:{body:[18,63,74],accent:GOLD,horn:AURORA},
-    warden:{body:[69,74,110],accent:AMBER,horn:[138,143,176]},
-    summoner:{body:[29,26,69],accent:AURORA,horn:GOLD},
-    spitter:{body:[46,74,34],accent:[183,226,107],horn:[111,174,63]},
-  }[type]||{body:VIOLET,accent:AMBER,horn:GOLD};
-  const big=type==="brute"||type==="warden";
-  const v=V(24,18,big?30:26,"musuh-"+type);
-  const cz=big?13:11;
-  sph(v,12,9,cz,big?9:8,conf.body);
-  for(let z=0;z<7;z+=2){ const hw=8-Math.round(z*.5); box(v,12-hw,4,z,11+hw,14,z+1,INK); } // jubah robek
-  // tanduk sabit
-  for(let i=0;i<6;i++){ v.set(4-i,8,cz+6+i,conf.horn,CHROME,true); v.set(19+i,8,cz+6+i,conf.horn,CHROME,true); }
-  v.set(9,15,cz+2,GOLD,GLASS,true); v.set(15,15,cz+2,GOLD,GLASS,true);
-  box(v,9,15,cz+3,15,15,cz+3,INK); // alis marah
-  sph(v,12,14,cz-4,3,conf.accent,GLASS,true); // inti
-  if(type==="splitter"){ box(v,12,2,4,12,16,20,INK); sph(v,7,14,9,2,GOLD,GLASS,true); sph(v,17,14,9,2,GOLD,GLASS,true); }
-  if(type==="cultist"){ cyl(v,20,8,2,20,1,WOOD); sph(v,20,8,22,3,CORAL,GLASS,true); box(v,8,4,17,16,6,19,[122,43,74]); }
-  if(type==="leech"){ sph(v,12,14,11,4,INK); ringVoxels(v,12,14,11,4,AURORA,GLASS,true); }
-  if(type==="warden"){ box(v,5,13,6,19,15,22,[138,143,176]); box(v,11,14,6,13,15,22,STONE_D);
-    box(v,5,13,21,19,15,23,AMBER,CHROME,true); }
-  if(type==="summoner"){ crescentVoxels(v,12,8,24,5,GOLD); sph(v,4,8,12,2,AURORA,GLASS,true); sph(v,20,8,12,2,CORAL,GLASS,true); }
-  if(type==="spitter"){ sph(v,15,14,10,4,INK); sph(v,15,15,10,2,[183,226,107],GLASS,true); }
-  if(type==="charger"){ box(v,7,13,7,17,15,12,[44,33,69]); v.set(10,15,9,CORAL,GLASS,true); v.set(14,15,9,CORAL,GLASS,true); }
-  if(type==="sprinter"){ box(v,0,7,9,5,11,13,CORAL); box(v,1,7,14,6,11,17,[255,143,160]); }
+  /* v5.2 art direction (belajar HoloCure, aset orisinal): siluet tiap peran
+     berbeda jauh, warna terang kontras dari arena gelap, mata besar terbaca,
+     outline gelap tegas, ukuran konsisten. Semua di dalam bounds volume. */
+  const eyes=(v,x1,x2,y,z,r=2)=>{ sph(v,x1,y,z,r,CREAM); sph(v,x2,y,z,r,CREAM);
+    v.set(x1,y+r,z,INK); v.set(x2,y+r,z,INK); };
+  if(type==="sprinter"){ // pelari ramping miring ke depan, syal coral berkibar
+    const v=V(30,16,30,"musuh-sprinter");
+    box(v,2,6,16,9,10,19,CORAL); box(v,0,6,12,6,10,15,[255,143,160]); // syal
+    for(let z=6;z<19;z+=2){ const x=10+Math.round((z-6)*.45);
+      box(v,x,5,z,x+8,11,z+1,[232,72,102]); }
+    sph(v,20,8,22,5,[255,110,130]);                       // kepala
+    box(v,16,4,26,24,7,28,[150,30,60]);                   // jambul
+    eyes(v,18,22,12,22,2);
+    box(v,19,12,18,23,13,19,INK);                        // mulut
+    box(v,9,6,0,11,9,6,[150,30,60]); box(v,16,6,0,18,9,7,[150,30,60]); // kaki
+    sph(v,14,12,13,2,GOLD,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="brute"){ // raksasa kotak: badan lebar, kepala kecil, tinju besar
+    const v=V(34,20,32,"musuh-brute");
+    box(v,7,5,6,26,15,24,[86,80,180]);
+    box(v,10,14,8,23,16,20,[120,112,220]);                // perut terang
+    box(v,10,14,13,23,16,15,AMBER,CHROME,true);           // sabuk
+    sph(v,17,10,27,4,[150,140,240]);                      // kepala kecil
+    eyes(v,15,19,13,27,1);
+    box(v,13,13,24,21,14,25,INK);                         // alis
+    sph(v,4,10,8,5,[64,58,140]); sph(v,29,10,8,5,[64,58,140]); // tinju
+    box(v,3,7,14,7,13,22,[64,58,140]); box(v,26,7,14,30,13,22,[64,58,140]); // lengan
+    box(v,10,7,0,14,13,6,INK); box(v,19,7,0,23,13,6,INK); // kaki
+    sph(v,17,16,18,3,CORAL,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="charger"){ // banteng bayangan: tanduk besar ke depan, cincin hidung
+    const v=V(30,18,28,"musuh-charger");
+    sph(v,15,9,13,8,[128,84,200]);
+    sph(v,15,13,11,6,[160,116,232]);                      // moncong
+    for(let i=0;i<7;i++){ v.set(6-i,11,17+i,CREAM,CHROME,true); v.set(23+i,11,17+i,CREAM,CHROME,true);
+      v.set(6-i,12,17+i,CREAM,CHROME,true); v.set(23+i,12,17+i,CREAM,CHROME,true); } // tanduk
+    eyes(v,11,19,16,15,2);
+    box(v,9,16,17,13,17,18,INK); box(v,17,16,17,21,17,18,INK); // alis marah
+    v.set(13,17,9,INK); v.set(17,17,9,INK);               // lubang hidung
+    ringVoxels(v,15,16,6,3,GOLD,CHROME,true);             // cincin hidung
+    box(v,8,6,0,11,11,5,INK); box(v,19,6,0,22,11,5,INK);  // kuku
+    sph(v,15,15,19,2,CORAL,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="splitter"){ // slime dua lobus dengan jahitan tengah
+    const v=V(30,18,26,"musuh-splitter");
+    sph(v,9,9,11,7,[32,190,170]); sph(v,21,9,11,7,[24,160,150]);
+    box(v,14,3,3,15,15,19,INK);                           // jahitan belah
+    eyes(v,7,11,14,13,2); eyes(v,19,23,14,13,2);
+    box(v,6,14,8,12,15,9,INK); box(v,18,14,8,24,15,9,INK); // mulut
+    sph(v,9,13,18,2,GOLD,GLASS,true); sph(v,21,13,18,2,GOLD,GLASS,true);
+    box(v,4,5,0,12,13,3,[16,110,104]); box(v,18,5,0,26,13,3,[16,110,104]);
+    return finish(v,true);
+  }
+  if(type==="cultist"){ // jubah kerucut tinggi, wajah gelap, tongkat orb coral
+    const v=V(28,16,34,"musuh-cultist");
+    for(let z=0;z<20;z+=2){ const hw=9-Math.round(z*.32);
+      box(v,14-hw,4,z,13+hw,12,z+1,z<6?INK:[96,52,120]); }
+    sph(v,14,8,24,5,[70,36,96]);                          // tudung
+    sph(v,14,11,23,4,INK);                                // wajah bayangan
+    v.set(12,14,24,CORAL,GLASS,true); v.set(16,14,24,CORAL,GLASS,true);
+    box(v,11,12,18,17,13,19,CORAL);                       // kerah ritual
+    cyl(v,24,8,2,24,1,WOOD); sph(v,24,8,27,3,CORAL,GLASS,true); // tongkat
+    box(v,4,6,12,7,10,17,[96,52,120]);                    // lengan
+    sph(v,14,12,13,2,GOLD,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="leech"){ // lintah bersegmen, mulut pengisap melingkar
+    const v=V(32,16,24,"musuh-leech");
+    [6,12,18,24].forEach((x,i)=>sph(v,x,8,10,6-i,[36,150,160]));
+    sph(v,27,9,11,5,[52,190,196]);                        // kepala
+    for(let i=0;i<20;i++){ const a=i/20*Math.PI*2;        // mulut pengisap
+      v.set(Math.round(27+Math.cos(a)*3),13,Math.round(11+Math.sin(a)*3),CREAM,CHROME,true); }
+    sph(v,27,12,11,2,INK);
+    eyes(v,25,29,12,16,1);
+    [9,15,21].forEach(x=>box(v,x,3,5,x+1,13,15,[20,96,110])); // garis segmen
+    sph(v,12,13,14,2,GOLD,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="warden"){ // ksatria berarmor: perisai besar + lambang + jambul
+    const v=V(30,18,34,"musuh-warden");
+    box(v,8,5,8,21,12,24,[110,118,170]);                  // armor badan
+    box(v,10,7,24,19,11,29,[150,158,200]);                // helm
+    box(v,13,8,29,16,10,33,CORAL);                        // jambul
+    box(v,11,11,25,18,12,26,INK);                         // celah mata
+    v.set(13,12,25,GOLD,GLASS,true); v.set(16,12,25,GOLD,GLASS,true);
+    box(v,6,13,4,23,15,22,[84,92,150]);                   // perisai depan
+    box(v,6,15,20,23,16,22,AMBER,CHROME,true);            // lis perisai
+    box(v,13,16,8,16,16,18,GOLD,CHROME,true);             // lambang tegak
+    box(v,10,16,12,19,16,14,GOLD,CHROME,true);            // lambang mendatar
+    cyl(v,26,8,10,24,1,CREAM,CHROME,true);                // pedang
+    box(v,24,7,9,28,9,10,GOLD,CHROME,true);
+    box(v,9,6,0,13,11,8,INK); box(v,17,6,0,21,11,8,INK);
+    return finish(v,true);
+  }
+  if(type==="summoner"){ // melayang: jubah runcing, halo sabit, dua orb
+    const v=V(30,16,36,"musuh-summoner");
+    for(let z=6;z<22;z+=2){ const hw=3+Math.round((z-6)*.42);
+      box(v,15-hw,4,z,14+hw,12,z+1,z<10?[52,44,140]:[76,62,190]); }
+    sph(v,15,8,26,5,[96,80,220]);
+    sph(v,15,11,25,4,SKIN);
+    eyes(v,13,17,14,25,1);
+    crescentVoxels(v,15,7,31,4,GOLD);                     // halo sabit
+    box(v,3,6,18,6,10,24,[76,62,190]); box(v,24,6,18,27,10,24,[76,62,190]);
+    sph(v,4,8,27,3,AURORA,GLASS,true); sph(v,26,8,27,3,CORAL,GLASS,true); // orb tangan
+    sph(v,15,12,16,2,AURORA,GLASS,true);
+    return finish(v,true);
+  }
+  if(type==="spitter"){ // katak rawa: mulut lebar, kantong pipi, mata bertangkai
+    const v=V(30,18,26,"musuh-spitter");
+    sph(v,15,9,11,8,[92,170,72]);
+    sph(v,6,12,10,4,[160,226,110]); sph(v,24,12,10,4,[160,226,110]); // kantong pipi
+    box(v,8,15,8,22,16,11,INK);                           // mulut lebar
+    box(v,9,16,9,21,16,10,[183,226,107],GLASS,true);      // racun di mulut
+    cyl(v,10,9,17,21,1,[92,170,72]); cyl(v,20,9,17,21,1,[92,170,72]);
+    sph(v,10,10,22,3,CREAM); sph(v,20,10,22,3,CREAM);
+    v.set(10,12,22,INK); v.set(20,12,22,INK);
+    [[11,14,15],[19,14,14],[15,15,17]].forEach(p=>v.set(p[0],p[1],p[2],[52,110,44])); // bintik
+    box(v,6,5,0,11,12,4,[52,110,44]); box(v,19,5,0,24,12,4,[52,110,44]);
+    return finish(v,true);
+  }
+  // shade (default): hantu bundar satu mata besar, ekor bergelombang
+  const v=V(28,18,30,"musuh-shade");
+  sph(v,14,9,15,8,[132,102,250]);
+  sph(v,14,12,12,6,[156,128,255]);                        // perut terang
+  [6,11,16,21].forEach((x,i)=>box(v,x-2,5,0,x+2,13,i%2?6:3,[96,70,200])); // ekor gelombang
+  sph(v,14,15,17,4,CREAM); sph(v,14,17,17,2,INK);         // satu mata besar
+  v.set(15,18,18,CREAM);
+  box(v,11,15,11,17,16,12,INK);                           // mulut kecil
+  for(let i=0;i<4;i++){ v.set(6-i,8,21+i,GOLD,CHROME,true); v.set(21+i,8,21+i,GOLD,CHROME,true); }
+  sph(v,14,16,8,2,AMBER,GLASS,true);
   return finish(v,true);
 }
 function bossVolume(){
-  const v=V(34,22,40,"boss-gerhana");
+  const v=V(34,22,48,"boss-gerhana");
   for(let z=0;z<15;z+=2){ const hw=13-Math.round(z*.35); box(v,17-hw,5,z,16+hw,17,z+1,z<5?INK:[43,33,99]); }
   // cakram gerhana: lingkaran voxel di bidang x-z
   for(let x=2;x<32;x++) for(let z=14;z<38;z++){
@@ -3334,7 +3472,7 @@ function bossVolume(){
 
 /* ---------- Landmark & objek arena ---------- */
 function archVolume(){
-  const v=V(30,14,34,"lengkung-reruntuhan");
+  const v=V(30,14,40,"lengkung-reruntuhan");
   box(v,2,4,0,7,10,24,STONE_D); box(v,22,4,0,27,10,24,STONE_D);
   box(v,2,4,0,4,10,24,STONE); box(v,22,4,0,24,10,24,STONE);
   for(let i=0;i<25;i++){ const a=Math.PI-i/24*Math.PI;
@@ -3392,14 +3530,24 @@ function lampVolume(){
   return finish(v);
 }
 function shrineVolume(){
-  const v=V(24,16,30,"altar-kabut");
-  box(v,2,5,0,6,11,20,STONE_D); box(v,17,5,0,21,11,20,STONE_D);
-  for(let i=0;i<17;i++){ const a=Math.PI-i/16*Math.PI;
-    box(v,Math.round(11.5+Math.cos(a)*9)-1,5,Math.round(19+Math.sin(a)*7),
-        Math.round(11.5+Math.cos(a)*9)+1,11,Math.round(19+Math.sin(a)*7)+1,VIOLET); }
-  box(v,7,4,8,16,12,18,AMBER,GLASS,true);
-  box(v,9,5,10,14,11,16,CREAM,GLASS,true);
-  crescentVoxels(v,12,8,28,3,GOLD);
+  /* Shrine/Altar Kabut terbaca: gerbang batu, lentera gantung amber di tengah,
+     tungku coral (kutukan) dan aurora (tenang) di dua sisi, sabit di puncak. */
+  const v=V(30,18,40,"altar-kabut");
+  box(v,3,4,0,26,14,2,STONE_D); box(v,5,5,2,24,13,4,STONE);   // tangga alas
+  box(v,4,6,4,8,12,26,STONE_D); box(v,21,6,4,25,12,26,STONE_D); // pilar
+  box(v,4,6,4,5,12,26,STONE); box(v,21,6,4,22,12,26,STONE);
+  box(v,1,5,26,28,13,29,VIOLET);                               // balok atas gerbang
+  box(v,3,6,22,26,12,24,[64,50,160]);                          // balok bawah
+  box(v,13,7,29,16,11,33,STONE);                               // tiang puncak
+  crescentVoxels(v,15,8,35,4,GOLD);                            // sabit puncak
+  cyl(v,15,9,20,22,1,INK);                                     // tali lentera
+  box(v,11,5,11,18,13,20,AMBER,GLASS,true);                    // lentera gantung
+  box(v,12,6,13,17,12,18,CREAM,GLASS,true);
+  box(v,10,4,20,19,14,21,INK); box(v,12,6,9,17,12,11,INK);
+  // tungku kutukan (coral, kiri) & tenang (aurora, kanan)
+  box(v,0,6,4,4,12,9,STONE_D); sph(v,2,9,12,3,CORAL,GLASS,true);
+  box(v,25,6,4,29,12,9,STONE_D); sph(v,27,9,12,3,AURORA,GLASS,true);
+  box(v,6,12,14,7,13,22,CORAL); box(v,22,12,14,23,13,22,AURORA); // panji
   return finish(v,true);
 }
 function orbiterVolume(){
@@ -3410,11 +3558,20 @@ function orbiterVolume(){
   return finish(v);
 }
 function gemVolume(big){
-  const v=V(12,10,14,big?"permata-besar":"permata");
-  const c=big?AMBER:AURORA;
-  for(let z=1;z<13;z++){ const r=z<7?z:13-z;
-    for(let x=6-r;x<=6+r;x++) v.set(x,5,z,c,GLASS,true); }
-  sph(v,6,4,7,2,CREAM,GLASS,true);
+  /* Permata XP berbentuk berlian klasik: mahkota trapesium, paviliun runcing,
+     faset terang/gelap, kilau putih — langsung terbaca sebagai gem. */
+  const v=V(16,12,22,big?"permata-besar":"permata");
+  const light=big?[255,209,102]:[140,250,238], mid=big?AMBER:AURORA,
+        dark=big?[214,140,0]:[10,150,160];
+  for(let z=2;z<=12;z++){ const hw=Math.round((z-1)*.62);       // paviliun runcing
+    for(let x=8-hw;x<=7+hw;x++) v.set(x,6,z,x<8?light:x>8?dark:CREAM,GLASS,true);
+    v.set(8,7,z,CREAM,GLASS,true); }
+  for(let z=13;z<=17;z++){ const hw=7-Math.round((z-13)*.9);    // mahkota
+    for(let x=8-hw;x<=7+hw;x++) v.set(x,6,z,x<8?light:x>8?mid:CREAM,GLASS,true); }
+  box(v,4,5,18,11,7,18,light,GLASS,true);                       // meja atas
+  v.set(5,8,16,CREAM,GLASS,true); v.set(4,8,15,CREAM,GLASS,true); // kilau
+  v.set(12,8,19,CREAM,GLASS,true); v.set(12,8,20,CREAM,GLASS,true);
+  v.set(11,8,19,CREAM,GLASS,true); v.set(13,8,19,CREAM,GLASS,true); // bintang kilau
   return finish(v);
 }
 function heartVolume(){
@@ -3426,25 +3583,48 @@ function heartVolume(){
 }
 
 /* ---------- Render cache ---------- */
-function renderCanvas(volume,w,h,scale=4,yaw=0.55){
-  const canvas=document.createElement("canvas");
-  const ctrl=createSpriteStack(canvas,{volume,size:[Math.round(w/scale),Math.round(h/scale)],
-    scale,spacing:1.28,squash:0.72,yaw,autoSpin:0,interactive:false,outline:true});
+const OUTLINE=[10,8,28];
+function renderCanvas(volume,w,h,yaw=0.55){
+  /* v5.2 audit crop: render pada ukuran auto-fit ply2d (ruang aman penuh untuk
+     volume + rotasi), potong ke bounding box alfa, lalu muat utuh ke kotak
+     target dengan padding — tidak ada aset yang terpotong tepi kanvas. */
+  const src=document.createElement("canvas");
+  const ctrl=createSpriteStack(src,{volume,scale:4,spacing:1.28,squash:0.72,
+    yaw,autoSpin:0,interactive:false,outline:OUTLINE});
   ctrl.render(); ctrl.destroy();
-  return canvas;
+  const sctx=src.getContext("2d");
+  const data=sctx.getImageData(0,0,src.width,src.height).data;
+  let x0=src.width,y0=src.height,x1=-1,y1=-1;
+  for(let y=0;y<src.height;y++) for(let x=0;x<src.width;x++){
+    if(data[(y*src.width+x)*4+3]>8){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  }
+  if(x1<0){ x0=y0=0; x1=src.width-1; y1=src.height-1; }
+  const pad=8; // ruang aman di sumber sebelum trim
+  x0=Math.max(0,x0-pad); y0=Math.max(0,y0-pad);
+  x1=Math.min(src.width-1,x1+pad); y1=Math.min(src.height-1,y1+pad);
+  const sw=x1-x0+1, sh=y1-y0+1;
+  const out=document.createElement("canvas"); out.width=w; out.height=h;
+  const octx=out.getContext("2d");
+  const margin=6, fit=Math.min((w-margin*2)/sw,(h-margin*2)/sh);
+  const dw=Math.round(sw*fit), dh=Math.round(sh*fit);
+  octx.imageSmoothingEnabled=true; octx.imageSmoothingQuality="high";
+  octx.drawImage(src,x0,y0,sw,sh,Math.round((w-dw)/2),h-margin-dh,dw,dh);
+  out.__audit={srcW:src.width,srcH:src.height,bbox:[x0,y0,x1,y1],margin,
+    clipped:x0<=0||y0<=0||x1>=src.width-1||y1>=src.height-1};
+  return out;
 }
 const STATIC_SPRITES=[
-  ["shade",()=>enemyVolume("shade"),80,88],["sprinter",()=>enemyVolume("sprinter"),84,76],
-  ["brute",()=>enemyVolume("brute"),104,104],["charger",()=>enemyVolume("charger"),92,84],
-  ["splitter",()=>enemyVolume("splitter"),92,88],["cultist",()=>enemyVolume("cultist"),80,96],
-  ["leech",()=>enemyVolume("leech"),84,76],["warden",()=>enemyVolume("warden"),100,104],
-  ["summoner",()=>enemyVolume("summoner"),84,100],["spitter",()=>enemyVolume("spitter"),92,84],
-  ["boss",bossVolume,216,216],
-  ["arch",archVolume,220,250],["pillar",pillarVolume,110,230],["brokenWall",wallVolume,240,170],
-  ["tree",treeVolume,104,128],["stone",stoneVolume,72,60],["isoRubble",rubbleVolume,130,82],
-  ["lampPost",lampVolume,54,104],["shrine",shrineVolume,104,128],
-  ["orbiter",orbiterVolume,48,52],["gem",()=>gemVolume(false),34,38],
-  ["gemBig",()=>gemVolume(true),44,48],["heart",heartVolume,40,40],
+  ["shade",()=>enemyVolume("shade"),96,104],["sprinter",()=>enemyVolume("sprinter"),100,96],
+  ["brute",()=>enemyVolume("brute"),128,116],["charger",()=>enemyVolume("charger"),112,100],
+  ["splitter",()=>enemyVolume("splitter"),112,96],["cultist",()=>enemyVolume("cultist"),96,116],
+  ["leech",()=>enemyVolume("leech"),112,84],["warden",()=>enemyVolume("warden"),112,120],
+  ["summoner",()=>enemyVolume("summoner"),104,120],["spitter",()=>enemyVolume("spitter"),112,96],
+  ["boss",bossVolume,248,248],
+  ["arch",archVolume,240,272],["pillar",pillarVolume,116,240],["brokenWall",wallVolume,252,180],
+  ["tree",treeVolume,112,140],["stone",stoneVolume,80,68],["isoRubble",rubbleVolume,140,88],
+  ["lampPost",lampVolume,60,116],["shrine",shrineVolume,156,180],
+  ["orbiter",orbiterVolume,52,56],["gem",()=>gemVolume(false),44,52],
+  ["gemBig",()=>gemVolume(true),58,66],["heart",heartVolume,46,46],
 ];
 let staticCache=null, playerSig="", playerCanvas=null, gallerySig="";
 let setupStack=null, sheetStack=null, sheetSig="";
@@ -3464,7 +3644,9 @@ function installWhenReady(map,tries=0){
 function buildStatic(){
   if(staticCache) return staticCache;
   const t0=performance.now(); staticCache={};
-  STATIC_SPRITES.forEach(([key,fn,w,h])=>{ staticCache[key]=renderCanvas(fn(),w,h,key==="arch"||key==="brokenWall"?5:4); });
+  window.__plyAudit=window.__plyAudit||{};
+  STATIC_SPRITES.forEach(([key,fn,w,h])=>{ staticCache[key]=renderCanvas(fn(),w,h);
+    window.__plyAudit[key]=staticCache[key].__audit; });
   window.__plyStaticMs=Math.round(performance.now()-t0);
   return staticCache;
 }
@@ -3473,7 +3655,8 @@ function refreshPlayer(){
   const sig=[e.char,e.weapon,e.skin,e.skill,JSON.stringify(e.attrs)].join("|");
   if(sig===playerSig&&playerCanvas) return playerCanvas;
   playerSig=sig;
-  playerCanvas=renderCanvas(guardianVolume(e.char,e.weapon,e.skin,e.skill,"berdiri"),112,128,4);
+  playerCanvas=renderCanvas(guardianVolume(e.char,e.weapon,e.skin,e.skill,"berdiri"),124,148);
+  window.__plyAudit=window.__plyAudit||{}; window.__plyAudit.player=playerCanvas.__audit;
   installWhenReady({player:playerCanvas});
   return playerCanvas;
 }
@@ -3486,8 +3669,8 @@ window.renderVariantGallery=function(){
   gallerySig=sig;
   canvases.forEach(cv=>{
     const vol=guardianVolume(cv.dataset.variant,e.weapon,e.skin,e.skill,"berdiri");
-    const ctrl=createSpriteStack(cv,{volume:vol,size:[36,36],scale:5,spacing:1.28,
-      squash:0.72,yaw:0.55,autoSpin:0,interactive:false,outline:true});
+    const ctrl=createSpriteStack(cv,{volume:vol,size:[56,72],scale:3,spacing:1.28,
+      squash:0.72,yaw:0.55,autoSpin:0,interactive:false,outline:OUTLINE});
     ctrl.render(); ctrl.destroy(); cv.dataset.done="1";
   });
 };
@@ -3504,8 +3687,8 @@ window.updatePlyPreview=function(){
     if(setupCanvas){
       const vol=guardianVolume(e.char,e.weapon,e.skin,e.skill,"berdiri");
       if(setupStack) setupStack.setVolume(vol);
-      else setupStack=createSpriteStack(setupCanvas,{volume:vol,size:[44,52],scale:5,
-        spacing:1.3,squash:0.72,yaw:0.55,autoSpin:0.5,interactive:true,outline:true});
+      else setupStack=createSpriteStack(setupCanvas,{volume:vol,size:[68,88],scale:4,
+        spacing:1.3,squash:0.72,yaw:0.55,autoSpin:0.5,interactive:true,outline:OUTLINE});
     }
     // character sheet: varian pratinjau + pose
     const sheetCanvas=document.getElementById("sheetPly");
@@ -3518,8 +3701,8 @@ window.updatePlyPreview=function(){
         const vol=guardianVolume(variant,e.weapon,e.skin,e.skill,pose);
         const yaw=pose==="siaga"?0.22:pose==="menang"?-0.18:0.55;
         if(sheetStack) sheetStack.update({volume:vol,yaw,autoSpin:pose==="berputar"?0.55:0});
-        else sheetStack=createSpriteStack(sheetCanvas,{volume:vol,size:[44,52],scale:5,
-          spacing:1.3,squash:0.72,yaw,autoSpin:pose==="berputar"?0.55:0,interactive:true,outline:true});
+        else sheetStack=createSpriteStack(sheetCanvas,{volume:vol,size:[68,88],scale:4,
+          spacing:1.3,squash:0.72,yaw,autoSpin:pose==="berputar"?0.55:0,interactive:true,outline:OUTLINE});
       }
     }
     if(window.renderVariantGallery) window.renderVariantGallery();

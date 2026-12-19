@@ -168,6 +168,29 @@ buka `index.html` lewat server statis apa pun.
   tombol X, pengaturan, gerbang portrait, screenshot 844×390/740×360/1280×720.
 
 
+## v5.2 — aset tidak terpotong, accordion setup, siluet terbaca
+
+- Perbaikan akar crop ply2d: render pada ukuran auto-fit (ruang aman penuh),
+  trim ke bounding box alfa + padding, lalu muat utuh ke kotak target.
+  Audit `window.__plyAudit`: 24 tekstur, nol terpotong tepi kanvas.
+  Volume yang dulu melewati bounds (tanduk musuh, sabit boss/altar/gerbang,
+  aksesoris penjaga) diperbesar wadahnya.
+- Setup Karakter model accordion/folder: satu kategori terbuka, kepala folder
+  menampilkan pilihan terpilih; preview karakter besar dan sticky (tetap
+  terlihat saat scroll), character sheet portrait juga sticky.
+- Art direction belajar HoloCure (aset orisinal): siluet musuh berbeda jauh
+  per peran (hantu satu mata, pelari bersyal, brute kotak, banteng bertanduk,
+  slime dua lobus, kultis bertongkat, lintah pengisap, ksatria berperisai,
+  pemanggil melayang, katak peludah), warna terang kontras arena gelap,
+  mata besar, outline gelap tegas, sprite gameplay diperbesar.
+- Permata XP berbentuk berlian klasik berfaset dengan kilau; Altar Kabut
+  berbentuk gerbang batu dengan lentera gantung amber, tungku coral
+  (kutukan) dan aurora (tenang), panji, dan sabit di puncak.
+- QC `node test/qc-v52.mjs`: internal 69/69, accordion+sticky, audit crop
+  nol clipped, screenshot menu/setup/sheet/varian/map/gameplay kerumunan
+  semua tipe musuh+permata+shrine/boss/settings di 844x390, 740x360,
+  1280x720, gerbang portrait.
+
 ## v5.1 — equipment awal, ply2d keseluruhan, arena luas, VFX, poster
 - Aksesoris hanya dari equipment sebelum bermain (karakter, skill awal,
   atribut, senjata, jubah) dan tercermin di character sheet + tampilan awal.
