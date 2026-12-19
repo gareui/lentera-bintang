@@ -1009,3 +1009,68 @@ buka `index.html` lewat server statis apa pun.
   cache-busting `?v=21`. Batas jujur: kerasnya afiks Ledak/Berduri,
   frekuensi event 90 dtk, dan rasa fase 2 boss perlu playtest Klein di
   HP; frame time headless SwiftShader bukan patokan HP asli.
+
+## v22 — sapu bersih audit v15 + audio berlapis
+Audit ulang temuan v15 di kode v21 (diperiksa dulu, bukan diasumsikan):
+**semuanya ternyata masih hidup** kecuali sebagian audio — volume
+musik/SFX terpisah + tersimpan, sting menang/kalah beda, dan lapisan
+intensitas dasar sudah ada sejak v14/v16. Yang diperbaiki v22:
+- **Duri (thorns)** dulu memukul tiap frame (~60×/dtk, bergantung
+  frame-rate) → cooldown **0,5 dtk per musuh**.
+- **Dash Ksatria crash** variabel `d` tak terdefinisi → `dir`; jejak api
+  dash sekarang benar-benar muncul.
+- **XP ceil berlapis** per permata (permata 1 XP di Pekat jadi 2 XP,
+  +100% bukan +15%; Rawa/Pekat/Sup/cepat/Gerombolan/kabut menumpuk
+  ceil) → pengali **digabung sekali**, hasil **fraksional terakumulasi**
+  di bar XP. Konsekuensi jujur: level-up sedikit lebih lambat di mode
+  berpengali dibanding v21 (itu memang inflasi bug-nya).
+- **Combine** bahan bisa diambil ulang sampai maks lagi di samping
+  Combine-nya (dobel) → bahan **keluar dari pool run itu** (level-up +
+  Bengkel), kartu hold bahan ikut dilepas.
+- **Bentuk Gerhana jebakan DPS**: pasif maks dicabut (pasif damage maks
+  ×4,48 kembali cuma ×1,37) → pasif **menyatu permanen** (efek tetap,
+  slot bebas untuk pasif lain, pasif menyatu keluar pool agar tidak
+  dobel) + bonus bentuk di atasnya = selalu untung kecil.
+- **Depth VFX/telegraph** dulu absolut 33–62 sedangkan sprite y-sort
+  (y+18/20, arena 2.250 tinggi) → semua VFX/telegraph/angka damage di
+  **belakang sprite** di selatan arena. Sekarang relatif y: slash/
+  muzzle/shard/petir y+90-an, telegraph y+88, angka y+120, **ring tanah
+  y+6 di bawah sprite**, proyektil y+70.
+- **NEAREST filter** sheet mini-pixel (hero/musuh/boss/ikon/props/
+  proyektil; lantai + glow tetap LINEAR) + `image-rendering:pixelated`
+  ikon DOM. **WebP lossless** dari generator prosedural
+  (`test/make-own-assets.py`): warna datar mini-pixel justru lebih
+  kecil lossless — `assets-own/` **460K → 196K**, artefak lossy hilang
+  (hero 24 warna bersih vs 23 ribu warna artefak). Poster JPG asli
+  dipertahankan.
+- **Balance terukur** (`node test/balance-sim.mjs` diperbarui ke
+  konstanta v22): elite ×6 → **×4,5 + cap 55% HP boss**, mini-boss cap
+  **80% HP boss** (dulu elite warden akhir ~13rb HP vs boss 4,8rb),
+  **Pekat menguatkan boss** (HP +15%, damage 26→29; dulu tidak sama
+  sekali), **add saat boss** hanya tetesan 1 ekor/7 dtk cap 10 musuh
+  **tanpa XP** (dulu batch penuh = farm), **ultimate lebih jarang**
+  (kill +1,6 dibatasi ember 2,2/dtk, elite +18, ember waktu +0,55/dtk,
+  cooldown 20 dtk isi ×0,35). Sim 36 kombinasi: bossTTK **4,0–12,5
+  dtk** (target 4–14), elite akhir TTK **2,0–6,5 dtk** (selalu di bawah
+  boss), ult/run 6–9 (**tiap ~47–64 dtk**; ujung 64 = hero lambat
+  Reruntuhan, hitungan integer sim), level@boss 17–43.
+- **Audio**: intensitas musik sekarang **crossfade halus** ke target
+  (tenang → ramai → boss; lapisan harmoni/oktaf/bass saw memudar
+  masuk-keluar, bukan melompat mengikuti jumlah musuh), sting menang
+  (fanfare + akor akhir) vs kalah (turun minor + nada rendah panjang)
+  makin beda, **cue peti boss + gacha per rarity** (LANGKA 2 nada,
+  EPIC 4 nada naik, LEGENDARIS fanfare + kilau; gacha/peti mengikuti
+  rarity terbaik hasil). Volume musik/SFX terpisah dipastikan berfungsi
+  + tersimpan (klik nyata QC).
+- Floor v21 dijaga; save aditif (`saveVersion: 22`, tanpa field baru —
+  save v21 sehat termigrasi tanpa kehilangan progres). Tes internal
+  **194/194** (6 blok v22 membuktikan tiap perbaikan), QC
+  `node test/qc-v22.mjs` PASS (migrasi save v21, klik nyata 844×390 +
+  740×360 volume terpisah persisten/dash Ksatria/depth selatan/XP
+  fraksional/combine-eclipse/boss Pekat/add tanpa XP/cue rarity,
+  performa kerumunan 55 musuh + 2 elite afiks + pendamping Lv3
+  **15 alokasi image / 687 tween**, nol console error, nol overflow),
+  screenshot `test/qc-v22-shots/`, chip **v22**, cache-busting `?v=22`.
+  Batas jujur: rasa ult tiap ~1 menit, XP fraksional yang terasa lebih
+  pelan di Pekat, dan tajamnya NEAREST perlu playtest Klein di HP;
+  frame time headless SwiftShader bukan patokan HP asli.

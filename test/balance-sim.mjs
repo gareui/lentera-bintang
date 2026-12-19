@@ -1,4 +1,8 @@
-// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20).
+// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22).
+// v22: elite x4,5 + cap 55% HP boss, mini-boss cap 80%, boss Pekat
+// HP x1,15, ultimate jarang (kill +1,6 dibatasi ember 2,2/dtk, elite +18,
+// ember waktu +0,55/dtk, cooldown 20 dtk isi x0,35) target ult tiap
+// 40-60 dtk, XP fraksional (model memang tanpa ceil sejak awal).
 // v20: tantangan preset + Lomba Fajar + estimasi bintang/run.
 // Model tantangan: Utama Saja = AoE efektif x0,72 (aktif non-khas mati),
 // pertumbuhan DPS/level +9% -> +7,5% (pasif+khas saja), tanpa Forge,
@@ -46,7 +50,7 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
   const eliteAt = (mode==='pekat' ? [.12,.26,.42,.58,.72,.84] : [.18,.38,.68,.85])
     .map(f=>Math.round(dur*f)).filter(t=>t<bossAt-20);
   const bengkelAt = [.30,.62].map(f=>Math.round(dur*f));
-  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.2:1), adrenaline=0, ults=0; // v20 utama +20%
+  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.2:1), adrenaline=0, ults=0, ultCd=0; // v20 utama +20%
   let aliveHp=0, peakAlive=0, forgeAt=null, segel=0, firstLevel=null, lvAtBoss=0;
   const dpsAt = {};
   for (let t=0; t<bossAt; t++) {
@@ -61,12 +65,14 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
     aliveHp += Math.min(spawned, room)*hp*hpMul;
     // DPS efektif ke kerumunan; ultimate area sesekali
     let eff = dps*hero.aoe*(challenge==='utama'?0.72:1); // v20 AoE aktif hilang
-    if (adrenaline>=100) { adrenaline=0; ults++; aliveHp -= dps*6*hero.aoe; }
+    if (adrenaline>=100) { adrenaline=0; ults++; ultCd=20; aliveHp -= dps*6*hero.aoe; }
     const dealt = Math.min(aliveHp, eff);
     aliveHp -= dealt;
     const killRate = dealt/(hp*hpMul);
     kills += killRate;
-    adrenaline = Math.min(100, adrenaline + killRate*4);
+    ultCd=Math.max(0,ultCd-1);
+    adrenaline = Math.min(100, adrenaline +
+      (Math.min(killRate*1.6,2.2)+0.55)*(ultCd>0?0.35:1)); // v22
     xp += killRate*xpEach*map.xpMul*(mode==='pekat'?1.15:1)*0.935
       *(challenge==='gerombolan'?1.2:1)*(bekal?1.15:1); // v20 XP tantangan/bekal
     while (xp>=xpNext) {
@@ -74,7 +80,7 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
       dps*=(challenge==='utama'?1.075:1.09); if (firstLevel===null) firstLevel=t;
     }
     if (eliteAt.includes(t)) { // elite terbunuh ~20 dtk kemudian: segel+forge peluang
-      segel=Math.min(3,segel+1); dps*=1.08; adrenaline=Math.min(100,adrenaline+25);
+      segel=Math.min(3,segel+1); dps*=1.08; adrenaline=Math.min(100,adrenaline+18); // v22
       xp += 30*map.xpMul;
     }
     if (t===Math.round(dur/2)) { dps*=1.08; xp+=60*map.xpMul; } // mini-boss segel+magnet
@@ -84,13 +90,16 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
     if (t%60===0) dpsAt[t]=Math.round(dps);
   }
   lvAtBoss = level;
-  const bossHpRaw = 3100*map.bossHp;
+  const bossHpRaw = 3100*map.bossHp*(mode==='pekat'?1.15:1); // v22 Pekat boss +15%
   const bossHp = bossHpRaw*(map.id==='reruntuhan'?1.06:1); // v17 perisai 0.85 di >66% HP (efektif +6%)
   // v17 perisai DPS soft-cap: di atas cap/dtk, kelebihan hanya x0.15
   const softCap=(d,cap)=>d<=cap?d:cap+(d-cap)*0.15;
   const bossDps = softCap(dps*hero.bossMul, bossHpRaw/9);
   const bossTtk = bossHp/bossDps; // single target, tanpa AoE bonus
-  const eliteHpLate = 150*(1+(dur*0.85)/68)*6*map.hpMul*(mode==='pekat'?1.15:1);
+  const eliteHpLate = Math.min(150*(1+(dur*0.85)/68)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
+    bossHpRaw*0.55); // v22 elite x4,5 cap 55% boss
+  const wardenEliteLate = Math.min(260*(1+(dur*0.85)/68)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
+    bossHpRaw*0.55);
   const eliteDps = softCap(dps*hero.bossMul, Math.max(650,eliteHpLate/5));
   const chalMul={none:1,utama:1.30,tanpabekal:1.15,gerombolan:1.25}[challenge];
   const runStarsEst=6+eliteAt.length+3+kills/250;
@@ -98,7 +107,9 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
   return { hero:hero.id, map:map.id, mode, challenge, level:lvAtBoss, kills:Math.round(kills),
     firstLevel, ults, peakAlive:Math.round(peakAlive),
     dpsBoss:Math.round(dps), bossTtk:+bossTtk.toFixed(1),
-    eliteTtkLate:+(eliteHpLate/eliteDps).toFixed(1), starsEst, dpsAt };
+    eliteTtkLate:+(eliteHpLate/eliteDps).toFixed(1),
+    wardenEliteTtk:+(wardenEliteLate/softCap(dps*hero.bossMul,Math.max(650,wardenEliteLate/5))).toFixed(1),
+    ultEvery:ults?Math.round(bossAt/ults):null, starsEst, dpsAt };
 }
 const rows=[];
 for (const map of MAPS) for (const mode of ['normal','pekat'])
@@ -109,6 +120,8 @@ console.log('level@boss', Math.min(...by('level')), '-', Math.max(...by('level')
 console.log('bossTTK dtk', Math.min(...by('bossTtk')), '-', Math.max(...by('bossTtk')));
 console.log('eliteTTK akhir dtk', Math.min(...by('eliteTtkLate')), '-', Math.max(...by('eliteTtkLate')));
 console.log('ult/run', Math.min(...by('ults')), '-', Math.max(...by('ults')));
+console.log('ult tiap dtk', Math.min(...by('ultEvery')), '-', Math.max(...by('ultEvery')));
+console.log('elite warden akhir TTK dtk', Math.min(...by('wardenEliteTtk')), '-', Math.max(...by('wardenEliteTtk')));
 console.log('level pertama dtk', Math.min(...by('firstLevel')), '-', Math.max(...by('firstLevel')));
 console.log('peakAlive (musuh setara)', Math.min(...by('peakAlive')), '-', Math.max(...by('peakAlive')));
 

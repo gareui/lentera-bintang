@@ -43,7 +43,9 @@ def save(im, name, q=88):
     if name.endswith(".jpg"):
         im.convert("RGB").save(OUT / name, quality=86)
     else:
-        im.save(OUT / name, "WEBP", quality=q, method=6)
+        # v22: WebP lossless — sprite mini-pixel warna datar: lebih kecil
+        # dari lossy q88 (460K->196K total) dan tanpa artefak blur.
+        im.save(OUT / name, "WEBP", lossless=True, method=6)
     print(name, im.size, (OUT / name).stat().st_size // 1024, "KB")
 
 def _blend(c, target, k):
