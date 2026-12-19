@@ -219,3 +219,36 @@ buka `index.html` lewat server statis apa pun.
 - QC: `node test/qc-v51.mjs` (tes internal 67 PASS, landscape 844×390 /
   740×360 / 1280×720, sheet varian, kerumunan 50 musuh, build tray, poster,
   portrait gate, nol error).
+
+## v5.3 — petunjuk shrine, kristal pelangi, VFX elemental, kit karakter
+
+- **Petunjuk Altar Kabut:** saat shrine muncul, panah emas di tepi layar
+  mengarah ke lokasinya lengkap dengan ikon dan jarak (meter); berkas cahaya
+  vertikal + cincin target berdenyut menandai titik shrine dari jauh. Saat
+  shrine masuk layar penanda berubah jadi target di atasnya, dan hilang
+  setelah shrine digunakan. Objective mengarahkan pemain mengikuti panah.
+- **Kristal pelangi:** drop langka dari elite (±32%), misi selesai (±16%),
+  event Hujan Permata (±30%), dan menolak Altar Kabut dengan tenang (±35%).
+  Saat diambil, semua kristal XP di map tersedot ke pemain lewat jalur
+  melengkung dengan trail pelangi; maksimal 90 kristal dianimasikan, sisanya
+  digabung visual agar performa kerumunan aman — total XP tetap utuh dan
+  level-up ditunda sampai vacuum selesai agar tidak membeku di tengah.
+- **VFX elemental custom:** beku (kristal es + cincin cyan), listrik (petir
+  berantai bercabang antar target), api (bara + cincin coral + bakar), racun
+  (gelembung hijau + DoT menumpuk), bayangan (sabit violet + tanda damage),
+  cahaya (cincin emas + sinar), magnet (cincin menyusut ke pusat), nova
+  (gelombang cahaya). Status racun/api/beku/tanda benar-benar berjalan.
+- **Kit karakter berbeda nyata (6):** Penjaga penembak bintang seimbang
+  (volley ke-6 kipas 3 baut, dash cincin cahaya); Tabib peracun rawa
+  (spora DoT menumpuk, dash kabut obat menyembuhkan); Pemburu sabit
+  bayangan (cepat, menembus, kritikal, dash menebas jalur); Arsitek lentera
+  orbit (baut berat, orbit besar/kuat, dash denyut magnet); Penyanyi
+  gelombang aurora (tiga arah beku mendorong, refrain berkala, dash
+  gelombang suara); Ksatria tebasan api jarak dekat (busur melee membakar,
+  zirah+duri, dash perisai api). Cara serang, skill khas, pasif, dash,
+  kelebihan, dan kelemahan dijelaskan di Setup Karakter (kartu + preview
+  sticky) dan character sheet.
+- Chip versi **v5.3**, cache-busting `?v=5.3`; QC `node test/qc-v53.mjs`
+  (internal 82 PASS termasuk vacuum 300 kristal XP utuh, screenshot
+  setup/sheet/shrine-pointer/vacuum/VFX di 844x390, 740x360, 1280x720,
+  gerbang portrait, audit crop nol clipped, nol error).
