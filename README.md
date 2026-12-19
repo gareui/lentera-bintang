@@ -306,3 +306,17 @@ buka `index.html` lewat server statis apa pun.
   (setup → Pilih Map → ganti map → tombol mulai → gameplay) di 844×390,
   740×360, 1280×720; screenshot di `test/qc-v61-shots/`, nol error.
 - Chip versi **v6.1**, cache-busting `?v=6.1`.
+
+## v6.2 — pemangkasan teks semua layar
+
+- Teks penjelas dihapus dari title hub, setup, Pilih Map, toko/gacha,
+  koleksi, character sheet, pengaturan, HUD, banner, toast, level-up,
+  Forge, dan Slot Gerhana. Yang tersisa hanya nama, angka penting, ikon,
+  dan tombol aksi.
+- Detail kit karakter dan efek/resep koleksi hanya muncul saat diketuk.
+- Objective tutorial permanen dihilangkan; petunjuk shrine dan boss tetap
+  muncul saat relevan. Banner tanpa subjudul, toast nama + angka hadiah.
+- Tes internal **97/97**, QC `node test/qc-v62.mjs` memeriksa overflow dan
+  klik nyata Main → setup → Pilih Map → ganti map → gameplay, plus
+  screenshot semua layar di 844×390 dan 740×360; nol error.
+- Chip versi **v6.2**, cache-busting `?v=6.2`.
