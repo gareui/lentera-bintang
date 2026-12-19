@@ -949,3 +949,63 @@ buka `index.html` lewat server statis apa pun.
   HP Klein — rasa Utama Saja di Reruntuhan, kepadatan Gerombolan,
   dan posisi token HUD perlu verdict-nya; frame time headless
   SwiftShader bukan patokan HP asli.
+
+## v21 — arena hidup, elite ber-afiks, boss intro/fase 2, kurangi efek
+- **Elite ber-afiks** (orisinal Gerhana Amber, **maks 2 bersamaan**,
+  Lomba Fajar tetap standar tanpa afiks, mini-boss tanpa afiks): 1 afiks
+  acak terbaca dari **aura berwarna + ikon kecil di atas kepala + cincin
+  tanah sewarna + mini-banner nama** dan penanda arah berlabel afiks.
+  **✸ Berduri** membalas sebagian damage sebagai duri proyektil yang bisa
+  dihindari; **» Cepat** gerak +45% + jejak cahaya; **◎ Pemanggil**
+  memanggil 2 bayangan berkala; **⬢ Perisai** menyerap damage dengan
+  perisai cahaya 35% HP maks (aura memudar mengikuti sisa perisai,
+  pecah = bunyi + banner kecil); **✹ Ledak** meledak 0,9 dtk setelah
+  mati dengan telegraph lingkaran menyusut (melukai pemain + musuh).
+  Reward lebih: XP ×1,8, ★+1 ekstra, permata besar, peluang bekal
+  35% → 50%. Pause menampilkan daftar afiks, results menghitung elite
+  afiks yang tumbang.
+- **Event arena per map tiap ±90 dtk** (telegraph 2,2 dtk, banner
+  1 baris, cue audio beda per map, tidak di Lomba Fajar, ditunda saat
+  boss final hidup): Padang **☄ Hujan Meteor** 12 dtk — lingkaran
+  telegraph menyusut lalu meteor jatuh melukai **dua pihak**; Rawa
+  **☾ Kabut Tebal** 16 dtk — musuh melambat (boss lebih ringan),
+  kabut layar menebal, **XP +30%**; Reruntuhan **♨ Runtuhan Lentera**
+  14 dtk — 3 zona api telegraph melukai dua pihak + **Peti Runtuhan**
+  (★+3, ♥+25, peluang bekal; tidak ikut magnet). Event disebut di
+  deskripsi kartu map, pause, dan results.
+- **Boss intro + fase 2**: boss final muncul dengan **intro 2 dtk nama
+  besar + zoom kamera halus** (boss mendekat perlahan, belum menyerang),
+  **ketuk di mana saja untuk lewati**. Di **50% HP** masuk **fase 2**:
+  banner, aura berubah warna per map, cincin tanah violet, bar boss
+  berlabel FASE 2 + gradasi baru, gerak/charge lebih cepat, pola
+  tambahan per map (Padang semburan radial 12, Rawa zona api berkala +
+  panggilan lebih sering/banyak + tembakan radial lebih rapat di
+  Reruntuhan, meteor ganda berkala).
+- **Animasi prosedural**: walk **bob + tilt** mengikuti langkah dan arah
+  gerak (pemain + musuh), **attack lunge** saat kontak/tembak/panggil/
+  ludah/charge, **hit flash + hit squash + knockback** visual,
+  **death dissolve per tipe** (sprinter memanjang, brute/warden berat,
+  shade/summoner naik, spitter/leech gelembung, boss membesar perlahan)
+  dan **bayangan dinamis** mengikuti squash/bob. Semua efek baru lewat
+  **pool partikel/VFX yang ada** — tanpa alokasi image per efek setelah
+  pemanasan.
+- **Ambience map ringan + Kurangi Efek**: objek ambience yang sama
+  diwarnai per map tanpa alokasi baru (Padang kunang emas, Rawa kabut
+  mint pekat, Reruntuhan bara coral + lentera lebih hangat). Pengaturan
+  baru **Kurangi Efek** (tersimpan, untuk HP lemah): partikel dipangkas
+  (skala ≤0,3, budget VFX 38), kunang ≤4, daun/aurora mati, kabut 1
+  lapis, bayangan awan 2, dissolve musuh biasa dilewati, jejak Cepat
+  mati, guncangan dan zoom intro boss dikurangi/dimatikan.
+- Floor v20 dijaga; save aditif + sanitize (counter `affixKills`,
+  `arenaEvents`, `bossPhase2`; `settings.reduceFx` boolean ketat;
+  `saveVersion: 21`; save v20 sehat termigrasi tanpa kehilangan
+  progres). Tes internal **188/188**, QC `node test/qc-v21.mjs` PASS
+  (migrasi save v20, klik nyata 844×390 + 740×360 Kurangi Efek
+  nyala→reload persisten→mati, elite afiks cap 2, event meteor/kabut/
+  runtuhan telegraph→aktif, pause arena, boss intro ketuk-skip, boss
+  fase 2, performa kerumunan 55 musuh + 2 elite afiks + meteor aktif +
+  pendamping Lv3 **14 alokasi image / 780 tween**, nol console error,
+  nol overflow), screenshot `test/qc-v21-shots/`, chip **v21**,
+  cache-busting `?v=21`. Batas jujur: kerasnya afiks Ledak/Berduri,
+  frekuensi event 90 dtk, dan rasa fase 2 boss perlu playtest Klein di
+  HP; frame time headless SwiftShader bukan patokan HP asli.
