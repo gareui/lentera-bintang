@@ -401,3 +401,27 @@ buka `index.html` lewat server statis apa pun.
   `test/qc-v9-shots/`, performa ramai 55 musuh (71 alokasi image, 265
   tween), nol console error.
 - Chip versi **v9**, cache-busting `?v=9`.
+
+## v10 — visualisasi lanjutan (lantai menyatu, jubah nyata, UI satu bahasa)
+- Feedback Klein atas v9: lantai terang tidak menyatu dengan karakter,
+  kustomisasi warna tidak berguna, banyak gambar/UI belum ilustrasi.
+- Lantai 3 map di-grade ulang ke palet charcoal-indigo karakter (Padang
+  paling kuat digelapkan + desaturasi + tint indigo di `test/make-assets.py`),
+  bayangan kontak di kaki hero/musuh/boss/props, cahaya lentera hero
+  mewarnai lantai sekitar, vignette + kabut indigo menyatukan adegan.
+- Jubah nyata: sprite hero varian per jubah (hue-shift aksen jenuh, kulit
+  dan outline dipertahankan, di-cache), aura/cincin/cahaya lantai/jejak
+  dash/proyektil dasar mengikuti warna jubah, bingkai portrait + preview
+  setup berubah seketika, swatch jubah berwarna di setup/koleksi.
+- Ilustrasi sisa dari aset yang ada: proyektil per hero + gelombang api
+  Ksatria + orbiter + peluru musuh memakai ikon art, simbol Slot Gerhana
+  memakai ikon ilustrasi, ikon menu/HUD (hati, koin, nova), key art poster
+  asli menggantikan maskot SVG title, emoji banner diganti motif bintang.
+  Sisa yang butuh gambar baru (UI kit bingkai, proyektil/VFX khusus, ikon
+  slot khusus) disiapkan sebagai paket prompt Gemini 3 gambar.
+- UI satu bahasa lentera-bulan-bintang: panel/kartu/tombol sudut terpancung
+  heksagon, kulit tekstur reruntuhan gelap, garis emas-coral, bar
+  bersegmen berbingkai, analog bercakram ikon ilustrasi. Teks tetap ringkas.
+- Tes internal **125/125**, QC `node test/qc-v10.mjs` PASS (klik nyata
+  844×390 + 740×360, slot, jubah nebula, performa ramai 55 musuh 74 alokasi
+  image / 273 tween, nol console error), chip **v10**.

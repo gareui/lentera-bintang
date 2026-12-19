@@ -83,10 +83,15 @@ im = Image.open(SRC / "portrait-6-hero.png").convert("RGB").resize((1536, 864), 
 im.save(OUT / "portrait-6-hero.webp", "WEBP", quality=82, method=6)
 print("portrait-6-hero.webp", (OUT / "portrait-6-hero.webp").stat().st_size // 1024, "KB")
 
-# Tekstur lantai: kecilkan + gelapkan agar musuh terbaca (reruntuhan paling ramai)
-for name, bright, color in [("padang-gerhana", .8, .92), ("rawa-kabut", .92, .95), ("reruntuhan-lentera", .62, .8)]:
+# Tekstur lantai v10: grade ke palet charcoal-indigo karakter agar lantai dan
+# sprite satu dunia (feedback Klein: lantai terang tidak menyatu). Padang
+# paling terang digelapkan paling kuat; semua didesaturasi + tint indigo.
+for name, bright, color in [("padang-gerhana", .52, .6), ("rawa-kabut", .7, .68), ("reruntuhan-lentera", .5, .55)]:
     im = Image.open(SRC / f"tekstur-{name}.png").convert("RGB").resize((1024, 1024), Image.LANCZOS)
     im = ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(bright)).enhance(color)
+    r, g, b = im.split()
+    im = Image.merge("RGB", (r.point(lambda v: int(v * .8)), g.point(lambda v: int(v * .85)),
+                             b.point(lambda v: min(255, int(v * 1.1)))))
     im.save(OUT / f"tekstur-{name}.webp", "WEBP", quality=80, method=6)
     print(f"tekstur-{name}.webp", (OUT / f"tekstur-{name}.webp").stat().st_size // 1024, "KB")
 
