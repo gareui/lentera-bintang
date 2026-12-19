@@ -103,3 +103,18 @@ buka `index.html` lewat server statis apa pun.
   memeriksa tes internal, kepadatan dekorasi, ambient, tumpang tindih HUD,
   dan screenshot title/character/gameplay di 390×844, 844×390, 740×360,
   1280×720.
+
+## v4.2 — penerapan reel “10 free repos” (padanan browser)
+- Langkah reel (Pixelorama/Godot/Terrain3D/TRELLIS/OceanWaves/Material
+  Maker/Jolt/LimboAI/ACE-Step) diterapkan sebagai padanan browser, bukan
+  migrasi engine: tekstur batu/tanah prosedural di atas lantai iso
+  (Material Maker), zona elevasi + plinth bertingkat reruntuhan
+  (Terrain3D), gelombang aurora/kabut cahaya bergerak (OceanWaves),
+  behavior state musuh approach/strafe/retreat/telegraph/charge/recover
+  (LimboAI), separation antar-musuh berbobot massa + knockback impuls
+  meluruh + anti-tembus pemain (Jolt), dan musik adaptif WebAudio
+  Padang/Rawa Kabut/Gerhana/Boss (ACE-Step).
+- Kepadatan ponsel dijaga: dekorasi tetap ≤70 elemen, aurora lebar dan
+  transparan, tekstur sangat tipis.
+- Chip versi **v4.2**, cache-busting `?v=4.2`; QC `node test/qc-v42.mjs`
+  (50 tes internal + 4 ukuran layar, screenshot title/character/game).
