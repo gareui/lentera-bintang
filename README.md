@@ -1074,3 +1074,61 @@ intensitas dasar sudah ada sejak v14/v16. Yang diperbaiki v22:
   Batas jujur: rasa ult tiap ~1 menit, XP fraksional yang terasa lebih
   pelan di Pekat, dan tajamnya NEAREST perlu playtest Klein di HP;
   frame time headless SwiftShader bukan patokan HP asli.
+
+## v23 — identitas visual: hero, boss per map, musuh, ikon, lantai, frame attack
+Rilis **visual saja** — tidak ada perubahan gameplay, balance, atau sistem.
+Semua aset digambar ulang prosedural dari generator sendiri
+(`test/make-own-assets.py`, WebP lossless mini-pixel + poster JPG) agar
+tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
+- **Identitas hero**: panel jubah warna khas per hero (dulu panel indigo
+  nyaris sama semua) — Penjaga violet, Tabib hijau-teal, Pemburu ungu,
+  Arsitek amber-cokelat, Penyanyi biru, Ksatria merah — dengan panel
+  2-tone (kiri terang, kanan gelap), trim rim-light di tepi panel,
+  emblem bintang dada + mata glow sewarna hero, dan wajah dalam
+  bayangan tudung (grim dewasa, tidak imut). Portrait 6 hero + poster
+  title ikut digenerasi ulang dengan identitas yang sama.
+- **Boss beda siluet per map** (dulu satu bentuk cakram diganti warna):
+  Padang = cakram gerhana besar + korona dan tanduk amber melengkung;
+  Rawa = tanduk ranting bercabang + lumut + tetes aurora, tanpa cakram;
+  Reruntuhan = halo patah melayang + serpihan + bahu batu kotak berretak
+  coral, tanpa cakram. Sayap segmentasi 3 bulu tumpang tindih, panel
+  jubah 2-tone, dan lengan menyatu jadi cakar (satu poligon bahu→cakar
+  berujung krem).
+- **Musuh yang mirip dibedakan**: Warden kini ramping-tinggi bertombak
+  tegak + perisai kecil (vs Brute lebar bahu batu asimetris berretak
+  lava), Cultist topeng bintang besar, Summoner bola pemanggil besar
+  berbingkai emas, Splitter/Spitter diredupkan agar tidak bersaing
+  dengan hero, dan **semua mata musuh coral/amber** sebagai bahasa
+  bahaya yang konsisten. Sprite digeser turun (anti-clip tepi atas
+  frame) untuk hero/musuh/boss.
+- **Ikon terbaca di ukuran kecil**: clone/pierce/swamp/homing/multi
+  digambar ulang stroke tebal (kipas baut, panah menembus cincin,
+  tetes racun di atas gelombang, bintang berjejak, dua siluet
+  bertudung); ikon SVG Sabit Fajar + Langkah Fajar ditebalkan
+  (stroke 5). Sheet ikon aktif/combine/senjata-ultimate digenerasi
+  ulang.
+- **Lantai lebih tenang**: bintik tekstur −60% dan alpha diturunkan,
+  warna rumput per map, supaya sprite dan permata yang menonjol, bukan
+  lantainya. Props dapat sisi gelap fake-iso + ellipse kontak tanah
+  agar menapak, bukan melayang.
+- **Frame attack sungguhan**: 4 frame attack hero kini
+  windup (senjata ditarik, badan mundur) → strike (senjata jauh ke
+  depan/atas, badan condong, kilau besar) → follow-through → recover,
+  dimainkan **sekali putar** (dulu repeat membeku) dan **restart dari
+  windup tiap tembakan**, dengan `timeScale` disinkronkan ke durasi
+  pose (4 frame @20fps = 0,20 dtk dasar). Walk: kaki/boots warna trim
+  terlihat bergantian di bawah hem yang terangkat.
+- Floor v22 dijaga; save aditif (`saveVersion: 23`, tanpa field baru —
+  save v22 sehat termigrasi tanpa kehilangan progres). Tes internal
+  **196/196** (2 blok v23: attack windup-strike-recover sekali putar
+  sinkron pose + identitas aset hero/boss/musuh/ikon fajar), QC
+  `node test/qc-v23.mjs` PASS (migrasi save v22, klik nyata
+  844×390 + 740×360 title→setup→map→gameplay, kerumunan semua tipe
+  musuh + boss Padang, boss Rawa/Reruntuhan tampil, attack sinkron,
+  performa kerumunan 55 musuh + 2 elite afiks + pendamping Lv3
+  **36 alokasi image / 1.108 tween**, nol console error, nol
+  overflow), screenshot `test/qc-v23-shots/`, chip **v23**,
+  cache-busting `?v=23`. Batas jujur: ini tetap mini-pixel prosedural,
+  bukan painterly; keterbacaan identitas di kerumunan padat dan rasa
+  frame attack 4-frame perlu playtest Klein di HP, dan frame time
+  headless SwiftShader bukan patokan HP asli.
