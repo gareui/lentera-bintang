@@ -506,6 +506,109 @@
     .statgrid{gap:6px}.sheetstat{padding:5px}.sheetstat b{font-size:16px}
     .collection{gap:6px}.collect{min-height:64px}
   }
+
+  /* ================= v4.3: title/main menu profesional =================
+     Komposisi ala main menu game indie: logo besar sebagai fokus, key art
+     di satu sisi, menu teks satu kolom dengan highlight, latar arena hidup
+     terlihat (bukan kartu krem di tengah). Identitas tetap Gerhana Amber. */
+  #menu{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden;
+    background:
+      radial-gradient(58% 78% at 82% 42%,rgba(255,183,3,.20),transparent 62%),
+      radial-gradient(52% 72% at 12% 8%,rgba(91,61,240,.42),transparent 66%),
+      linear-gradient(90deg,rgba(10,8,32,.90) 0%,rgba(13,11,38,.72) 42%,rgba(13,11,38,.18) 72%,rgba(13,11,38,.42) 100%),
+      linear-gradient(180deg,rgba(13,11,38,.42),transparent 30%,transparent 62%,rgba(8,6,28,.88));
+    backdrop-filter:none}
+  #menu:before,#menu:after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+  #menu:before{width:62vw;height:62vw;right:-18vw;top:-30vw;
+    background:radial-gradient(circle,rgba(34,211,197,.20),rgba(91,61,240,.12) 45%,transparent 68%);
+    animation:menuAurora 9s ease-in-out infinite alternate}
+  #menu:after{width:44vw;height:44vw;right:2vw;bottom:-28vw;
+    background:radial-gradient(circle,rgba(255,183,3,.22),transparent 66%);
+    animation:menuAurora 7s ease-in-out infinite alternate-reverse}
+  @keyframes menuAurora{from{transform:translate3d(-2%,1%,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}
+  .titleLayout{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(360px,1.08fr) minmax(280px,.92fr);min-height:0;
+    align-items:center;gap:2vw;width:100%;max-width:1440px;margin:0 auto;
+    padding:clamp(22px,5vh,54px) clamp(28px,5vw,72px) 62px}
+  .titleLeft{max-width:640px;min-width:0}
+  #menu .brandline{justify-content:flex-start;margin:0 0 10px;color:var(--gold2);font-size:12px}
+  #menu .brandline:before{display:none}
+  #menu .brandline:after{width:88px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(52px,5.6vw,82px);line-height:.95;white-space:nowrap;letter-spacing:.035em;color:#fff3d6;
+    text-shadow:0 3px 0 rgba(23,20,58,.9),0 10px 34px rgba(0,0,0,.65),0 0 42px rgba(255,183,3,.22)}
+  .logo .star{display:block;text-shadow:none;background:linear-gradient(92deg,#ffd166,#ffb703 48%,#ff5d73);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(255,93,115,.28))}
+  .logo .logoStar{font-size:.42em;vertical-align:.55em;color:var(--gold2);-webkit-text-fill-color:var(--gold2)}
+  #menu .tag{margin-top:12px;max-width:470px;color:#e9e2ff;font-size:clamp(15px,1.45vw,19px);
+    font-weight:650;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  #menu .tag b{color:var(--gold2)}
+  .mainmenu{display:flex;flex-direction:column;align-items:stretch;gap:1px;margin-top:clamp(14px,3vh,26px);max-width:390px}
+  .menuitem{position:relative;pointer-events:auto;cursor:pointer;text-align:left;border:none;background:transparent;
+    color:#f4efff;font-family:var(--font);font-size:clamp(19px,1.7vw,24px);font-weight:750;letter-spacing:.06em;
+    text-transform:uppercase;padding:9px 18px 9px 34px;min-height:48px;border-radius:4px;
+    text-shadow:0 2px 10px rgba(0,0,0,.75);transition:transform .14s,color .14s,background .14s}
+  .menuitem:before{content:"◆";position:absolute;left:8px;top:50%;transform:translateY(-50%) scale(.55);
+    color:var(--gold);font-size:15px;opacity:0;transition:opacity .14s,transform .14s}
+  .menuitem:hover,.menuitem:focus-visible,.menuitem.selected{color:#fff;transform:translateX(8px);outline:none;
+    background:linear-gradient(90deg,rgba(91,61,240,.72),rgba(255,183,3,.34) 58%,transparent)}
+  .menuitem:hover:before,.menuitem:focus-visible:before,.menuitem.selected:before{opacity:1;transform:translateY(-50%) scale(1)}
+  .menuitem.primary{color:var(--gold2);font-size:clamp(22px,2vw,28px)}
+  .titleSteps{margin-top:12px;color:#cfc7ff;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;
+    text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .titleSteps b{color:var(--gold2)}
+  .titleArt{position:relative;pointer-events:none;display:flex;align-items:center;justify-content:center;min-height:0}
+  .titleArt:before{content:"";position:absolute;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;
+    border:2px solid rgba(255,209,102,.28);box-shadow:0 0 0 22px rgba(91,61,240,.08),0 0 90px rgba(255,183,3,.20) inset}
+  #menu .keyart{position:relative;width:min(620px,46vw);max-width:none;max-height:72dvh;margin:0;
+    filter:drop-shadow(0 24px 38px rgba(0,0,0,.55)) drop-shadow(0 0 34px rgba(255,183,3,.28))}
+  .titleFoot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    width:100%;max-width:1440px;margin:0 auto;padding:8px clamp(28px,5vw,72px) clamp(16px,3.4vh,30px)}
+  #menu #metaBar{justify-content:flex-start;margin:0;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+  #menu .metachip{white-space:nowrap;background:rgba(23,20,58,.72);border:1.5px solid rgba(255,209,102,.42);color:#fff3d6;
+    padding:5px 12px;font-size:12.5px;backdrop-filter:blur(5px)}
+  .titleMeta{display:flex;align-items:center;gap:12px;color:#cfc7ff;font-size:12px;font-weight:750;
+    letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  @media (orientation:portrait){
+    #menu{padding:0;overflow-y:auto}
+    #rotatePrompt{position:relative;z-index:3;width:calc(100% - 20px);margin:10px auto 0}
+    .titleLayout{flex:none;grid-template-columns:1fr;align-content:start;gap:4px;padding:18px 24px 4px}
+    .titleLeft{max-width:none}
+    .logo{font-size:clamp(46px,13.5vw,64px)}
+    #menu .tag{margin-top:10px;font-size:15px;max-width:340px}
+    .titleArt{order:2;margin-top:4px;min-height:104px}
+    .titleArt:before{width:230px}
+    #menu .keyart{width:min(340px,82vw);max-height:27dvh}
+    .mainmenu{order:3;max-width:none;margin-top:8px}
+    .titleLeft{display:contents}
+    #menu .brandline{order:0}.logo{order:1}#menu .tag{order:1}
+    .titleSteps{display:none}
+    .menuitem{min-height:46px;padding:8px 16px 8px 32px;font-size:19px}
+    .menuitem.primary{font-size:22px}
+    .titleFoot{position:relative;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 24px 18px}
+    #menu #metaBar{gap:6px}
+    .titleMeta{white-space:normal}
+  }
+  @media (orientation:landscape) and (max-height:480px){
+    .titleLayout{grid-template-columns:minmax(310px,1.05fr) minmax(230px,.85fr);padding:10px 30px 48px;gap:8px}
+    #menu .brandline{margin-bottom:5px;font-size:10px}
+    .logo{font-size:clamp(40px,11vh,50px)}
+    #menu .tag{margin-top:8px;font-size:13.5px;line-height:1.35;max-width:390px}
+    .mainmenu{margin-top:12px;max-width:340px}
+    .menuitem{min-height:36px;padding:5px 14px 5px 30px;font-size:17px}
+    .menuitem.primary{font-size:20px}
+    .titleSteps{display:none}
+    .titleArt:before{width:min(38vh,300px)}
+    #menu .keyart{width:min(430px,48vw);max-height:76dvh}
+    .titleFoot{padding:2px 30px 8px}
+    #menu .metachip:nth-child(n+4){display:none}
+    #menu .metachip{padding:3px 9px;font-size:11px}
+    .titleMeta{font-size:10.5px}
+  }
+  @media (max-width:900px) and (orientation:landscape){
+    .titleFoot .titleMeta span:first-child{display:none}
+  }
+
 </style>
 </head>
 <body>
@@ -544,7 +647,21 @@
 
   <div class="screen" id="menu">
     <div id="rotatePrompt"><span>↻ Putar HP ke landscape untuk arena penuh</span><button class="menubtn" id="rotateFsBtn">⛶ Layar Penuh</button></div>
-    <div class="card">
+    <div class="titleLayout">
+      <section class="titleLeft" aria-label="Menu utama Lentera Bintang">
+        <div class="brandline">PENJAGA GERHANA AMBER</div>
+        <h1 class="logo">Lentera <span class="star">Bintang<span class="logoStar"> ✦</span></span></h1>
+        <p class="tag">Bayangan menyerbu padang bintang. Bertahan <b>3 menit</b>, kalahkan Penjaga Gerhana.</p>
+        <nav class="mainmenu" aria-label="Menu utama">
+          <button class="menuitem primary selected" id="playBtn">Mulai Bertahan</button>
+          <button class="menuitem" id="characterBtn">Karakter &amp; Koleksi</button>
+          <button class="menuitem" id="shopBtn">Berkah Permanen</button>
+          <button class="menuitem" id="settingsBtn">Pengaturan</button>
+          <button class="menuitem" id="titleFsBtn">Layar Penuh</button>
+        </nav>
+        <p class="titleSteps"><b>Gerak</b> · Ambil permata · <b>Naik level</b> · Boss 2:30</p>
+      </section>
+      <section class="titleArt" aria-hidden="true">
       <svg class="keyart" viewBox="0 0 360 132" role="img" aria-label="Maskot Lentera Bintang">
         <defs>
           <linearGradient id="lampBody" x1="0" y1="0" x2="0" y2="1">
@@ -572,24 +689,12 @@
         <path d="M180 126v-14" stroke="#5b3df0" stroke-width="6" stroke-linecap="round"/>
         <path d="M168 126h24l-12 8Z" fill="#ff5d73"/>
       </svg>
-      <div class="brandline">PENJAGA GERHANA AMBER <span class="versionchip">v4.2</span></div>
-      <h1>Lentera <span class="star">Bintang</span></h1>
-      <p class="tag">Bayangan menyerbu padang bintang. Bertahan <b>3 menit</b>, kalahkan Penjaga Gerhana!</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><p>Gerak saja</p><small>Joystick / WASD. Senjata menembak otomatis.</small></div>
-        <div class="step"><div class="n">2</div><p>Ambil permata 💎</p><small>Musuh yang kalah menjatuhkan permata XP.</small></div>
-        <div class="step"><div class="n">3</div><p>Naik level!</p><small>Pilih 1 dari 3 kekuatan baru tiap level.</small></div>
-      </div>
-      <button class="bigbtn" id="playBtn">▶ &nbsp;MULAI BERTAHAN</button>
-      <div class="menubtns">
-        <button class="menubtn" id="characterBtn">🪪 Karakter & Koleksi</button>
-        <button class="menubtn" id="shopBtn">⭐ Berkah Permanen</button>
-        <button class="menubtn" id="settingsBtn">⚙️ Pengaturan</button>
-        <button class="menubtn" id="titleFsBtn">⛶ Layar Penuh</button>
-      </div>
-      <div id="metaBar"></div>
-      <p class="hint">Dash: tombol 💨 / Spasi &nbsp;•&nbsp; Arena berubah tiap menit &nbsp;•&nbsp; Boss 2:30</p>
+      </section>
     </div>
+    <footer class="titleFoot">
+      <div id="metaBar"></div>
+      <div class="titleMeta"><span>Dash: Spasi / tombol</span><span class="versionchip">v4.3</span></div>
+    </footer>
   </div>
 
   <div class="screen" id="levelup">
@@ -628,7 +733,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline">CHARACTER SHEET <span class="versionchip">v4.2</span></div>
+      <div class="brandline">CHARACTER SHEET <span class="versionchip">v4.3</span></div>
       <h2>Penjaga Gerhana Amber</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
@@ -660,7 +765,7 @@
         <select id="setJoy"><option value="dynamic">Dinamis</option><option value="fixed">Tetap</option></select></div>
       <div class="setrow"><label>🎚️ Sensitivitas gerak<small>Kecepatan respons joystick</small></label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>⛶ Layar penuh<small>Disarankan di HP landscape</small></label><button class="toggle" id="setFs">BUKA</button></div>
-      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div><div class="settingsversion">Lentera Bintang <span class="versionchip">v4.2</span></div>
+      <div class="menubtns"><button class="bigbtn" id="settingsBack">SELESAI</button></div><div class="settingsversion">Lentera Bintang <span class="versionchip">v4.3</span></div>
     </div>
   </div>
 
@@ -701,7 +806,7 @@
   </div>
 </div>
 
-<script src="vendor/phaser.min.js?v=4.2"></script>
+<script src="vendor/phaser.min.js?v=4.3"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2192,8 +2297,11 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v4.2", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v4.2"));
+    ok("chip versi v4.3", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v4.3"));
+    ok("title menu profesional",document.querySelectorAll("#menu .menuitem").length===5&&
+      !!document.querySelector("#menu .logo")&&!!document.querySelector("#menu .titleArt .keyart")&&
+      $("playBtn").classList.contains("primary"));
     ok("prompt putar HP tersedia", !!$("rotateFsBtn")&&$("rotatePrompt").textContent.includes("landscape"));
     closeSettings();
     ok("tutup pengaturan kembali ke jeda", $("pause").style.display==="flex"&&$("settings").style.display==="none");
@@ -2312,6 +2420,21 @@ $("setShake").addEventListener("click",()=>{ Settings.shake=!Settings.shake; sav
 $("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); if(window.LB) window.LB.applyAmbientQuality(); });
 $("setJoy").addEventListener("change",e=>{ Settings.joy=e.target.value; saveSettings(); });
 $("setSens").addEventListener("input",e=>{ Settings.sens=+e.target.value; saveSettings(); });
+// Navigasi keyboard main menu: panah atas/bawah memindah highlight.
+const menuItems=[...document.querySelectorAll("#menu .menuitem")];
+function selectMenuItem(i){ menuItems.forEach((b,j)=>b.classList.toggle("selected",j===i)); }
+menuItems.forEach((b,i)=>{
+  b.addEventListener("mouseenter",()=>selectMenuItem(i));
+  b.addEventListener("focus",()=>selectMenuItem(i));
+});
+document.addEventListener("keydown",e=>{
+  if($("menu").style.display!=="flex") return;
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp") return;
+  e.preventDefault();
+  const cur=Math.max(0,menuItems.findIndex(b=>b.classList.contains("selected")));
+  const next=(cur+(e.key==="ArrowDown"?1:-1)+menuItems.length)%menuItems.length;
+  selectMenuItem(next); menuItems[next].focus({preventScroll:true});
+});
 showOnlyScreen("menu"); syncSettingsUI(); syncMetaUI(); syncCharacterUI();
 document.addEventListener("gesturestart",e=>e.preventDefault());
 </script>

@@ -118,3 +118,22 @@ buka `index.html` lewat server statis apa pun.
   transparan, tekstur sangat tipis.
 - Chip versi **v4.2**, cache-busting `?v=4.2`; QC `node test/qc-v42.mjs`
   (50 tes internal + 4 ukuran layar, screenshot title/character/game).
+
+## v4.3 — title/main menu profesional
+- Main menu didesain ulang ala menu game indie (referensi Dragon Age
+  Origins / The Last Faith / Absolum sebagai arah komposisi): logo besar
+  LENTERA BINTANG dua baris dengan brandline Penjaga Gerhana Amber di kiri,
+  key art maskot besar di kanan, latar arena hidup terlihat dengan vignette
+  dan glow aurora, bukan lagi kartu krem di tengah.
+- Menu teks satu kolom (Mulai Bertahan, Karakter & Koleksi, Berkah
+  Permanen, Pengaturan, Layar Penuh) dengan penanda belah ketupat dan
+  highlight gradien violet-amber saat hover/sentuh/fokus; panah atas/bawah
+  keyboard memindah highlight.
+- Statistik meta ringkas di kaki layar kiri, chip versi **v4.3** di kanan
+  bawah, cache-busting `?v=4.3`. Portrait: logo atas, key art tengah,
+  menu bawah, prompt putar HP tetap ada; landscape pendek tetap lega.
+- QC `node test/qc-v43.mjs`: 51 tes internal + title/settings/gameplay,
+  navigasi keyboard, dan screenshot di 390×844, 844×390, 740×360,
+  1280×720, nol overflow/error.
+- Catatan ditunda (belum dikerjakan): item/upgrade belum mengubah tampilan
+  nyata pemain dan jumlah skill yang bisa didapat masih minim.
