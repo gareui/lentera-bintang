@@ -485,3 +485,51 @@ buka `index.html` lewat server statis apa pun.
   Batas jujur: sprite prosedural lebih sederhana dari sheet Gemini
   (siluet terbaca, detail wajah/mini-pixel lebih kasar); frame time
   headless SwiftShader bukan patokan HP asli.
+
+## v12 — build depth: Segel, Terbangun, Bentuk Gerhana, Bengkel
+- **Segel Lentera** (8 segel orisinal, ikon SVG heksagon prosedural sendiri):
+  drop **terjamin dari elite + mini-boss**, maks **3 terpasang** di serangan
+  dasar. Efek beda nyata: Bara +18% damage, Cakrawala +25% area, Mata
+  Gerhana +10% kritikal, Tempo 15% lebih cepat, Embun Darah lifesteal
+  0,3/kena, Hentak knockback +140%, Kembar +1 proyektil/tebasan cermin,
+  Ledak splash 35%. Pickup membuka UI **pasang/ganti slot/jual ★+2/
+  tinggalkan** (ditinggal tetap di tanah, panah penanda SEGEL). Tampil di
+  baris ketiga tray HUD, pause, dan results.
+- **Terbangun**: serangan dasar naik tingkat saat **Lv7 + skill khas hero
+  maks**; progres selalu terbaca di chip HUD ("Terbangun Lv x/7 · skill
+  y/3") dan pause. Banner + suara + ring saat tercapai, pola berubah nyata
+  per hero: Penjaga volley ke-3 homing + keenam kipas 5, Tabib spora pecah
+  kolam racun menular, Pemburu sabit berbalik (boomerang), Arsitek baut
+  meledak area, Penyanyi gelombang 5 arah dorongan kuat, Ksatria tebasan
+  lebih lebar + gelombang api ke-3 lima arah. +10% damage dasar.
+- **Bentuk Gerhana** (super combine orisinal, **1×/run**): tiap combine +
+  pasif terkait maks (13 bentuk, mis. Cincin Gerhana + Jantung Bintang maks
+  → Cincin Matahari Padam) ditempa di Forge; pasif terpakai (efeknya
+  dilepas, slot bebas), aura berkala 4 detik melukai sekitar + bonus khas
+  bentuk. Syarat + progres terbaca di kartu Forge, kartu level-up pasif
+  (tag ☾), dan koleksi resep.
+- **Bengkel Bintang terjadwal 2×/run** (30% & 62% durasi, panah penanda
+  BENGKEL + berkas cahaya): **upgrade terarah gratis** (pilih skill mana
+  naik level), **enchant acak terlabel ★2** (Damage/Area/Haste/Kritikal/
+  Magnet/Nyawa, hasil terlabel di toast + pause), **enhance +8%** berbayar
+  bintang run (★3, naik +2/rank). Satu aksi per kunjungan; boleh
+  ditinggalkan dan kembali. **Enchant terbawa saat Forge** combine
+  (kedua bahan ber-enchant → hasil mewarisi dua-duanya, ditandai di kartu
+  Forge + toast).
+- **Forge terbaca**: kartu level-up aktif menandai bahan resep (tag rantai
+  ⛓ pasangan + levelnya → nama combine, "SIAP FORGE" menyala, +N resep
+  lain); kartu pasif menandai jalur Bentuk Gerhana. Koleksi tab Combine
+  selalu menampilkan resep + progres bahan run terakhir/saat ini + syarat
+  Bentuk Gerhana. Koleksi karakter menampilkan syarat + pola Terbangun.
+- Floor v11 dijaga: UI seamless, aset sendiri, reroll/eliminate/hold,
+  timeline elite/mini-boss/magnet/heal, results, analog ON/OFF, pool hero,
+  Forge, Slot, jubah, save lama aman (skema hanya bertambah:
+  `seenEclipse`, `lastRunLevels`).
+- Tes internal **136/136**, QC `node test/qc-v12.mjs` PASS (klik nyata
+  844×390 + 740×360 title/koleksi-resep/setup/map/gameplay/level-up
+  rantai-forge/segel pasang/bengkel enchant+upgrade/forge bentuk
+  gerhana/terbangun/pause/results, analog OFF/ON, performa ramai 55 musuh
+  + segel ledak + aura gerhana 88 alokasi image / ±220 tween, nol console
+  error), screenshot `test/qc-v12-shots/`, chip **v12**, cache-busting
+  `?v=12`. Batas jujur: frame time headless SwiftShader bukan patokan HP
+  asli; keseimbangan segel/terbangun/gerhana perlu playtest Klein di HP.
