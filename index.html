@@ -1007,6 +1007,54 @@
     .setupHead p,.brandline{display:none!important}
     .previewDesc.open{max-height:92px;overflow:auto}
   }
+
+  /* ===== v7: animasi UI/menu/popup/kartu/banner/toast/HUD ===== */
+  @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.955)}to{opacity:1;transform:none}}
+  @keyframes cardDeal{from{opacity:0;transform:translateY(26px) rotate(-2.5deg) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes accIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+  @keyframes slotPop{0%{transform:scale(.4)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+  @keyframes winPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @keyframes gachaFlip{0%{transform:rotateY(88deg) scale(.92);opacity:.2}60%{transform:rotateY(-9deg) scale(1.04)}100%{transform:none;opacity:1}}
+  @keyframes bannerPop{0%{opacity:0;letter-spacing:.34em;transform:translate(-50%,-50%) scale(.72)}
+    55%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:1;letter-spacing:.06em;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,-16px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  @keyframes ringPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.32);opacity:0}}
+  @keyframes chestBounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+  @keyframes floatArt{from{transform:translateY(4px)}to{transform:translateY(-6px)}}
+  @keyframes iconForge{0%{transform:scale(.6) rotate(-14deg)}55%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1)}}
+  .screen.animIn .card{animation:cardIn .34s cubic-bezier(.2,1.35,.3,1) both}
+  .screen.animIn .titleLeft{animation:cardIn .4s cubic-bezier(.2,1.35,.3,1) both}
+  .titleArt .keyart{animation:floatArt 2.6s ease-in-out infinite alternate}
+  .choice,.rewardcard{animation:cardDeal .4s cubic-bezier(.2,1.3,.3,1) both}
+  .choice:active,.rewardcard:active{transform:scale(.95)!important;filter:brightness(1.25)}
+  .choice .ic{animation:iconForge .5s cubic-bezier(.2,1.5,.3,1) both}
+  .setupSection.open .accBody{animation:accIn .26s ease-out both}
+  .collCard.open small{animation:accIn .25s ease-out both}
+  .mapCard.sel,.opt.sel{animation:slotPop .3s ease-out both}
+  .menuitem{transition:transform .18s ease,background .18s ease,color .18s ease}
+  .menuitem.selected{transform:translateX(9px)}
+  .bigbtn,.menubtn,.hubTab,.iconbtn,.poseBtn,.accHead{transition:transform .12s ease,filter .12s ease}
+  .bigbtn:active,.menubtn:active,.hubTab:active,.iconbtn:active,.poseBtn:active{transform:scale(.94);filter:brightness(1.2)}
+  #dashBtn:active,#specialBtn:active{transform:scale(.92)}
+  .gachaResult.flip{animation:gachaFlip .55s cubic-bezier(.2,1.2,.3,1) both}
+  .gachaResult.rarity-LEGENDARIS{border-color:#ffd166;box-shadow:0 0 26px rgba(255,183,3,.75)}
+  .gachaResult.rarity-EPIC{border-color:#b79cff;box-shadow:0 0 20px rgba(139,108,255,.65)}
+  .gachaResult.rarity-LANGKA{border-color:rgba(34,211,197,.8);box-shadow:0 0 14px rgba(34,211,197,.45)}
+  .slotCell.win{animation:winPulse .55s ease-in-out infinite}
+  #banner.pop{animation:bannerPop .48s cubic-bezier(.2,1.4,.3,1) both}
+  #toast.show{animation:toastIn .3s cubic-bezier(.2,1.4,.3,1) both}
+  .buildSlot.filled{animation:slotPop .32s ease-out both}
+  #specialBtn.ready::after{content:"";position:absolute;inset:-5px;border:3px solid var(--gold);
+    border-radius:50%;pointer-events:none;animation:ringPulse .85s ease-out infinite}
+  .chest{animation:chestBounce .9s ease-in-out infinite alternate;display:inline-block}
+  #ultFlash{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);z-index:16;pointer-events:none;
+    display:none;font-family:Georgia,serif;font-size:clamp(30px,5.4vw,52px);font-weight:900;letter-spacing:.14em;
+    color:#fff3d6;text-shadow:0 3px 0 #211a4d,0 0 34px rgba(255,183,3,.85);white-space:nowrap}
+  #ultFlash.show{display:block;animation:bannerPop .55s cubic-bezier(.2,1.4,.3,1) both}
+  @media (prefers-reduced-motion:reduce){
+    .screen.animIn .card,.choice,.rewardcard,.gachaResult.flip,#banner.pop,#toast.show,
+    .titleArt .keyart,.chest,.slotCell.win{animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -1047,6 +1095,7 @@
       <div id="adrenBar"><div id="adrenFill"></div></div></div>
     <button id="specialBtn"><span id="specialName">SPECIAL</span><small id="specialHint"></small></button>
     <div id="specialLabel"></div>
+    <div id="ultFlash" aria-hidden="true"></div>
     <button id="dashBtn"><span>DASH</span></button>
     <div id="banner"></div>
   </div>
@@ -1096,7 +1145,7 @@
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
-      <div class="titleMeta"><span class="versionchip">v6.2</span></div>
+      <div class="titleMeta"><span class="versionchip">v7</span></div>
     </footer>
   </div>
 
@@ -1104,7 +1153,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v6.2</div></div>
+      <div class="versionchip">v7</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <canvas id="plyPreview" width="256" height="320" aria-label="Preview karakter 2.5D ply2d"></canvas>
@@ -1133,7 +1182,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v6.2</div></div>
+      <div class="versionchip">v7</div></div>
       <div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
@@ -1176,7 +1225,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v6.2</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v7</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <canvas id="sheetPly" width="256" height="320" aria-label="Character sheet penjaga ply2d sesuai equipment awal"></canvas>
@@ -1215,13 +1264,13 @@
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v6.2</span></div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v7</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v6.2</span></div>
+      <div class="brandline"><span class="versionchip">v7</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -1253,7 +1302,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v6.2</span></div>
+      <div class="brandline"><span class="versionchip">v7</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -1309,6 +1358,7 @@ function showOnlyScreen(id){
   document.querySelectorAll(".screen").forEach(el=>{
     const on=el.id===id;
     el.style.display=on?"flex":"none";
+    el.classList.remove("animIn"); if(on){ void el.offsetWidth; el.classList.add("animIn"); }
     el.setAttribute("aria-hidden",on?"false":"true");
     if("inert" in el) el.inert=!on;
   });
@@ -2082,6 +2132,63 @@ class Play extends Phaser.Scene{
       star(g,18,16,7,0xfff3d6,1);
     });
     tex("bullet",24,24,g=>{ g.fillStyle(0xffb703,.4).fillCircle(12,12,11); star(g,12,12,10,0xfff3d6,1); });
+    /* v7: bentuk proyektil khas tiap karakter — siluet beda, bukan tint saja */
+    tex("proj_star",38,38,g=>{ g.fillStyle(0xffb703,.34).fillCircle(19,19,17);
+      star(g,19,19,16,0xffd166,1); star(g,19,19,8,0xfff3d6,1); });
+    tex("proj_star_big",48,48,g=>{ g.fillStyle(0xffb703,.4).fillCircle(24,24,22);
+      star(g,24,24,20,0xff8c42,1); star(g,24,24,14,0xffd166,1); star(g,24,24,7,0xfff3d6,1); });
+    tex("proj_spore",36,36,g=>{ g.fillStyle(0x2ee6a8,.3).fillCircle(18,18,16);
+      g.fillStyle(0x7dffb0,.92).fillCircle(18,19,12);
+      g.fillStyle(0xd9ffe8,.95).fillCircle(13,14,4.4).fillCircle(23,22,3.2).fillCircle(20,12,2.4);
+      g.lineStyle(2.4,0x0f8f5f,.9).strokeCircle(18,19,12);
+      g.fillStyle(0x2ee6a8,1).fillTriangle(18,2,24,10,12,10); });
+    tex("proj_crescent",44,44,g=>{ g.fillStyle(0x8b6cff,.3).fillCircle(22,22,20);
+      const pts=[]; // sabit sejati: busur luar + busur dalam (transparan di tengah)
+      for(let i=0;i<=20;i++){ const a=Math.PI*.62+i/20*Math.PI*1.55;
+        pts.push({x:21+Math.cos(a)*16,y:22+Math.sin(a)*16}); }
+      for(let i=20;i>=0;i--){ const a=Math.PI*.62+i/20*Math.PI*1.55;
+        pts.push({x:27+Math.cos(a)*13.5,y:19+Math.sin(a)*13.5}); }
+      g.fillStyle(0xb79cff,1).fillPoints(pts,true);
+      g.lineStyle(2,0xfff3d6,.85).strokePoints(pts,true);
+      star(g,12,32,6,0xfff3d6,1); });
+    tex("proj_gear",48,48,g=>{ g.fillStyle(0x22d3c5,.26).fillCircle(24,24,22);
+      for(let i=0;i<8;i++){ const a=i/8*Math.PI*2;
+        g.fillStyle(0xffb703,1).fillRect(24+Math.cos(a)*15-4,24+Math.sin(a)*15-4,8,8); }
+      g.fillStyle(0xffd166,1).fillPoints([{x:24,y:8},{x:38,y:16},{x:38,y:32},{x:24,y:40},{x:10,y:32},{x:10,y:16}],true);
+      g.lineStyle(3,0x211a4d,1).strokePoints([{x:24,y:8},{x:38,y:16},{x:38,y:32},{x:24,y:40},{x:10,y:32},{x:10,y:16}],true);
+      g.fillStyle(0x211a4d,1).fillCircle(24,24,7); star(g,24,24,6,0xfff3d6,1); });
+    tex("proj_wave",62,42,g=>{ g.lineStyle(7,0x9ff5ec,.95).beginPath().arc(8,21,26,-1.05,1.05).strokePath();
+      g.lineStyle(5,0x22d3c5,.8).beginPath().arc(2,21,34,-.95,.95).strokePath();
+      g.lineStyle(3.4,0x8b6cff,.75).beginPath().arc(-4,21,42,-.85,.85).strokePath();
+      star(g,44,21,7,0xfff3d6,1); });
+    tex("proj_flamewave",54,38,g=>{ g.fillStyle(0xff5d73,.4).fillEllipse(24,19,46,30);
+      g.fillStyle(0xff8c42,1).fillPoints([{x:52,y:19},{x:30,y:4},{x:16,y:12},{x:4,y:19},{x:16,y:27},{x:30,y:34}],true);
+      g.fillStyle(0xffd166,1).fillPoints([{x:44,y:19},{x:28,y:10},{x:14,y:19},{x:28,y:28}],true);
+      star(g,30,19,7,0xfff3d6,1); });
+    tex("slashArc",190,190,g=>{
+      const band=(r0,r1,a0,a1,alpha)=>{
+        const pts=[];
+        for(let i=0;i<=24;i++){ const a=a0+(a1-a0)*i/24;
+          pts.push({x:95+Math.cos(a)*r1,y:95+Math.sin(a)*r1}); }
+        for(let i=24;i>=0;i--){ const a=a0+(a1-a0)*i/24;
+          pts.push({x:95+Math.cos(a)*r0,y:95+Math.sin(a)*r0}); }
+        g.fillStyle(0xffffff,alpha).fillPoints(pts,true);
+      };
+      band(48,88,-1.12,1.12,.92);
+      band(30,46,-1.02,1.02,.55);
+      band(90,97,-1.18,1.18,.5);
+      star(g,95+Math.cos(1.12)*70,95+Math.sin(1.12)*70,12,0xffffff,1);
+      star(g,95+Math.cos(-1.12)*70,95+Math.sin(-1.12)*70,9,0xffffff,.95); });
+    tex("vfxPetal",64,64,g=>{ for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
+        g.fillStyle(i%2?0xff8fa0:0x2ee6a8,.95)
+         .fillEllipse(32+Math.cos(a)*17,32+Math.sin(a)*17,24,15); }
+      star(g,32,32,11,0xffd166,1); });
+    tex("forgeDrop",62,62,g=>{ g.fillStyle(0xff5d73,.34).fillCircle(31,31,28);
+      g.fillStyle(0xff8fa0,1).fillPoints([{x:31,y:7},{x:52,y:19},{x:52,y:43},{x:31,y:55},{x:10,y:43},{x:10,y:19}],true);
+      g.lineStyle(3,0x211a4d,1).strokePoints([{x:31,y:7},{x:52,y:19},{x:52,y:43},{x:31,y:55},{x:10,y:43},{x:10,y:19}],true);
+      g.lineStyle(6,0x211a4d,1).lineBetween(20,44,38,24);
+      g.fillStyle(0xfff3d6,1).fillRoundedRect(32,12,17,11,3);
+      star(g,22,20,7,0xffd166,1); });
     tex("orbiter",46,46,g=>{
       g.fillStyle(0xffb703,.32).fillCircle(23,23,21);
       g.fillStyle(0xffb703,1).fillPoints([{x:23,y:5},{x:38,y:14},{x:38,y:32},{x:23,y:41},{x:8,y:32},{x:8,y:14}],true);
@@ -2203,8 +2310,12 @@ class Play extends Phaser.Scene{
       g.lineStyle(2,0xffffff,.55).strokeCircle(80,80,54); });
     tex("vfxShard",40,40,g=>{ g.fillStyle(0xffffff,1).fillTriangle(20,2,30,34,12,28);
       g.fillStyle(0xffffff,.55).fillTriangle(20,10,26,30,16,27); });
-    tex("vfxSlash",120,80,g=>{ g.lineStyle(9,0xffffff,.95).beginPath().arc(60,62,48,Math.PI*1.08,Math.PI*1.72).strokePath();
-      g.lineStyle(3,0xffffff,.6).beginPath().arc(60,62,36,Math.PI*1.12,Math.PI*1.68).strokePath(); });
+    tex("vfxSlash",120,80,g=>{ const pts=[];
+      for(let i=0;i<=20;i++){ const a=Math.PI*1.08+i/20*Math.PI*.64;
+        pts.push({x:60+Math.cos(a)*52,y:66+Math.sin(a)*52}); }
+      for(let i=20;i>=0;i--){ const a=Math.PI*1.08+i/20*Math.PI*.64;
+        pts.push({x:60+Math.cos(a)*38,y:66+Math.sin(a)*38}); }
+      g.fillStyle(0xffffff,.95).fillPoints(pts,true); });
     tex("ebullet",22,22,g=>{ g.fillStyle(0xff5d73,.4).fillCircle(11,11,10); star(g,11,11,9,0xffc0c8,1); });
     tex("hazard",120,64,g=>{ g.fillStyle(0x6fae3f,.32).fillEllipse(60,32,112,54);
       g.lineStyle(3,0xb7e26b,.65).strokeEllipse(60,32,104,46);
@@ -2452,11 +2563,13 @@ class Play extends Phaser.Scene{
     const passives=UPGRADES.filter(u=>u.kind==="passive"&&(this.upLevels[u.id]||0)>0)
       .map(u=>slot(u.icon,u.element,this.upLevels[u.id],u.name+" Lv "+this.upLevels[u.id]));
     while(passives.length<5) passives.push(empty);
+    const html=actives.slice(0,5).join("")+"|"+passives.slice(0,5).join("");
+    if(html===this._buildSig) return; this._buildSig=html;
     act.innerHTML=actives.slice(0,5).join(""); pas.innerHTML=passives.slice(0,5).join("");
   }
   toast(html){
     const el=$("toast"); if(!el) return;
-    el.innerHTML=html; el.classList.add("show");
+    el.innerHTML=html; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
     clearTimeout(this._toastT);
     this._toastT=setTimeout(()=>el.classList.remove("show"),3200);
   }
@@ -2505,6 +2618,8 @@ class Play extends Phaser.Scene{
     this.combined={}; this.slot=null; this.meleeCombo=0; this.guard=0; this.specialT=14;
     this.adrenaline=0; this.special=null; this.syncSpecialHud();
     this.riskT=0; this.forgeDrops=0; this._buildSig="";
+    this.forgeLastAt=-999; this.forgePityAt=null; this.forgeSchedIdx=0;
+    this.enchantCount=0; this._slowT=0; this._poseT=0;
     this.clearShrineFx();
     if(this.shrine){ this.shrine.destroy(); this.shrine=null; }
     this.hideShrinePointer();
@@ -2585,8 +2700,9 @@ class Play extends Phaser.Scene{
     this.mode="reward";
     $("rewardTag").textContent=`★ +${this.earnedStars}`;
     const box=$("rewardChoices"); box.innerHTML="";
-    this.rewardOptions().forEach(r=>{
+    this.rewardOptions().forEach((r,i)=>{
       const b=document.createElement("button"); b.className="rewardcard";
+      b.style.animationDelay=(i*95)+"ms";
       b.innerHTML=`<div class="ic">${r.ic}</div><h3>${r.name}</h3><p>${r.desc}</p><span class="rarity">${r.rarity}</span>`;
       b.onclick=()=>this.chooseReward(r);
       box.appendChild(b);
@@ -2601,9 +2717,8 @@ class Play extends Phaser.Scene{
 
   banner(main,sub){
     const b=$("banner"); b.innerHTML=main;
-    b.style.transition="none"; b.style.opacity="0"; b.style.transform="translate(-50%,-50%) scale(.8)";
-    requestAnimationFrame(()=>{ b.style.transition="all .35s cubic-bezier(.2,1.6,.4,1)";
-      b.style.opacity="1"; b.style.transform="translate(-50%,-50%) scale(1)"; });
+    b.classList.remove("pop"); b.style.transition="none"; b.style.opacity="1";
+    void b.offsetWidth; b.classList.add("pop");
     clearTimeout(this._bannerT);
     this._bannerT=setTimeout(()=>{ b.style.transition="opacity .5s"; b.style.opacity="0"; },1900);
   }
@@ -2853,6 +2968,45 @@ class Play extends Phaser.Scene{
     this.tweens.add({targets:img,scaleX:scale*1.15,scaleY:scale*1.15,alpha:0,duration:240,
       ease:"Cubic.easeOut",onComplete:()=>img.destroy()});
   }
+  /* v7: ayunan slash lebar menyapu mengikuti arah tebasan (melee terbaca) */
+  slashSweep(x,y,ang,arc,color,scale=1,dir=1){
+    if((this._vfxActive||0)>110) return;
+    const img=this.add.image(x,y,"slashArc").setDepth(37).setTint(color).setAlpha(.96)
+      .setRotation(ang-arc/2*dir).setScale(scale*.78);
+    this._vfxActive=(this._vfxActive||0)+1;
+    this.tweens.add({targets:img,rotation:ang+arc/2*dir,scaleX:scale*1.22,scaleY:scale*1.22,
+      duration:300,ease:"Cubic.easeOut"});
+    this.tweens.add({targets:img,alpha:0,delay:150,duration:180,ease:"Cubic.easeOut",
+      onComplete:()=>{ img.destroy(); this._vfxActive--; }});
+    const ghost=this.add.image(x,y,"slashArc").setDepth(36).setTint(0xfff3d6).setAlpha(.5)
+      .setRotation(ang-arc/2*dir).setScale(scale*.62);
+    this.tweens.add({targets:ghost,rotation:ang+arc/2*dir,alpha:0,duration:300,delay:45,
+      ease:"Cubic.easeOut",onComplete:()=>ghost.destroy()});
+  }
+  muzzleFx(kit,ang){
+    const p=this.player, x=p.x+Math.cos(ang)*50, y=p.y-8+Math.sin(ang)*50;
+    const conf={penjaga:["proj_star",0xffd166],tabib:["proj_spore",0x7dffb0],
+      pemburu:["proj_crescent",0xb79cff],arsitek:["proj_gear",0xffd166],
+      penyanyi:["proj_wave",0x9ff5ec],ksatria:["proj_flamewave",0xff8c42]}[kit]||["proj_star",0xffd166];
+    const img=this.add.image(x,y,conf[0]).setDepth(36).setAlpha(.9).setRotation(ang).setScale(.5);
+    this.tweens.add({targets:img,scaleX:1.15,scaleY:1.15,alpha:0,rotation:ang+.7,
+      duration:210,ease:"Cubic.easeOut",onComplete:()=>img.destroy()});
+    this.ringFx(x,y,conf[1],44,260,.65);
+  }
+  shapeBurst(tex,x,y,n,scale,up=false){
+    const count=Math.max(1,Math.round(n*this.vfxScale()));
+    if((this._vfxActive||0)>110) return;
+    for(let i=0;i<count;i++){
+      const a=Math.random()*Math.PI*2, d=46+Math.random()*86;
+      const img=this.add.image(x,y,tex).setDepth(36).setAlpha(.95)
+        .setScale(scale*(.7+Math.random()*.6)).setRotation(Math.random()*6.28);
+      this._vfxActive=(this._vfxActive||0)+1;
+      this.tweens.add({targets:img,
+        x:x+Math.cos(a)*d, y:y+(up?-Math.abs(Math.sin(a))*d-34:Math.sin(a)*d),
+        alpha:0,rotation:img.rotation+3.4,duration:480+Math.random()*260,
+        ease:"Cubic.easeOut",onComplete:()=>{ img.destroy(); this._vfxActive--; }});
+    }
+  }
   hitFx(x,y,crit=false){
     this.shardFx(x,y,crit?0xffd166:0xfff3d6,crit?9:3,crit?300:190,crit?520:340);
     if(crit) this.slashFx(x,y,Math.random()*Math.PI,0xffd166,1.05);
@@ -2872,10 +3026,19 @@ class Play extends Phaser.Scene{
     this.burst(p.x,p.y,0xffd97a,24);
   }
   novaFx(R){
-    const p=this.player;
-    this.ringFx(p.x,p.y,0xffd166,R,420,.95);
+    const p=this.player, comb=this.combined||{};
+    const col=comb["cincin-gerhana"]?0xff8fa0:0xffd166;
+    this.ringFx(p.x,p.y,col,R,420,.95);
     this.ringFx(p.x,p.y,0xfff3d6,R*.68,340,.75);
+    const rune=this.add.image(p.x,p.y,"vfxRing").setDepth(35).setTint(col).setAlpha(.8)
+      .setScale(R/190,R/230);
+    this.tweens.add({targets:rune,rotation:2.4,scaleX:R/76,scaleY:R/92,alpha:0,
+      duration:460,ease:"Cubic.easeOut",onComplete:()=>rune.destroy()});
     this.shardFx(p.x,p.y,0xffb703,14,320,520);
+    if(comb["nova-petir"]){ // combine: nova menyambar 3 musuh terdekat
+      this.specialTargets(3).forEach(e=>{ this.lightningFx(p.x,p.y,e.spr.x,e.spr.y);
+        this.hurtEnemy(e,this.stats.dmg*.8,0,0); });
+    }
   }
   telegraphFx(e){
     const p=this.player, dx=p.x-e.spr.x, dy=p.y-e.spr.y, d=Math.hypot(dx,dy)||1;
@@ -2913,7 +3076,7 @@ class Play extends Phaser.Scene{
     this.shardFx(x,y,curse?0xff8fa0:0xffd166,20,260,680);
   }
   /* ---- VFX elemental custom: tiap elemen bentuk/warna/ritme berbeda ---- */
-  lightningFx(x1,y1,x2,y2){
+  lightningFx(x1,y1,x2,y2,color=0x22d3c5){
     if((this._vfxActive||0)>110) return;
     const g=this.add.graphics().setDepth(37);
     const seg=7, pts=[{x:x1,y:y1}];
@@ -2921,20 +3084,24 @@ class Play extends Phaser.Scene{
       pts.push({x:x1+(x2-x1)*t+(Math.random()-.5)*46,
                 y:y1+(y2-y1)*t+(Math.random()-.5)*46}); }
     pts.push({x:x2,y:y2});
-    g.lineStyle(5,0x22d3c5,.55).beginPath().moveTo(pts[0].x,pts[0].y);
+    g.lineStyle(5,color,.55).beginPath().moveTo(pts[0].x,pts[0].y);
     pts.slice(1).forEach(pt=>g.lineTo(pt.x,pt.y)); g.strokePath();
     g.lineStyle(2.2,0xffffff,.98).beginPath().moveTo(pts[0].x,pts[0].y);
     pts.slice(1).forEach(pt=>g.lineTo(pt.x,pt.y)); g.strokePath();
     // cabang petir kecil dari titik tengah
     const mid=pts[3], ba=Math.random()*Math.PI*2;
-    g.lineStyle(2,0x9ff5ec,.85).lineBetween(mid.x,mid.y,mid.x+Math.cos(ba)*54,mid.y+Math.sin(ba)*54);
+    g.lineStyle(2,color,.85).lineBetween(mid.x,mid.y,mid.x+Math.cos(ba)*54,mid.y+Math.sin(ba)*54);
     this._vfxActive=(this._vfxActive||0)+1;
     this.tweens.add({targets:g,alpha:0,duration:230,ease:"Cubic.easeOut",
       onComplete:()=>{ g.destroy(); this._vfxActive--; }});
-    this.shardFx(x2,y2,0x9ff5ec,5,240,380);
+    this.shardFx(x2,y2,color,5,240,380);
   }
   elementalFx(element,x,y,big=false){
     const n=big?14:7;
+    // v7: siluet dampak khas — kristal, lidah api, gelembung, sabit, gear, bintang
+    const shape={frost:"vfxShard",fire:"proj_flamewave",poison:"proj_spore",
+      shadow:"proj_crescent",magnet:"proj_gear",light:"proj_star"}[element];
+    if(shape) this.shapeBurst(shape,x,y,big?7:4,big?.85:.6,element==="fire"||element==="poison");
     if(element==="frost"){ // beku: kristal es + cincin cyan + retak
       this.ringFx(x,y,0x9ff5ec,big?110:62,420,.9);
       this.shardFx(x,y,0xd9fffa,n,210,560); this.shardFx(x,y,0x22d3c5,5,150,640);
@@ -2998,8 +3165,11 @@ class Play extends Phaser.Scene{
       const third=this.meleeCombo%3===0;
       const swing=(this.meleeCombo%2? -0.5:0.5);
       const ang=baseAng+swing, R=third?240:215, arc=third?2.3:1.9;
-      this.slashFx(p.x+Math.cos(ang)*92,p.y+Math.sin(ang)*92,ang,0xff8c42,third?2.6:2.1);
-      this.elementalFx("fire",p.x+Math.cos(ang)*118,p.y+Math.sin(ang)*118,true);
+      // v7: ayunan slash lebar menyapu kiri-kanan + pose tubuh mengikuti tebasan
+      this.slashSweep(p.x,p.y-6,baseAng,arc,0xff8c42,third?2.0:1.72,swing<0?1:-1);
+      this.slashSweep(p.x,p.y-6,baseAng,arc*.72,0xffd166,third?1.45:1.22,swing<0?1:-1);
+      this._poseT=.22; this._poseRot=swing*.85;
+      this.muzzleFx("ksatria",baseAng);
       let hits=0;
       [...this.enemies].forEach(e=>{
         const d=Math.hypot(e.spr.x-p.x,e.spr.y-p.y);
@@ -3017,13 +3187,22 @@ class Play extends Phaser.Scene{
       });
       this.guard=Math.min(5,(this.guard||0)+hits*0.5);
       if(third){
+        // tebasan ketiga: gelombang api merambat di tanah, bukan peluru bintang
         for(let i=-1;i<=1;i++){
           const a=baseAng+i*.22;
-          const spr=this.add.image(p.x,p.y-8,"bullet").setDepth(12).setTint(0xff8c42).setScale(1.5);
-          this.bullets.push({spr,vx:Math.cos(a)*520,vy:Math.sin(a)*520,life:.55,
-            pierce:2,hitSet:new Set(),element:"fire",dmgMul:.9});
+          const spr=this.add.image(p.x,p.y-8,"proj_flamewave").setDepth(12)
+            .setRotation(a).setScale(1.65);
+          this.bullets.push({spr,vx:Math.cos(a)*520,vy:Math.sin(a)*520,life:.55,lifeMax:.55,
+            pierce:2,hitSet:new Set(),element:"fire",dmgMul:.9,
+            kind:"flame",ang:a,speed:520,age:0,spin:0,trailT:0});
         }
-        this.ringFx(p.x,p.y,0xff8c42,150,420,.8);
+        const crack=this.add.graphics().setDepth(7);
+        crack.lineStyle(5,0xff8c42,.9);
+        for(let i=0;i<5;i++){ const a=baseAng+(i-2)*.3;
+          crack.lineBetween(p.x,p.y+18,p.x+Math.cos(a)*215,p.y+18+Math.sin(a)*150); }
+        this.tweens.add({targets:crack,alpha:0,duration:620,onComplete:()=>crack.destroy()});
+        this.ringFx(p.x,p.y,0xff8c42,170,460,.85);
+        this.shakeCam(150,0.006);
       }
       Snd.tone(240,.16,"sawtooth",.07,90);
     }else{
@@ -3031,22 +3210,33 @@ class Play extends Phaser.Scene{
       if(kit==="penjaga"&&this.volley%6===0) n+=2;        // Ledakan Bintang Keenam
       if(kit==="penyanyi") n+=2;                            // gelombang tiga arah
       const spread=this.stats.spread||.14;
+      const sixth=kit==="penjaga"&&this.volley%6===0;
+      // v7: tiap karakter bentuk + gerak proyektil sendiri
+      const PROJ={penjaga:["proj_star",1.35,9],tabib:["proj_spore",1.45,0],
+        pemburu:["proj_crescent",1.4,23],arsitek:["proj_gear",1.65,3.4],
+        penyanyi:["proj_wave",1.35,0]};
+      const [texKey,baseScale,spin]=PROJ[kit]||PROJ.penjaga;
       for(let i=0;i<n;i++){
         const ang=baseAng+(i-(n-1)/2)*spread;
-        const spr=this.add.image(p.x,p.y-8,"bullet").setDepth(12);
-        const tint={light:0xfff3d6,poison:0x7dffb0,shadow:0xb79cff,magnet:0xffd166,frost:0x9ff5ec}[this.stats.element]||0xfff3d6;
-        spr.setTint(tint);
-        if(kit==="arsitek") spr.setScale(1.65);             // baut berat
-        if(kit==="tabib") spr.setScale(1.25);
-        if(kit==="pemburu") spr.setScale(.85);
-        this.bullets.push({spr,vx:Math.cos(ang)*(this.stats.projSpeed||640),
-          vy:Math.sin(ang)*(this.stats.projSpeed||640),
-          life:range/(this.stats.projSpeed||640)+.25,pierce:this.stats.pierce,
+        const spr=this.add.image(p.x,p.y-8,sixth?"proj_star_big":texKey).setDepth(12)
+          .setRotation(ang);
+        let sc=sixth?1.5:baseScale;
+        if(this.stats.shots>1) sc*=.88;                    // Tembakan Ganda: lebih ramping
+        if((this.combined||{})["panah-bintang"]) sc*=1.22; // combine: bintang besar
+        spr.setScale(sc);
+        if(this.stats.pierce>0&&kit!=="penyanyi") spr.setScale(sc*1.38,sc*.82); // Panah Tembus: memanjang
+        const speed=this.stats.projSpeed||640;
+        const life=range/speed+.25;
+        this.bullets.push({spr,vx:Math.cos(ang)*speed,vy:Math.sin(ang)*speed,
+          life,lifeMax:life,pierce:this.stats.pierce,
           hitSet:new Set(),element:this.stats.element,
           dmgMul:kit==="arsitek"?1.5:kit==="penyanyi"?.62:kit==="tabib"?.8:1,
-          knock:kit==="penyanyi"?22:7});
+          knock:kit==="penyanyi"?22:7,
+          kind:kit,ang,speed,age:0,spin,trailT:0,baseScale:sc});
       }
-      if(kit==="penjaga"&&this.volley%6===0) this.elementalFx("light",p.x,p.y-14,true);
+      this.muzzleFx(kit,baseAng);
+      this._poseT=.16; this._poseRot=clamp(Math.sin(baseAng),-1,1)*.14;
+      if(sixth) this.elementalFx("light",p.x,p.y-14,true);
       Snd.shoot();
     }
     const bs=this.playerBaseScale||1; this.tweens.add({targets:this.player,scaleX:bs*1.07,scaleY:bs*0.94,duration:60,yoyo:true});
@@ -3084,7 +3274,7 @@ class Play extends Phaser.Scene{
     if(e.elite){ this.dropHeart(x+26,y+10); this.runStars+=1;
       this.progressQuest("elite",1);
       if(Math.random()<0.32) this.dropRainbow(x-30,y-14);
-      if(this.combineReadyPairs().length||Math.random()<0.3) this.dropForge(x,y-34); }
+      if(this.combineReadyPairs().length||Math.random()<0.55) this.dropForge(x,y-34); }
     if(e.type==="splitter") for(let i=0;i<3;i++){
       const m=this.spawnEnemy("shade",false);
       m.spr.setPosition(x+(i-1)*42,y+(i%2?30:-24)); m.hp*=0.55; m.maxHp=m.hp;
@@ -3157,31 +3347,74 @@ class Play extends Phaser.Scene{
       points:targets.length?targets.map(e=>({x:e.spr.x,y:e.spr.y,e}))
         :[{x:this.player.x+180,y:this.player.y,e:null}]};
     this.specialFx=[];
+    this._slowT=.42; // waktu melambat sesaat saat ultimate dibuka
+    const uf=$("ultFlash");
+    if(uf){ uf.textContent=kit.special.name.toUpperCase();
+      uf.classList.remove("show"); void uf.offsetWidth; uf.classList.add("show");
+      clearTimeout(this._ultT); this._ultT=setTimeout(()=>uf.classList.remove("show"),820); }
+    this.ringFx(this.player.x,this.player.y,0xffd166,190,520,.9);
     this.showSpecialPhase();
     Snd.boss(); this.syncSpecialHud();
     return true;
   }
   showSpecialPhase(){
     const sp=this.special; if(!sp) return;
-    const kit=kitFor(sp.kit);
+    const kit=kitFor(sp.kit), p=this.player;
     const el=$("specialLabel");
     el.innerHTML=`<b>${kit.special.name.toUpperCase()}</b> · ${kit.special.phases[sp.phase]}`;
     el.style.display="block";
     this.clearTelegraphsKeepLabel();
+    sp.anim=[];
     const color={light:0xffd166,poison:0x2ee6a8,shadow:0xb79cff,
       magnet:0x22d3c5,frost:0x9ff5ec,fire:0xff8c42}[kit.element]||0xffd166;
     if(sp.phase===0){
-      // Fase BIDIK/KUNCI/TABUR: lingkaran/garis target jelas sebelum pukulan.
-      if(sp.kit==="pemburu"){
+      // v7: telegraph tiap ultimate bentuknya sendiri sebelum pukulan
+      if(sp.kit==="pemburu"){ // garis tebasan membelah arena
         const t=sp.points[0];
-        const ang=Math.atan2(t.y-this.player.y,t.x-this.player.x);
+        const ang=Math.atan2(t.y-p.y,t.x-p.x);
         for(let i=1;i<=6;i++) this.specialFx.push(...this.telegraph(
-          this.player.x+Math.cos(ang)*i*95,this.player.y+Math.sin(ang)*i*95,52,color,""));
-      }else if(sp.kit==="penyanyi"||sp.kit==="arsitek"){
-        this.specialFx.push(...this.telegraph(this.player.x,this.player.y,210,color,kit.special.phases[0]));
-      }else{
-        sp.points.slice(0,4).forEach((pt,i)=>
-          this.specialFx.push(...this.telegraph(pt.x,pt.y,105,color,String(i+1))));
+          p.x+Math.cos(ang)*i*95,p.y+Math.sin(ang)*i*95,52,color,""));
+        const line=this.add.graphics().setDepth(54);
+        line.lineStyle(4,0xb79cff,.85).lineBetween(p.x,p.y,p.x+Math.cos(ang)*620,p.y+Math.sin(ang)*620);
+        this.specialFx.push(line);
+      }else if(sp.kit==="arsitek"){ // gear-gear mengunci mengelilingi karakter
+        this.specialFx.push(...this.telegraph(p.x,p.y,210,color,kit.special.phases[0]));
+        for(let i=0;i<6;i++){
+          const gear=this.add.image(p.x,p.y,"proj_gear").setDepth(56).setScale(1.5)
+            .setData({orbit:{a:i/6*Math.PI*2,r:150},spin:5});
+          this.specialFx.push(gear); sp.anim.push(gear);
+        }
+      }else if(sp.kit==="penyanyi"){ // cincin gelombang aurora konsentris
+        [120,185,250].forEach((r,i)=>{
+          const ring=this.add.image(p.x,p.y,"vfxRing").setDepth(54)
+            .setTint([0x9ff5ec,0x22d3c5,0x8b6cff][i]).setAlpha(.85).setScale(r/150,r/190)
+            .setData({spin:(i%2?-1:1)*1.6});
+          this.specialFx.push(ring); sp.anim.push(ring);
+        });
+        this.specialFx.push(...this.telegraph(p.x,p.y,210,color,kit.special.phases[0]));
+      }else if(sp.kit==="tabib"){ // spora ditabur di titik target
+        sp.points.slice(0,4).forEach((pt,i)=>{
+          this.specialFx.push(...this.telegraph(pt.x,pt.y,105,color,String(i+1)));
+          const spore=this.add.image(pt.x,pt.y-16,"proj_spore").setDepth(56).setScale(1.5)
+            .setData({spin:2.4});
+          this.specialFx.push(spore); sp.anim.push(spore);
+        });
+      }else if(sp.kit==="ksatria"){ // target retakan api + lompatan ancang-ancang
+        sp.points.slice(0,4).forEach((pt,i)=>{
+          this.specialFx.push(...this.telegraph(pt.x,pt.y,118,color,String(i+1)));
+          const crack=this.add.graphics().setDepth(54);
+          crack.lineStyle(4,0xff8c42,.9);
+          for(let k=0;k<4;k++){ const a=k/4*Math.PI*2+.4;
+            crack.lineBetween(pt.x,pt.y,pt.x+Math.cos(a)*92,pt.y+Math.sin(a)*68); }
+          this.specialFx.push(crack);
+        });
+      }else{ // penjaga: lingkaran bidik bernomor + lentera melayang di atas target
+        sp.points.slice(0,4).forEach((pt,i)=>{
+          this.specialFx.push(...this.telegraph(pt.x,pt.y,105,color,String(i+1)));
+          const lamp=this.add.image(pt.x,pt.y-120,"orbiter").setDepth(56).setScale(1.05)
+            .setData({spin:3});
+          this.specialFx.push(lamp); sp.anim.push(lamp);
+        });
       }
     }
     this.syncSpecialHud();
@@ -3207,14 +3440,50 @@ class Play extends Phaser.Scene{
     sp.t+=dt;
     const kit=kitFor(sp.kit), p=this.player;
     const dur=[0.75,0.85,0.95][sp.phase];
-    if(sp.t<dur) return;
+    if(sp.t<dur){
+      // animasi telegraph fase BIDIK: gear mengorbit, cincin berputar, ancang lompat
+      (sp.anim||[]).forEach(o=>{ if(!o.active) return;
+        o.rotation+=dt*(o.getData("spin")||0);
+        const orb=o.getData("orbit");
+        if(orb){ const a=orb.a+sp.t*2.6;
+          o.setPosition(p.x+Math.cos(a)*orb.r,p.y+Math.sin(a)*orb.r*.8); }
+      });
+      if(sp.phase===0&&sp.kit==="ksatria"){
+        const bs=this.playerBaseScale||1, pr=sp.t/dur;
+        p.setScale(bs*(1+Math.sin(pr*Math.PI)*.3));
+      }
+      return;
+    }
     sp.t=0;
+    const blast=(x,y,r,mul,el)=>this.specialBlast(x,y,r,mul,el||kit.element);
     if(sp.phase===0){
-      // Fase aksi utama.
-      if(sp.kit==="pemburu"){
+      if(sp.kit==="penjaga"){ // lentera-lentera jatuh menghujani target berurutan
+        sp.points.slice(0,4).forEach((pt,i)=>{
+          const lamp=this.add.image(pt.x,pt.y-300,"orbiter").setDepth(58).setScale(1.7);
+          this.tweens.add({targets:lamp,y:pt.y,duration:300,delay:i*140,ease:"Cubic.easeIn",
+            onComplete:()=>{ lamp.destroy();
+              if(this.mode==="playing") blast(pt.x,pt.y,125,3.2,"light"); }});
+        });
+      }else if(sp.kit==="tabib"){ // spora meluncur lalu mekar jadi bunga rawa
+        sp.points.slice(0,4).forEach((pt,i)=>{
+          const spore=this.add.image(p.x,p.y-20,"proj_spore").setDepth(58).setScale(1.3);
+          this.tweens.add({targets:spore,x:pt.x,y:pt.y,duration:340,delay:i*110,
+            ease:"Cubic.easeOut",onComplete:()=>{ spore.destroy();
+              const petal=this.add.image(pt.x,pt.y,"vfxPetal").setDepth(58).setScale(.4);
+              this.tweens.add({targets:petal,scaleX:3.3,scaleY:3.3,rotation:2.2,alpha:0,
+                duration:480,onComplete:()=>petal.destroy()});
+              if(this.mode==="playing") blast(pt.x,pt.y,125,2.4,"poison"); }});
+        });
+        this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+18);
+      }else if(sp.kit==="pemburu"){ // tebasan membelah layar, berpindah ke ujung garis
         const t=sp.points[0];
         const ang=Math.atan2(t.y-p.y,t.x-p.x);
-        this.slashFx(p.x+Math.cos(ang)*260,p.y+Math.sin(ang)*260,ang,0xb79cff,3.4);
+        const ghost=this.add.image(p.x,p.y,"player").setDepth(p.depth-1)
+          .setScale(this.playerBaseScale||1).setTint(0x5b3df0)
+          .setTintMode(Phaser.TintModes.FILL).setAlpha(.55);
+        this.tweens.add({targets:ghost,alpha:0,duration:520,onComplete:()=>ghost.destroy()});
+        this.slashSweep(p.x+Math.cos(ang)*300,p.y+Math.sin(ang)*300,ang,2.5,0xb79cff,2.6,1);
+        this.slashSweep(p.x+Math.cos(ang)*300,p.y+Math.sin(ang)*300,ang,2.0,0xfff3d6,1.9,-1);
         [...this.enemies].forEach(e=>{
           const d=Math.hypot(e.spr.x-p.x,e.spr.y-p.y);
           let da=Math.atan2(e.spr.y-p.y,e.spr.x-p.x)-ang;
@@ -3225,38 +3494,97 @@ class Play extends Phaser.Scene{
           }});
         p.setPosition(clamp(p.x+Math.cos(ang)*300,60,WORLD.w-60),
                       clamp(p.y+Math.sin(ang)*300,60,WORLD.h-60));
-      }else if(sp.kit==="penyanyi"){
-        this.specialBlast(p.x,p.y,240,2.2,"frost");
-      }else if(sp.kit==="arsitek"){
-        this.specialBlast(p.x,p.y,230,2.6,"magnet");
-        this.gems.forEach(g=>{ if(!g.forge) g.magnetPull=1.2; });
-      }else if(sp.kit==="tabib"){
-        sp.points.slice(0,4).forEach(pt=>this.specialBlast(pt.x,pt.y,125,2.4,"poison"));
-        this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+18);
-      }else{ // penjaga salvo / ksatria hantam: lingkaran berantai dimulai
+        this._poseT=.24; this._poseRot=.5;
+      }else if(sp.kit==="arsitek"){ // gear menyatu ke karakter lalu meledak
+        for(let i=0;i<6;i++){ const a=i/6*Math.PI*2;
+          const gear=this.add.image(p.x+Math.cos(a)*190,p.y+Math.sin(a)*150,"proj_gear")
+            .setDepth(58).setScale(1.55);
+          this.tweens.add({targets:gear,x:p.x,y:p.y-10,rotation:6,duration:330,
+            ease:"Cubic.easeIn",onComplete:()=>gear.destroy()});
+        }
+        setTimeout(()=>{ if(this.mode==="playing"){ blast(p.x,p.y,230,2.6,"magnet");
+          this.gems.forEach(g=>{ if(!g.forge) g.magnetPull=1.2; }); } },340);
+      }else if(sp.kit==="penyanyi"){ // tiga cincin gelombang melebar berurutan
+        [0,150,300].forEach((delay,i)=>{
+          setTimeout(()=>{ if(this.mode!=="playing") return;
+            this.ringFx(p.x,p.y,[0x9ff5ec,0x22d3c5,0x8b6cff][i],210+i*70,560,.95);
+            this.shapeBurst("proj_wave",p.x,p.y,3,.9,false);
+          },delay);
+        });
+        blast(p.x,p.y,240,2.2,"frost");
+      }else if(sp.kit==="ksatria"){ // lompat menghantam tanah, retakan api menyebar
+        const bs=this.playerBaseScale||1;
+        p.setScale(bs*1.12,bs*.82);
+        setTimeout(()=>p.setScale(bs),180);
+        const crack=this.add.graphics().setDepth(7);
+        crack.lineStyle(6,0xff8c42,.95);
+        sp.points.slice(0,4).forEach(pt=>{
+          crack.lineBetween(p.x,p.y+20,pt.x,pt.y);
+          for(let k=0;k<3;k++){ const a=Math.random()*6.28;
+            crack.lineBetween(pt.x,pt.y,pt.x+Math.cos(a)*86,pt.y+Math.sin(a)*62); }
+        });
+        this.tweens.add({targets:crack,alpha:0,duration:900,onComplete:()=>crack.destroy()});
+        this.shakeCam(340,0.013);
         sp.points.slice(0,4).forEach((pt,i)=>
-          setTimeout(()=>{ if(this.mode==="playing")
-            this.specialBlast(pt.x,pt.y,sp.kit==="ksatria"?145:125,3.2,kit.element); },i*130));
-        if(sp.kit==="ksatria") this.shakeCam(320,0.012);
+          setTimeout(()=>{ if(this.mode==="playing") blast(pt.x,pt.y,145,3.2,"fire"); },i*120));
       }
       sp.phase=1; this.showSpecialPhase();
     }else if(sp.phase===1){
-      // Fase rantai/finisher.
-      if(sp.kit==="penyanyi"){
-        this.specialBlast(p.x,p.y,330,2.8,"frost");
-        this.specialBlast(p.x,p.y,430,3.4,"frost");
-      }else if(sp.kit==="pemburu"){
-        const t=sp.points[0];
-        this.specialBlast(t.x,t.y,190,3.6,"shadow");
-      }else if(sp.kit==="arsitek"){
-        this.specialBlast(p.x,p.y,360,3.8,"light");
-      }else if(sp.kit==="tabib"){
-        this.specialTargets(6).forEach(e=>
-          this.specialBlast(e.spr.x,e.spr.y,95,2.0,"poison"));
-      }else{
-        const next=this.specialTargets(4);
+      if(sp.kit==="penjaga"){ // rantai cahaya antar target
+        const pts=sp.points.slice(0,4);
+        pts.forEach((pt,i)=>{
+          if(i>0) setTimeout(()=>{ if(this.mode==="playing")
+            this.lightningFx(pts[i-1].x,pts[i-1].y,pt.x,pt.y,0xffd166); },i*140);
+          setTimeout(()=>{ if(this.mode==="playing") blast(pt.x,pt.y,120,2.6,"light"); },i*140+70);
+        });
+        const next=this.specialTargets(3);
         next.forEach((e,i)=>setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active)
-          this.specialBlast(e.spr.x,e.spr.y,120,2.6,kit.element); },i*140));
+          blast(e.spr.x,e.spr.y,110,2.2,"light"); },420+i*130));
+      }else if(sp.kit==="tabib"){ // wabah menular melompat antar musuh
+        const targets=this.specialTargets(6);
+        targets.forEach((e,i)=>{
+          if(i>0) setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active&&targets[i-1].spr.active)
+            this.lightningFx(targets[i-1].spr.x,targets[i-1].spr.y,e.spr.x,e.spr.y,0x2ee6a8); },i*120);
+          setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active){
+            const petal=this.add.image(e.spr.x,e.spr.y,"vfxPetal").setDepth(58).setScale(.5);
+            this.tweens.add({targets:petal,scaleX:1.9,scaleY:1.9,rotation:-2,alpha:0,
+              duration:440,onComplete:()=>petal.destroy()});
+            blast(e.spr.x,e.spr.y,95,2.0,"poison"); } },i*120+60);
+        });
+      }else if(sp.kit==="pemburu"){ // bayangan menebas balik dari ujung garis
+        const t=sp.points[0];
+        const ang=Math.atan2(p.y-t.y,p.x-t.x);
+        const clone=this.add.image(t.x,t.y,"player").setDepth(58)
+          .setScale(this.playerBaseScale||1).setTint(0x8b6cff)
+          .setTintMode(Phaser.TintModes.FILL).setAlpha(.8);
+        this.slashSweep(t.x,t.y,ang,2.6,0x8b6cff,2.3,-1);
+        this.tweens.add({targets:clone,x:p.x,y:p.y,alpha:0,duration:420,
+          ease:"Cubic.easeIn",onComplete:()=>clone.destroy()});
+        blast(t.x,t.y,190,3.6,"shadow");
+      }else if(sp.kit==="arsitek"){ // nova cincin gear beterbangan
+        for(let i=0;i<10;i++){ const a=i/10*Math.PI*2;
+          const gear=this.add.image(p.x,p.y,"proj_gear").setDepth(58).setScale(1.45);
+          this.tweens.add({targets:gear,x:p.x+Math.cos(a)*330,y:p.y+Math.sin(a)*260,
+            rotation:9,alpha:0,duration:560,ease:"Cubic.easeOut",
+            onComplete:()=>gear.destroy()});
+        }
+        blast(p.x,p.y,360,3.8,"light");
+      }else if(sp.kit==="penyanyi"){ // tiang cahaya aurora + gelombang penutup
+        const beam=this.add.image(p.x,p.y-240,"beam").setDepth(57)
+          .setTint(0x9ff5ec).setAlpha(.95).setScale(2.6,2.2);
+        this.tweens.add({targets:beam,alpha:0,scaleX:4.2,duration:720,
+          ease:"Cubic.easeOut",onComplete:()=>beam.destroy()});
+        this.shapeBurst("proj_wave",p.x,p.y,6,1.1,false);
+        blast(p.x,p.y,330,2.8,"frost");
+        setTimeout(()=>{ if(this.mode==="playing") blast(p.x,p.y,430,3.4,"frost"); },260);
+      }else if(sp.kit==="ksatria"){ // rantai ledakan mengikuti retakan
+        const next=this.specialTargets(4);
+        next.forEach((e,i)=>setTimeout(()=>{ if(this.mode==="playing"&&e.spr.active){
+          const fw=this.add.image(p.x,p.y,"proj_flamewave").setDepth(58).setScale(1.5)
+            .setRotation(Math.atan2(e.spr.y-p.y,e.spr.x-p.x));
+          this.tweens.add({targets:fw,x:e.spr.x,y:e.spr.y,duration:240,
+            onComplete:()=>fw.destroy()});
+          blast(e.spr.x,e.spr.y,125,2.6,"fire"); } },i*150));
       }
       sp.phase=2; this.showSpecialPhase();
     }else{
@@ -3288,8 +3616,9 @@ class Play extends Phaser.Scene{
       : {id:"fallback-heal",kind:"passive",element:"light",icon:"heart",name:"Cahaya Pemulih",
          desc:"Pulihkan 45 nyawa.",max:99,apply:s=>{s.hp=Math.min(s.maxHp,s.hp+45);}});
     const box=$("choices"); box.innerHTML="";
-    picks.forEach(u=>{
+    picks.forEach((u,i)=>{
       const b=document.createElement("button"); b.className="choice";
+      b.style.animationDelay=(i*85)+"ms";
       const cur=this.upLevels[u.id]||0;
       b.innerHTML=`<div class="ic">${skillIcon(u.icon,u.element)}</div><h3>${u.name}</h3><p>${u.desc}</p>
                    <span class="kindTag ${u.kind}">${u.kind==="active"?"AKTIF":"PASIF"}</span>
@@ -3319,24 +3648,64 @@ class Play extends Phaser.Scene{
     if(this.xp>=this.xpNext) this.levelUp();
   }
   /* ---------- Forge combine ---------- */
+  forgeWaiting(){ return this.gems.some(g=>g.forge); }
   dropForge(x,y){
-    const spr=this.add.image(x,y,"orbiter").setDepth(9).setTint(0xff8fa0).setScale(1.5);
+    // v7: Forge lebih sering tapi tetap berharga — satu belum dibuka,
+    // jeda minimal 45 detik antar Forge.
+    if(this.forgeWaiting()) return false;
+    if(this.time-(this.forgeLastAt??-999)<45) return false;
+    this.forgeLastAt=this.time;
+    const spr=this.add.image(x,y,"forgeDrop").setDepth(9).setScale(1.35);
     this.gems.push({spr,val:0,forge:true,vx:0,vy:0,t:0});
     this.forgeDrops=(this.forgeDrops||0)+1;
+    this.altarFx(x,y,false);
     this.toast("⚒ <b>Forge</b>");
+    return true;
+  }
+  updateForgeCadence(){
+    // Pity combine: pasangan siap -> Forge dijamin datang maksimal 45 detik.
+    const ready=this.combineReadyPairs().length>0;
+    if(ready&&this.forgePityAt==null) this.forgePityAt=this.time+45;
+    if(!ready) this.forgePityAt=null;
+    if(this.forgePityAt!=null&&this.time>=this.forgePityAt&&!this.forgeWaiting()){
+      if(this.dropForge(clamp(this.player.x+130,80,WORLD.w-80),
+                        clamp(this.player.y-90,80,WORLD.h-80)))
+        this.forgePityAt=null;
+    }
+    // Jadwal tempa: Forge pengembara ~2:00 dan ~4:30 bila lama tidak ada
+    // Forge dan pemain sudah punya minimal 2 skill aktif tambahan.
+    const sched=[120,270];
+    if(this.forgeSchedIdx<sched.length){
+      const t=sched[this.forgeSchedIdx];
+      if(this.time>t+30) this.forgeSchedIdx++;
+      else if(this.time>=t&&this.time-(this.forgeLastAt??-999)>=100&&
+              this.activeCount()>=3&&!this.forgeWaiting()){
+        if(this.dropForge(clamp(this.player.x-140,80,WORLD.w-80),
+                          clamp(this.player.y-80,80,WORLD.h-80)))
+          this.forgeSchedIdx++;
+      }
+    }
+  }
+  applyEnchant(){
+    // Enchant menurun agar Forge tidak bisa difarming: +12% -> +8% -> +5%.
+    const pct=[.12,.08,.05][Math.min(this.enchantCount||0,2)];
+    this.enchantCount=(this.enchantCount||0)+1;
+    this.stats.dmg*=1+pct;
+    this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+25);
+    return pct;
   }
   openForge(){
     const ready=this.combineReadyPairs();
     if(!ready.length){
-      this.stats.dmg*=1.12;
-      this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+25);
-      this.toast("⚒ +12% · ♥+25");
+      const pct=this.applyEnchant();
+      this.toast(`⚒ +${Math.round(pct*100)}% · ♥+25`);
       this.syncHud(); return;
     }
     this.mode="forge"; this.hideShrinePointer();
     const box=$("forgeChoices"); box.innerHTML="";
-    ready.forEach(c=>{
+    ready.forEach((c,i)=>{
       const b=document.createElement("button"); b.className="choice"; b.style.width="220px";
+      b.style.animationDelay=(i*95)+"ms";
       b.innerHTML=`<div class="ic">${skillIcon(c.icon,c.element)}</div><h3>${c.name}</h3>
         <p>${upgradeById(c.a).name} + ${upgradeById(c.b).name}</p><p>${c.desc}</p>
         `;
@@ -3344,10 +3713,11 @@ class Play extends Phaser.Scene{
       box.appendChild(b);
     });
     const skip=document.createElement("button"); skip.className="choice"; skip.style.width="220px";
+    skip.style.animationDelay=(ready.length*95)+"ms";
+    const nextPct=[12,8,5][Math.min(this.enchantCount||0,2)];
     skip.innerHTML=`<div class="ic">${skillIcon("heart","light")}</div><h3>Enchant Saja</h3>
-      <p>+12% · ♥+25</p>`;
-    skip.onclick=()=>{ this.stats.dmg*=1.12;
-      this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+25);
+      <p>+${nextPct}% · ♥+25</p>`;
+    skip.onclick=()=>{ this.applyEnchant();
       hideScreens(); this.mode="playing"; this.syncHud(); };
     box.appendChild(skip);
     showOnlyScreen("forge"); Snd.level();
@@ -3362,12 +3732,18 @@ class Play extends Phaser.Scene{
     this.elementalFx(c.element,this.player.x,this.player.y,true);
     this.ringFx(this.player.x,this.player.y,0xff8fa0,190,620,1);
     this.shardFx(this.player.x,this.player.y,0xffd166,26,320,760);
+    // ikon combine terbentuk membesar di atas karakter + bentuk khasnya
+    const shape={ "badai-aurora":"vfxShard","cincin-gerhana":"proj_gear",
+      "panah-bintang":"proj_star_big","mahkota-plasma":"proj_flamewave",
+      "pusaran-beku":"proj_crescent","nova-petir":"proj_star" }[c.id]||"proj_star";
+    this.shapeBurst(shape,this.player.x,this.player.y-16,8,1.0,false);
+    this.slashSweep(this.player.x,this.player.y-10,-Math.PI/2,2.2,0xff8fa0,1.5,1);
     this.progressQuest("combine",1);
     Snd.level(); this.syncHud();
   }
   closeForge(){
     if(this.mode!=="forge") return;
-    this.stats.dmg*=1.12; this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+25);
+    this.applyEnchant();
     hideScreens(); this.mode="playing"; this.syncHud();
   }
 
@@ -3501,7 +3877,7 @@ class Play extends Phaser.Scene{
     const win=new Set(this.slot.winLines.flat());
     grid.innerHTML=cells.map((c,i)=>{
       const sym=syms.find(x=>x.id===c)||syms[6];
-      return `<div class="slotCell ${win.has(i)?"win":""} ${spinning?"spinning":""}">${skillIcon(sym.icon,sym.element)}</div>`;
+      return `<div class="slotCell ${win.has(i)?"win":""} ${spinning?"spinning":""}" style="animation-delay:${(i%3)*75}ms">${skillIcon(sym.icon,sym.element)}</div>`;
     }).join("");
     $("slotCalmBtn").textContent=this.slot.mode==="calm"?"Tenang":"×2";
     $("slotSpinBtn").textContent=this.slot.spins===0?"SPIN ★0":"SPIN ★1";
@@ -3617,7 +3993,8 @@ class Play extends Phaser.Scene{
 
   /* ---------- update ---------- */
   update(_,deltaMs){
-    const dt=Math.min(deltaMs/1000,0.05);
+    let dt=Math.min(deltaMs/1000,0.05);
+    if(this._slowT>0&&this.mode==="playing"){ this._slowT-=dt; dt*=.32; }
     // Suasana tetap hidup di menu dan gameplay; cahaya lentera berdenyut
     // mengikuti napas yang sama dengan kunang-kunang dan api tiang.
     this.updateAmbient(dt);
@@ -3636,6 +4013,7 @@ class Play extends Phaser.Scene{
     if(this.phase===1&&this.time>=RUN_TIME*2/3) this.setPhase(2);
     this.eventT-=dt; if(this.eventT<=0&&this.time<BOSS_AT-15){ this.eventT=34+Math.random()*10; this.randomEvent(); }
     this.shrineT-=dt; if(this.shrineT<=0&&this.time<BOSS_AT-25&&!this.shrine) this.spawnShrine();
+    this.updateForgeCadence();
     if(s.regen) s.hp=Math.min(s.maxHp,s.hp+s.regen*dt);
     this.buffT=Math.max(0,this.buffT-dt); this.fogT=Math.max(0,this.fogT-dt);
     this.riskT=Math.max(0,(this.riskT||0)-dt);
@@ -3675,6 +4053,8 @@ class Play extends Phaser.Scene{
       if(this.dashT>0) this.dashTrailFx();
     }
     if(il<=0.01) p.setRotation(Math.sin(this.animT*2.1)*0.018);
+    if(this._poseT>0){ this._poseT-=dt; // pose serang sesaat mengalahkan ayun biasa
+      p.setRotation((this._poseRot||0)*Math.max(0,this._poseT/.22)); }
     this.dashT=Math.max(0,this.dashT-dt);
     this.iframes=Math.max(0,this.iframes-dt);
     if(this.iframes<=0) p.clearTint();
@@ -3738,18 +4118,53 @@ class Play extends Phaser.Scene{
     if(s.frost>0){ this._frostFxT=(this._frostFxT||0)-dt;
       if(this._frostFxT<=0){ this._frostFxT=.9;
         this.ringFx(p.x,p.y,0x9ff5ec,210,700,.35);
-        this.shardFx(p.x,p.y,0xd9fffa,4,150,700); } }
+        this.shardFx(p.x,p.y,0xd9fffa,4,150,700);
+        this.enemies.forEach(e=>{ // kristal es tumbuh di kaki musuh dalam aura
+          if(dist2(p.x,p.y,e.spr.x,e.spr.y)<210*210)
+            this.shapeBurst("vfxShard",e.spr.x,e.spr.y+e.r*.7,2,.55,true); });
+        if((this.combined||{})["pusaran-beku"])
+          this.shapeBurst("proj_crescent",p.x,p.y,3,.7,false);
+      } }
 
     /* orbiter */
     this.orbiters.forEach((o,i)=>{
       const a=this.time*2.6+i/this.orbiters.length*Math.PI*2;
       o.setPosition(p.x+Math.cos(a)*(s.orbitRadius||92),p.y+Math.sin(a)*(s.orbitRadius||92));
-      o.setRotation(Math.sin(this.time*5+i)*0.25);
+      o.setRotation(this.time*3.2+i).setScale(1+Math.sin(this.time*6+i*1.7)*.1);
+      if(Math.random()<dt*9&&(this._vfxActive||0)<=110){ // ekor cahaya lentera pengawal
+        const ghost=this.add.image(o.x,o.y,"orbiter").setDepth(12).setAlpha(.32).setScale(.85);
+        this._vfxActive=(this._vfxActive||0)+1;
+        this.tweens.add({targets:ghost,alpha:0,duration:260,ease:"Cubic.easeOut",
+          onComplete:()=>{ ghost.destroy(); this._vfxActive--; }});
+      }
     });
 
     /* peluru */
     for(let i=this.bullets.length-1;i>=0;i--){
       const b=this.bullets[i];
+      b.age=(b.age||0)+dt;
+      if(b.kind==="tabib"){ // spora meluncur melengkung berdenyut
+        const a=b.ang+Math.sin(b.age*7)*.24;
+        b.vx=Math.cos(a)*b.speed; b.vy=Math.sin(a)*b.speed;
+        const pu=(b.baseScale||1)*(1+Math.sin(b.age*11)*.16); b.spr.setScale(pu);
+      }else if(b.kind==="penyanyi"){ // busur gelombang melebar + memudar
+        const t=1-Math.max(0,b.life)/(b.lifeMax||1);
+        b.spr.setScale((b.baseScale||1)*(1+t*1.7)).setAlpha(1-t*.55).setRotation(b.ang);
+      }else if(b.spin){ b.spr.rotation+=b.spin*dt; }
+      if(b.kind==="flame") b.spr.setScale(1.65+Math.sin(b.age*26)*.16);
+      b.trailT=(b.trailT||0)-dt;
+      if(b.trailT<=0&&(this._vfxActive||0)<=110){ // ekor cahaya per jenis
+        b.trailT=b.kind==="pemburu"?.045:b.kind==="flame"?.05:.075;
+        const ghost=this.add.image(b.spr.x,b.spr.y,b.spr.texture.key).setDepth(11)
+          .setAlpha(b.kind==="pemburu"?.42:.3).setScale(b.spr.scaleX*.92,b.spr.scaleY*.92)
+          .setRotation(b.spr.rotation);
+        if(b.kind==="pemburu") ghost.setTint(0x5b3df0);
+        this._vfxActive=(this._vfxActive||0)+1;
+        this.tweens.add({targets:ghost,alpha:0,scaleX:ghost.scaleX*1.18,scaleY:ghost.scaleY*1.18,
+          duration:b.kind==="pemburu"?300:220,ease:"Cubic.easeOut",
+          onComplete:()=>{ ghost.destroy(); this._vfxActive--; }});
+        if(b.kind==="flame") this.shardFx(b.spr.x,b.spr.y,0xff8c42,1,90,420);
+      }
       b.spr.x+=b.vx*dt; b.spr.y+=b.vy*dt; b.life-=dt;
       let dead=b.life<=0;
       if(!dead) for(const e of [...this.enemies]){
@@ -3761,6 +4176,14 @@ class Play extends Phaser.Scene{
           let dmg=s.dmg*(b.dmgMul||1)*(e.hp<e.maxHp*.3?1+s.exec*.6:1);
           const crit=Math.random()<s.crit; if(crit) dmg*=2.1;
           this.applyElement(e,b.element,dmg);
+          if(b.kind==="tabib"){ // spora pecah jadi genangan racun sesaat
+            const pool=this.add.image(b.spr.x,b.spr.y+16,"hazard").setDepth(6)
+              .setTint(0x2ee6a8).setAlpha(.75).setScale(.62,.5);
+            this.tweens.add({targets:pool,alpha:0,scaleX:.9,scaleY:.68,duration:900,
+              onComplete:()=>pool.destroy()});
+          }
+          if(b.kind==="arsitek") this.ringFx(b.spr.x,b.spr.y,0xffd166,58,300,.7); // gelombang kejut baut berat
+          if(b.kind==="pemburu"&&crit) this.slashSweep(e.spr.x,e.spr.y,a,1.6,0xb79cff,.8,1);
           this.hurtEnemy(e,dmg,Math.cos(a)*(b.knock||7),Math.sin(a)*(b.knock||7));
           this.hitFx(b.spr.x,b.spr.y,crit);
           this.elementalFx(b.element||"light",b.spr.x,b.spr.y,crit);
@@ -3768,7 +4191,12 @@ class Play extends Phaser.Scene{
           if(s.chain>0){ let near=null,nd=240*240;
             for(const o of this.enemies){ if(o===e||o.hp<=0) continue;
               const dd=dist2(e.spr.x,e.spr.y,o.spr.x,o.spr.y); if(dd<nd){nd=dd;near=o;} }
-            if(near){ this.lightningFx(e.spr.x,e.spr.y,near.spr.x,near.spr.y);
+            if(near){ const comb=this.combined||{};
+              const lcol=comb["badai-aurora"]?0x9ff5ec:comb["mahkota-plasma"]?0xff8c42:0x22d3c5;
+              this.lightningFx(e.spr.x,e.spr.y,near.spr.x,near.spr.y,lcol);
+              if(comb["badai-aurora"]) this.elementalFx("frost",near.spr.x,near.spr.y,false);
+              if(comb["mahkota-plasma"]) this.slashSweep(near.spr.x,near.spr.y,a,1.8,0xff8c42,.85,-1);
+              this.ringFx(near.spr.x,near.spr.y,lcol,52,280,.75);
               this.hurtEnemy(near,s.dmg*.55,0,0);
               if(s.chain>=2){ let n2=null,nd2=220*220;
                 for(const o of this.enemies){ if(o===e||o===near||o.hp<=0) continue;
@@ -4083,8 +4511,8 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v6.2", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v6.2"));
+    ok("chip versi v7", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v7"));
     ok("title hub 5 menu",document.querySelectorAll("#menu .menuitem").length===5&&
       !!document.querySelector("#menu .logo")&&!!document.querySelector("#menu .titleArt .keyart")&&
       $("playBtn").classList.contains("primary"));
@@ -4377,6 +4805,103 @@ class Play extends Phaser.Scene{
         !mapText.includes("Musuh:")&&bannerOk&&objHidden&&detailHidden&&detailShown&&
         !$("specialHint").textContent&&!$("dashBtn").textContent.includes("SPASI");
     })());
+    // ===== v7 checks: animasi serangan/ultimate/UI + cadence Forge =====
+    ok("proyektil khas 5 karakter jarak jauh",(()=>{
+      const expect={penjaga:"proj_star",tabib:"proj_spore",pemburu:"proj_crescent",
+        arsitek:"proj_gear",penyanyi:"proj_wave"};
+      let allOk=true;
+      for(const cid of Object.keys(expect)){
+        Meta.equipped.character=cid; this.startGame();
+        this.enemies.slice().forEach(e=>{e.spr.destroy();}); this.enemies=[];
+        const e=this.spawnEnemy("brute",false);
+        e.spr.setPosition(this.player.x+220,this.player.y); e.hp=99999; e.maxHp=99999;
+        this.volley=0; this.bullets.forEach(b=>b.spr.destroy()); this.bullets=[];
+        this.fire();
+        const b=this.bullets[0];
+        if(!b||b.spr.texture.key!==expect[cid]||b.kind!==cid) allOk=false;
+      }
+      Meta.equipped.character="penjaga"; this.startGame();
+      return allOk;
+    })());
+    ok("ksatria slash melee + gelombang api ketiga",(()=>{
+      Meta.equipped.character="ksatria"; this.startGame();
+      this.enemies.slice().forEach(e=>{e.spr.destroy();}); this.enemies=[];
+      const e=this.spawnEnemy("brute",false);
+      e.spr.setPosition(this.player.x+120,this.player.y); e.hp=99999; e.maxHp=99999;
+      this.meleeCombo=0; this.bullets=[];
+      this.fire(); const slashOnly=this.bullets.length===0&&this._poseT>0;
+      this.fire(); this.fire();
+      const wave=this.bullets.length>=3&&
+        this.bullets.every(b=>b.spr.texture.key==="proj_flamewave"&&b.kind==="flame");
+      Meta.equipped.character="penjaga"; this.startGame();
+      return slashOnly&&wave;
+    })());
+    ok("ultimate flash + slow-mo + telegraph khas",(()=>{
+      let allOk=true;
+      for(const cid of Object.keys(CHAR_KITS)){
+        Meta.equipped.character=cid; this.startGame();
+        const e=this.spawnEnemy("brute",false);
+        e.spr.setPosition(this.player.x+160,this.player.y); e.hp=99999; e.maxHp=99999;
+        this.adrenaline=100;
+        if(!this.triggerSpecial()){ allOk=false; break; }
+        const flash=$("ultFlash").classList.contains("show")&&
+          $("ultFlash").textContent.includes(CHAR_KITS[cid].special.name.split(" ")[0].toUpperCase());
+        const slow=this._slowT>0, tele=(this.specialFx||[]).length>=2;
+        this.updateSpecial(1); this.updateSpecial(1); this.updateSpecial(1.2);
+        if(!(flash&&slow&&tele&&!this.special)) allOk=false;
+      }
+      Meta.equipped.character="penjaga"; this.startGame();
+      return allOk;
+    })());
+    ok("forge satu belum dibuka + jeda 45 detik",(()=>{
+      this.startGame(); this.time=200; this.forgeLastAt=-999;
+      const first=this.dropForge(this.player.x+100,this.player.y);
+      const second=this.dropForge(this.player.x+140,this.player.y);
+      const one=this.gems.filter(g=>g.forge).length===1;
+      this.gems.filter(g=>g.forge).forEach(g=>g.spr.destroy());
+      this.gems=this.gems.filter(g=>!g.forge);
+      const tooSoon=this.dropForge(this.player.x+100,this.player.y);
+      this.time+=46;
+      const later=this.dropForge(this.player.x+100,this.player.y);
+      return first&&!second&&one&&!tooSoon&&later;
+    })());
+    ok("forge pity combine maksimal 45 detik",(()=>{
+      this.startGame(); this.upLevels={chain:4,frost:4};
+      this.time=100; this.forgeLastAt=-999; this.forgePityAt=null;
+      this.updateForgeCadence();
+      const armed=this.forgePityAt===145;
+      this.time=145; this.updateForgeCadence();
+      return armed&&this.gems.some(g=>g.forge);
+    })());
+    ok("forge jadwal tempa menit 2",(()=>{
+      this.startGame(); this.upLevels={orbit:1,nova:1};
+      this.time=121; this.forgeLastAt=-999; this.forgeSchedIdx=0;
+      this.updateForgeCadence();
+      return this.gems.some(g=>g.forge)&&this.forgeSchedIdx===1;
+    })());
+    ok("enchant menurun 12/8/5",(()=>{
+      this.startGame(); this.enchantCount=0;
+      const d0=this.stats.dmg;
+      const p1=this.applyEnchant(), d1=this.stats.dmg;
+      const p2=this.applyEnchant(), d2=this.stats.dmg;
+      const p3=this.applyEnchant();
+      return p1===.12&&p2===.08&&p3===.05&&
+        Math.abs(d1/d0-1.12)<.001&&Math.abs(d2/d1-1.08)<.001;
+    })());
+    ok("animasi UI popup/gacha/slot",(()=>{
+      showOnlyScreen("shop");
+      const animIn=$("shop").classList.contains("animIn");
+      const stars0=Meta.stars; Meta.stars=200; doGacha(1);
+      const flip=$("gachaResult").classList.contains("flip")&&
+        /rarity-(LEGENDARIS|EPIC|LANGKA)/.test($("gachaResult").className);
+      Meta.stars=stars0; saveMeta(); syncMetaUI();
+      this.startGame(); this.spawnShrine(); this.openRisk(); this.renderSlot(true);
+      const cells=[...document.querySelectorAll("#slotGrid .slotCell")];
+      const stagger=cells.length===9&&cells[1].style.animationDelay==="75ms"&&
+        cells[2].style.animationDelay==="150ms";
+      this.leaveSlot(); hideScreens(); showOnlyScreen("menu");
+      return animIn&&flip&&stagger;
+    })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
     el.style.cssText="position:fixed;left:0;bottom:0;z-index:99;background:#000;color:#7f7;"+
@@ -4517,11 +5042,14 @@ function doGacha(times){
   saveMeta(); syncMetaUI(); syncSetupUI(); syncCharacterUI();
   const last=results[results.length-1];
   const summary=results.map(r=>`${r.name}${r.isNew?" ★":" R"+r.rank}`).join(" · ");
-  $("gachaResult").innerHTML=
+  const gr=$("gachaResult");
+  gr.className="gachaPanel gachaResult rarity-"+last.rarity;
+  gr.innerHTML=
     `<div class="rarity">${last.rarity}${last.isNew?" · BARU":" · R"+last.rank}</div>
      <div class="big">${last.name}</div>
      ${times>1?`<p style="font-size:11.5px">${summary}</p>`:""}
      <p>★ ${Meta.stars} · Pity ≤${Math.max(1,10-Meta.pity)}</p>`;
+  void gr.offsetWidth; gr.classList.add("flip");
   Snd.init(); Snd.level();
 }
 let collTab="active";

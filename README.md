@@ -320,3 +320,40 @@ buka `index.html` lewat server statis apa pun.
   klik nyata Main → setup → Pilih Map → ganti map → gameplay, plus
   screenshot semua layar di 844×390 dan 740×360; nol error.
 - Chip versi **v6.2**, cache-busting `?v=6.2`.
+
+## v7 — animasi serangan, ultimate, UI, dan Forge lebih sering
+
+- Gameplay loop tidak berubah; fokus art direction dan animasi.
+- Proyektil khas per karakter: Penjaga bintang (keenam bintang besar),
+  Tabib spora melengkung berdenyut + kolam racun, Pemburu sabit bulan
+  berputar + jejak bayangan, Arsitek roda gigi berat + cincin hentak,
+  Penyanyi gelombang aurora membesar, Ksatria slash melee dua lapis
+  bergantian arah + gelombang api pada serangan ketiga. Pose serangan
+  karakter, muzzle FX per karakter, trail proyektil per jenis.
+- VFX elemen berbentuk khas (serpih es, gelombang api, spora, sabit,
+  roda gigi, bintang), combine dengan burst bentuk + slash, orbiter
+  berputar dengan jejak cahaya, aura beku menumbuhkan kristal es.
+- Ultimate enam karakter berbeda visual: flash nama + slow-motion,
+  telegraph khas, lalu fase serangan khas (lentera jatuh + rantai cahaya,
+  spora mekar kelopak + penularan, tebasan layar + bayangan kembali,
+  roda gigi mengorbit + nova gigi, gelombang nada + pilar aurora,
+  lompat-hantam retakan tanah + rantai gelombang api).
+- Animasi UI: popup/menu masuk, kartu level-up/Forge/reward dibagikan
+  bergantian, akordeon/detail membuka, pilihan terpilih memantul, tombol
+  menyusut saat ditekan, gacha flip dengan glow rarity, slot berputar
+  per kolom + menang berdenyut, banner pop, toast meluncur, ikon build
+  HUD pop saat berubah, tombol Special siap berdenyut cincin, peti
+  reward memantul, key art title melayang. `prefers-reduced-motion`
+  dihormati.
+- Forge lebih sering tetapi tetap berharga: drop elite 55% (pasti bila
+  combine siap), pity combine maksimal 45 detik, tempa terjadwal sekitar
+  menit 2 dan 4:30 bila lama tanpa Forge dan build sudah terbentuk,
+  maksimal satu Forge belum dibuka, jeda minimal 45 detik, Enchant
+  menurun +12% → +8% → +5%.
+- Tes internal **105/105**. QC `node test/qc-v7.mjs`: overflow bersih,
+  klik nyata Main → setup → Pilih Map → ganti map → gameplay di 844×390
+  dan 740×360, strip frame serangan + ultimate enam karakter, screenshot
+  UI di `test/qc-v7-shots/`, nol error. Simulasi cadence
+  `node test/forge-sim.mjs` 20 run: rata-rata 4,4 Forge/run, tunggu
+  combine siap → Forge rata-rata 23,4 detik, terlama sekitar 45 detik.
+- Chip versi **v7**, cache-busting `?v=7`.
