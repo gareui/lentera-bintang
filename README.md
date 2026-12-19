@@ -623,3 +623,38 @@ buka `index.html` lewat server statis apa pun.
   Batas jujur: sim balance analitik dengan asumsi pemain rata-rata baik —
   bukan pengganti playtest HP Klein; frame time headless SwiftShader bukan
   patokan HP asli; Ksatria di Rawa Pekat masih snowball terkuat di sim.
+
+## v15 — fragmen, modifier risiko, pendamping lentera
+- **Fragmen Lentera** (koleksi endgame ringan, 12 fragmen = 4 per map):
+  fragmen pertama tiap map **terjamin** dari mini-boss (pickup di tanah)
+  atau boss final (langsung terkumpul); berikutnya peluang 45% dari
+  mini-boss/boss dan 15% dari elite. Duplikat setelah set lengkap menjadi
+  ★+2. Tab **Koleksi › Fragmen** menampilkan siluet "???", sumber, progres
+  per map, dan bonus set. Bonus permanen sangat kecil per set lengkap:
+  Padang +2% damage, Rawa +10 magnet, Reruntuhan +6 nyawa maks.
+- **Modifier risiko sukarela** di Pilih Map (3 toggle, bisa dikombinasi,
+  pilihan tersimpan): **Ombak Rapat** spawn lebih rapat, bintang akhir
+  +25%; **Langkah Bayangan** musuh +12% cepat, XP +20%; **Saku Sempit**
+  slot pasif −1 (tray/pause/pool level-up ikut cap 4), ★+4 akhir run.
+  Risiko aktif terbaca di footer map, pause, dan results.
+- **Pendamping Lentera**: pilih 1 dari 3 di Setup › Pendamping (atau
+  Tanpa) — **Kunang Penyembuh** +6 nyawa/14 dtk (menang 1× atau ★12),
+  **Cincin Magnet** denyut magnet/16 dtk (300 permata total atau ★18),
+  **Penembak Bintang** baut bintang lambat/2,6 dtk (500 kill total atau
+  ★25). Sprite prosedural sendiri mengikuti hero dengan bob + glow;
+  tampil di setup, pause, dan results.
+- **Polish seamless** dari screenshot v14: ikon menu sejajar, stat preview
+  setup rapi dan tidak terpotong di 740×360, tray build tanpa blok gelap
+  berat, toast tidak menabrak banner, footer Pilih Map tidak terdorong
+  label risiko, results muat di layar pendek, accordion terbuka scroll ke
+  tampilan, fokus keyboard terlihat. Tanpa border berat baru.
+- Floor v14 dijaga; save lama aman (skema hanya bertambah: `fragments`,
+  `companions`, `setup.risks`, `setup.companion`). Tes internal
+  **156/156**, QC `node test/qc-v15.mjs` PASS (migrasi save v14, klik
+  nyata 844×390 + 740×360 title/koleksi-fragmen/setup-pendamping/map
+  3 risiko/gameplay mini-boss→fragmen/pause/results, performa kerumunan
+  55 musuh + pendamping 69–95 alokasi image / ±390–425 tween, nol console
+  error), screenshot `test/qc-v15-shots/`, chip **v15**, cache-busting
+  `?v=15`. Batas jujur: frame time headless SwiftShader (rata-rata
+  ±43–48 ms di skenario ekstrem) bukan patokan HP asli; laju fragmen
+  peluang dan keseimbangan modifier/pendamping perlu playtest Klein.
