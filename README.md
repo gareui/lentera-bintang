@@ -875,3 +875,77 @@ buka `index.html` lewat server statis apa pun.
   Batas jujur: laju drop bekal elite, harga upgrade pendamping/kebun, dan
   mahalnya perk Lv6–8 perlu playtest Klein di HP; frame time headless
   SwiftShader bukan patokan HP asli.
+
+## v20 — rencana Forge, bengkel timing, kartu build, tantangan preset
+- **Rencana Forge**: Koleksi › Combine kini daftar resep berikon
+  (pasangan bahan → hasil) dengan progres Lv bahan; pemain bisa **Pin
+  1 resep target** (tersimpan `Meta.forgePin`, ketuk lagi = lepas).
+  Pause menampilkan progres resep terpin (Lv kedua bahan, SIAP FORGE)
+  + daftar resep ringkas yang bisa di-pin dari pause. Kartu level-up
+  yang merupakan bahan resep terpin, atau yang pasangan bahannya sudah
+  dimiliki, diberi penanda kecil **Forge + ikon hasil** (📌 untuk
+  terpin) di atas tag rantai yang sudah ada. Forge modal tetap pilihan
+  manual (kartu terpin berlabel 📌 Rencana Forge) — tidak auto-gabung.
+- **Bengkel timing**: saat Bengkel Bintang dibuka ada pilihan
+  **⚓ Simpan** — Bengkel ditunda jadi **token kecil di HUD** (maks 1,
+  tombol ⚒ Bengkel di kiri), bisa dibuka kapan saja dari tap HUD atau
+  tombol **⚒ Bengkel Tersimpan** di pause, dan **tidak hilang saat
+  level-up**. Tinggalkan/X dari token tidak menghanguskan token;
+  token terpakai hanya saat upgrade/enchant/enhance diambil. Token
+  penuh → Simpan nonaktif berlabel jelas.
+- **Kartu Build hasil run**: results menampilkan ikon build lengkap
+  ringkas 1–2 baris (hero + aktif + pasif + Forge/Bentuk Gerhana +
+  segel + chip pendamping/bekal/alat) dengan tombol **⧉ Salin Build**
+  (teks ringkas ke clipboard; bila clipboard ditolak, teks tampil
+  untuk disalin manual). Build Terakhir tersimpan lengkap
+  (`Meta.lastBuild` diperluas: hero/map/mode/tantangan/bintang/aktif/
+  pasif/forge/segel/pendamping/bekal/alat) dan tampil di
+  **Koleksi › Build** dengan tombol salin yang sama.
+- **Tantangan preset sukarela** di Pilih Map (chip, maks 1 aktif,
+  ketuk lagi = lepas, tersimpan): **⚔ Senjata Utama Saja** — pool
+  aktif selain skill khas hero mati (serangan khas + jalur Terbangun
+  tetap hidup; Bengkel tidak menyelundupkan aktif non-khas), serangan
+  utama +20% damage (penyesuaian sim, lihat bawah), bintang +30%;
+  **○ Tanpa Bekal** — bekal tidak terkonsumsi/berlaku (chip bekal
+  redup), bintang +15%; **≋ Gerombolan Fajar** — spawn +35% (cap
+  kerumunan 64 tetap), XP +20%, bintang +25%. Tercatat di footer map,
+  banner mulai, pause, results (breakdown bintang tetap jumlahnya
+  persis) dan rekor per map+mode (ikon tantangan di chip rekor).
+  Kombinasi dengan Nyawa Satu/risiko lain tetap jalan. Di **Lomba
+  Fajar** bonus bintang tantangan mati dan efek spawn/XP Gerombolan
+  mati agar standar lomba tetap adil (Utama/Tanpa Bekal = handicap
+  diri, tetap berlaku). **3 pencapaian tantangan** baru (total 29):
+  Satu Senjata Satu Lentera, Tanpa Bekal Tetap Menyala, Fajar
+  Berdesakan — menang dengan masing-masing tantangan.
+- **Simulasi run penuh diperluas** (`node test/balance-sim.mjs`):
+  tantangan + Lomba Fajar + estimasi bintang/run secara analitik.
+  Normal semua hero/map — tanpa tantangan (bekal Sup) bossTTK
+  5,6–11,5 dtk, level@boss 18–36, bintang/run ~19–22; **Utama Saja**
+  8,8–20,5 dtk (Padang/Rawa 8,8–13,5; Reruntuhan 13,2–20,5 — memang
+  keras), level 14–21, bintang ~24–26; **Tanpa Bekal** 6,9–12,5 dtk,
+  bintang ~22–25; **Gerombolan** 4,5–10,5 dtk, level 19–41, kill
+  369–1.299, bintang ~24–29, peakAlive tetap ≤63 (cap 64). Tanpa
+  kompensasi +20%, Utama Saja bossTTK maks ~26 dtk (jebol) — itu
+  alasan penyesuaiannya; bonus bintang tetap sesuai preset. Pekat +
+  Gerombolan (dua opt-in bertumpuk) bossTTK 2,9–9,0 dtk dan bintang
+  ~41–48 — snowball Ksatria Rawa, dicatat apa adanya. Lomba Fajar
+  analitik ke 1.000 kill: 382–703 dtk tanpa tantangan; Utama Saja di
+  Lomba sangat berat (hanya Pemburu/Ksatria selesai <900 dtk di
+  model) — pencapaian tantangan realistis dikejar di mode normal.
+- Floor v19 dijaga; save aditif + sanitize (`forgePin` whitelist
+  combine, `setup.challenge` whitelist, counter tantangan,
+  `lastBuild` lengkap di-whitelist/clamp, rekor `challenge`,
+  `saveVersion: 20`; save v19 sehat termigrasi tanpa kehilangan
+  progres). Tes internal **182/182**, QC `node test/qc-v20.mjs` PASS
+  (migrasi save v19, klik nyata 844×390 + 740×360 pin resep di
+  Koleksi, chip tantangan + footer, penanda Forge kartu level-up,
+  Simpan Bengkel → token HUD → level-up → buka token → pakai, pause
+  progres pin + pin dari pause, results kartu build + Salin Build
+  clipboard/fallback, Koleksi Build Terakhir + salin, Utama Saja pool
+  mati, Tanpa Bekal stok utuh, performa kerumunan 55 musuh +
+  pendamping Lv3 + token 18 alokasi image / 727 tween, nol console error), screenshot `test/qc-v20-shots/`,
+  chip **v20**, cache-busting `?v=20`. Batas jujur: model tantangan
+  analitik (AoE Utama ×0,72, growth +7,5%) bukan pengganti playtest
+  HP Klein — rasa Utama Saja di Reruntuhan, kepadatan Gerombolan,
+  dan posisi token HUD perlu verdict-nya; frame time headless
+  SwiftShader bukan patokan HP asli.

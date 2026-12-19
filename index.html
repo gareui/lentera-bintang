@@ -755,14 +755,14 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets-own/title-poster.jpg?v=19") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=20") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets-own/title-poster.jpg?v=19") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets-own/title-poster.jpg?v=20") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -1111,7 +1111,7 @@
     clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
       calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
     background-image:linear-gradient(rgba(13,11,38,.88),rgba(13,11,38,.94)),
-      url(assets-own/tekstur-reruntuhan-lentera.webp?v=19);
+      url(assets-own/tekstur-reruntuhan-lentera.webp?v=20);
     background-size:auto,340px 340px;
     box-shadow:inset 0 0 0 2px rgba(255,209,102,.34),inset 0 3px 0 rgba(255,183,3,.55),
       inset 0 -3px 0 rgba(255,93,115,.28),0 14px 34px rgba(0,0,0,.5)}
@@ -1136,10 +1136,10 @@
   .hudIc{display:inline-block;width:20px;height:20px;vertical-align:-5px}
   .hudIc .artIc{width:20px;height:20px}
   /* Analog: cakram lentera dengan ikon dash ilustrasi di tengah */
-  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=19);
+  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=20);
     background-size:400% 300%;background-position:66.6% 50%;
     box-shadow:inset 0 0 0 3px rgba(255,209,102,.55),0 8px 22px rgba(0,0,0,.55)}
-  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=19);background-size:400% 400%;
+  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=20);background-size:400% 400%;
     background-position:0% 33.3%}
   #joyKnob,#aimKnob{box-shadow:inset 0 0 0 2px var(--skinGlow),0 4px 14px rgba(0,0,0,.6)}
   #specialBtn,#dashBtn{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
@@ -1282,7 +1282,7 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.90) 0%,rgba(8,6,28,.64) 38%,rgba(8,6,28,.10) 62%,rgba(8,6,28,.20) 100%),
       linear-gradient(180deg,rgba(8,6,28,.30),transparent 34%,transparent 66%,rgba(5,4,18,.74)),
-      url("assets-own/title-poster.jpg?v=19") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=20") center/cover no-repeat}
   #adrenWrap,#buildTray,.previewBox{border:none!important;
     background:linear-gradient(165deg,rgba(45,36,104,.72),rgba(20,17,52,.82));
     border-radius:14px;box-shadow:0 8px 24px rgba(5,3,24,.35)}
@@ -1785,6 +1785,86 @@
     .gardenGrid{gap:8px;margin-top:8px}
     .plotBtn{min-height:104px}.plotBtn .plotIc{font-size:30px}
   }
+
+  /* ===== v20: rencana forge, token bengkel, kartu build, tantangan ===== */
+  .forgeMark{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px 2px 3px;
+    border-radius:999px;font-size:10.5px;font-weight:950;letter-spacing:.05em;color:#241d5e;
+    background:linear-gradient(90deg,#ffd166,#ffb703);box-shadow:0 0 12px rgba(255,183,3,.55)}
+  .forgeMark .artIc{width:18px;height:18px;flex:0 0 18px}
+  .forgeMark.pin{background:linear-gradient(90deg,#ff8fa0,#ffb703)}
+  .recipeRow{display:flex;align-items:center;gap:5px;justify-content:center;margin:4px 0}
+  .recipeRow .artIc{width:30px;height:30px;flex:0 0 30px}
+  .recipeRow .arr{color:#ffd166;font-weight:950}
+  .pinBtn{pointer-events:auto;cursor:pointer;margin-top:7px;min-height:40px;padding:6px 14px;
+    border-radius:999px;border:2px solid rgba(255,209,102,.65);background:rgba(23,20,58,.85);
+    color:#ffd166;font-family:var(--font);font-weight:950;font-size:12px}
+  .pinBtn.on{background:linear-gradient(165deg,#ff8fa0,#ffb703);color:#241d5e;border-color:#ffd166}
+  .collCard.pinned{box-shadow:inset 0 0 0 2px rgba(255,143,160,.85),0 0 18px rgba(255,143,160,.35)}
+  .pbRecipe{display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:10px;
+    background:rgba(20,17,52,.72);font-size:11px;font-weight:850}
+  .pbRecipe .artIc{width:22px;height:22px;flex:0 0 22px}
+  .pbRecipe .pinBtn{margin:0;min-height:32px;padding:2px 9px;font-size:10.5px}
+  .pbRecipe.pinned{box-shadow:inset 0 0 0 1.5px rgba(255,143,160,.8)}
+  #bengkelTokenBtn{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:150px;z-index:13;
+    min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid rgba(46,230,168,.8);
+    cursor:pointer;pointer-events:auto;font-family:var(--font);font-weight:950;font-size:13px;
+    color:#bff5d8;background:radial-gradient(circle at 38% 30%,#134e4a,#0b2e3a 75%);
+    box-shadow:0 0 16px rgba(46,230,168,.5);display:none;align-items:center;gap:6px}
+  #bengkelTokenBtn:active{transform:scale(.95)}
+  .chalRow{flex:none;display:flex;gap:6px;align-items:stretch;margin-top:6px}
+  .chalLab{flex:0 0 auto;display:flex;align-items:center;font-size:10.5px;font-weight:950;
+    letter-spacing:.12em;color:var(--gold2)}
+  .chalChip{flex:1 1 0;min-width:0;min-height:40px;border:none;border-radius:10px;cursor:pointer;
+    background:rgba(64,52,140,.45);color:#fff3d6;font-family:var(--font);font-weight:900;
+    font-size:12px;line-height:1.15;padding:3px 4px;overflow:hidden}
+  .chalChip small{display:block;font-size:10px;font-weight:800;color:#cfc7ff;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .chalChip b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .chalChip.sel{background:linear-gradient(160deg,#ffd166,#ff8c42);color:#241d5e;
+    box-shadow:0 0 0 2px rgba(255,209,102,.8)}
+  .chalChip.sel small{color:#4a3200}
+  .prepChip.off{opacity:.4;filter:grayscale(.7)}
+  #endBuild .buildSep{align-self:center;color:#ffd166;font-weight:950;font-size:14px}
+  #endBuild .buildChip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+    background:rgba(35,28,86,.85);color:#fff3d6;font-size:12px;font-weight:900}
+  .buildActions{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:7px;flex-wrap:wrap}
+  #copyBuildBtn{min-height:40px}
+  #buildTextFallback{display:none;width:min(560px,92%);margin:7px auto 0;padding:7px 10px;border-radius:10px;
+    border:1.5px solid rgba(255,209,102,.6);background:rgba(10,8,32,.9);color:#fff3d6;
+    font-family:var(--font);font-size:12px;font-weight:750;text-align:center}
+  .lastBuildBox{grid-column:1/-1;text-align:center;padding:10px 12px;border-radius:14px;
+    background:linear-gradient(160deg,rgba(64,52,140,.55),rgba(23,20,58,.9));color:#fff3d6}
+  .lastBuildBox .lbIcons{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:7px 0}
+  .lastBuildBox .lbIcons .buildSlot{width:34px;height:34px}
+  .lastBuildBox .lbIcons .artIc{width:28px;height:28px}
+  .lastBuildBox small{color:#cfc7ff;font-weight:750;display:block;line-height:1.4}
+  @media (max-height:430px){
+    #bengkelTokenBtn{bottom:138px;min-height:40px;font-size:12px;padding:4px 11px}
+    .chalRow{margin-top:4px;gap:5px}.chalChip{min-height:34px;font-size:11px;padding:2px 3px}
+    .chalChip small{font-size:9.5px}.chalLab{font-size:9.5px}
+    .pinBtn{min-height:36px}
+    #endBuild .buildChip{font-size:11px;padding:3px 8px}
+    .buildActions{margin-top:4px}#copyBuildBtn{min-height:36px;padding:6px 14px}
+    /* v20: baris tantangan makan ruang — rapikan Pilih Map 740x360 agar
+       kartu map (judul + chip) tetap terbaca, footer 1 baris */
+    .mapSelectCard .modeBtn{min-height:32px!important;padding:3px 10px}
+    .mapSelectCard .modeDesc{font-size:10.5px}
+    .mapSelectCard .riskBtn{min-height:32px}
+    .chalChip{min-height:30px}
+    .prepChip{min-height:28px}
+    .mapSelectCard .selectedMapLabel{white-space:nowrap!important;
+      overflow:hidden;text-overflow:ellipsis}
+    .mapSelectCard #startRunBtn{padding:7px 12px}
+    .mapSelectCard .mapGrid{margin-top:4px}
+    /* v20: kartu build + salin muat tanpa tertutup tombol sticky */
+    #endBuild{margin:6px 0 0}
+    #endBuild .buildSlot{width:24px;height:24px}
+    #endBuild .artIc{width:20px;height:20px}
+    #endBuild .buildChip{padding:2px 7px;font-size:10.5px}
+    .buildActions{margin-top:3px}
+    #copyBuildBtn{min-height:32px;padding:4px 12px;font-size:12.5px}
+    #endBond{margin-top:2px}
+  }
 </style>
 </head>
 <body>
@@ -1832,6 +1912,7 @@
     <div id="specialLabel"></div>
     <div id="ultFlash" aria-hidden="true"></div>
     <button id="supportBtn" style="display:none" aria-label="Alat bantu (Q)"><span class="supIc" id="supportIc">⬡</span><small id="supportCd">Q</small></button>
+    <button id="bengkelTokenBtn" aria-label="Buka Bengkel Bintang tersimpan">⚒ Bengkel</button>
     <button id="dashBtn"><span>DASH</span></button>
     <div id="banner"></div>
     <div id="tutorial" role="status"><span class="tutIc" id="tutIc">🕹</span><span id="tutText">Gerak</span><span class="tutDots" id="tutDots"><i></i><i></i><i></i><i></i></span><button id="tutSkip" aria-label="Lewati tutorial">✕</button></div>
@@ -1852,13 +1933,13 @@
         </nav>
         </section>
       <section class="titleArt" aria-hidden="true">
-      <img class="keyart" src="assets-own/title-poster.jpg?v=19" alt="Key art Lentera Bintang" width="1600" height="900">
+      <img class="keyart" src="assets-own/title-poster.jpg?v=20" alt="Key art Lentera Bintang" width="1600" height="900">
       </section>
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
       <div id="nextGoal" role="status"></div>
-      <div class="titleMeta"><span class="versionchip">v19</span></div>
+      <div class="titleMeta"><span class="versionchip">v20</span></div>
     </footer>
   </div>
 
@@ -1866,7 +1947,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v19</div></div>
+      <div class="versionchip">v20</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Portrait dan sprite karakter"></div>
@@ -1897,8 +1978,8 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v19</div></div>
-      <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="riskRow" id="riskRow" aria-label="Modifier risiko sukarela"></div><div class="mapGrid" id="mapGrid"></div>
+      <div class="versionchip">v20</div></div>
+      <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="riskRow" id="riskRow" aria-label="Modifier risiko sukarela"></div><div class="chalRow" id="chalRow" aria-label="Tantangan preset sukarela"></div><div class="mapGrid" id="mapGrid"></div>
       <div id="prepRow" aria-label="Persiapan: bekal dan alat bantu">
         <div class="prepGroup"><div class="prepLab">BEKAL · 1 RUN</div><div class="prepChips" id="bekalChips"></div></div>
         <div class="prepGroup"><div class="prepLab">ALAT BANTU · Q</div><div class="prepChips" id="supportChips"></div></div>
@@ -1911,7 +1992,7 @@
   </div>
   <div class="screen" id="garden" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v19</span></div>
+      <div class="brandline"><span class="versionchip">v20</span></div>
       <h2>Kebun Lentera</h2><p class="tag" id="gardenInfo"></p>
       <div class="gardenGrid" id="gardenGrid"></div>
       <p class="tag">Benih ★2 · tumbuh 10 menit (tetap tumbuh saat offline) · panen = Bekal / ★</p>
@@ -1942,7 +2023,7 @@
       </div>
       <div id="endBreakdown" aria-label="Rincian bintang"></div>
       <div id="endBond"></div>
-      <div id="endBuild" aria-label="Build akhir"></div><p class="endExtra" id="endExtra"></p>
+      <div id="endBuild" aria-label="Build akhir"></div><div class="buildActions"><button class="menubtn" id="copyBuildBtn">⧉ Salin Build</button></div><input id="buildTextFallback" readonly aria-label="Teks build untuk disalin manual"><p class="endExtra" id="endExtra"></p>
       <div class="menubtns"><button class="bigbtn" id="retryBtn">▶ Ulang Setup Sama</button>
       <button class="menubtn" id="againBtn">↻ Main Lagi</button>
       <button class="menubtn" id="endShopBtn">Toko</button>
@@ -1963,7 +2044,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v19</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v20</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <div class="previewArt" id="sheetPly" role="img" aria-label="Portrait dan sprite character sheet"></div>
@@ -2005,13 +2086,13 @@
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v19</span></div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v20</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v19</span></div>
+      <div class="brandline"><span class="versionchip">v20</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -2046,7 +2127,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v19</span></div>
+      <div class="brandline"><span class="versionchip">v20</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -2055,6 +2136,7 @@
         <button class="hubTab" data-tab="character">Karakter</button>
         <button class="hubTab" data-tab="frag">Fragmen</button>
         <button class="hubTab" data-tab="ach">Pencapaian</button>
+        <button class="hubTab" data-tab="build">Build</button>
       </div>
       <div class="poolInfo" id="poolInfo" style="display:none"></div>
       <div class="collGrid" id="collGrid"></div>
@@ -2074,6 +2156,7 @@
       <div id="pauseBuild"></div>
       <div class="menubtns">
         <button class="bigbtn" id="resumeBtn">▶ Lanjut</button>
+        <button class="menubtn" id="pauseBengkelBtn" style="display:none">⚒ Bengkel Tersimpan</button>
         <button class="menubtn" id="pauseSettingsBtn">Pengaturan</button>
 
         <button class="menubtn" id="restartBtn">Ulang</button>
@@ -2105,6 +2188,7 @@
       <div class="bengkelGrid" id="bengkelEnchant"></div>
       <div class="slotBtns">
         <button class="bigbtn" id="bengkelEnhanceBtn" style="margin-top:0">Enhance +8%</button>
+        <button class="menubtn" id="bengkelSaveBtn">⚓ Simpan</button>
         <button class="menubtn" id="bengkelLeaveBtn">Tinggalkan</button>
       </div>
     </div>
@@ -2176,7 +2260,7 @@ const fmt = s => Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 /* v16: save divalidasi penuh (sanitizeMeta di bawah, setelah data game
    terdefinisi). Save korup di-backup sebelum ditimpa; save lama sehat
    hanya bertambah field, progres tidak hilang. */
-const SAVE_VERSION=19;
+const SAVE_VERSION=20;
 const numClamp=(v,def,min,max)=>{
   const n=typeof v==="number"?v:(typeof v==="string"&&v.trim()!==""?Number(v):NaN);
   return Number.isFinite(n)?clamp(Math.floor(n),min,max):def; };
@@ -2234,7 +2318,8 @@ Meta.achievements=Object.assign({},Meta.achievements||{});
 Meta.bond=Object.assign({},Meta.bond||{});              // XP ikatan per hero
 Meta.counters=Object.assign({elites:0,forges:0,stamps:0,bengkel:0,awakens:0,eclipse:0,
   hardWins:0,endlessBest:0,endlessKills:0,bestLevel:0,maps:{},
-  fajarWins:0,nyawaWins:0,bossFast:0,bossBestSec:0,maxForgesRun:0,wallKills:0},Meta.counters||{});
+  fajarWins:0,nyawaWins:0,bossFast:0,bossBestSec:0,maxForgesRun:0,wallKills:0,
+  chalUtama:0,chalBekal:0,chalGerombolan:0},Meta.counters||{});
 Meta.records=(Meta.records&&typeof Meta.records==="object"&&!Array.isArray(Meta.records))?Meta.records:{}; // v18 rekor per map+mode
 Meta.counters.maps=Object.assign({},Meta.counters.maps||{});
 Meta.setup.mode=["normal","pekat","endless","fajar"].includes(Meta.setup.mode)?Meta.setup.mode:"normal";
@@ -2254,6 +2339,10 @@ Meta.garden=Array.isArray(Meta.garden)?Meta.garden:[null,null,null,null];
 Meta.setup.bekal=["none","sup","roti","teh"].includes(Meta.setup.bekal)?Meta.setup.bekal:"none";
 Meta.setup.support=["none","perisai","lompat","jaring"].includes(Meta.setup.support)
   ?Meta.setup.support:"none";
+/* v20: rencana Forge (pin 1 resep) + tantangan preset (1 aktif) */
+Meta.forgePin=typeof Meta.forgePin==="string"?Meta.forgePin:null;
+Meta.setup.challenge=["none","utama","tanpabekal","gerombolan"].includes(Meta.setup.challenge)
+  ?Meta.setup.challenge:"none";
 /* v17: haptic ringan — navigator.vibrate, bisa dimatikan di Pengaturan,
    di-throttle agar kerumunan tidak membuat HP bergetar terus. */
 let _hapticAt=0;
@@ -2306,6 +2395,22 @@ const RISKS=[
  {id:"nyawa",ic:"♥",name:"Nyawa Satu",desc:"HP1·★×1,5·heal→★"},
 ];
 const activeRisks=()=>RISKS.filter(r=>Meta.setup.risks[r.id]);
+/* v20 Tantangan preset sukarela (1 aktif, chip di Pilih Map).
+   Senjata Utama Saja: pool aktif selain skill khas hero mati (serangan
+   khas + jalur Terbangun tetap hidup), bintang +30%. Tanpa Bekal: bekal
+   tidak terkonsumsi/berlaku, +15%. Gerombolan Fajar: spawn +35%, XP
+   +20%, bintang +25%. Di Lomba Fajar bonus bintang tantangan mati dan
+   efek spawn/XP Gerombolan mati agar standar lomba tetap adil. */
+const CHALLENGES=[
+ {id:"utama",ic:"⚔",name:"Senjata Utama Saja",short:"Utama Saja",
+  desc:"Aktif non-khas mati · utama +20% · ★+30%",starMul:1.30,counter:"chalUtama"},
+ {id:"tanpabekal",ic:"○",name:"Tanpa Bekal",short:"Tanpa Bekal",
+  desc:"Bekal mati · ★+15%",starMul:1.15,counter:"chalBekal"},
+ {id:"gerombolan",ic:"≋",name:"Gerombolan Fajar",short:"Gerombolan",
+  desc:"Spawn +35% · XP +20% · ★+25%",starMul:1.25,counter:"chalGerombolan"},
+];
+const challengeById=id=>CHALLENGES.find(c=>c.id===id)||null;
+const currentChallenge=()=>challengeById(Meta.setup.challenge);
 const COMPANIONS=[
  {id:"kunang",ic:"✿",color:"#2ee6a8",name:"Kunang Penyembuh",desc:"Pulih +6 nyawa / 14 dtk",
   price:12,req:"Menang 1× / ★12",auto:()=>Meta.wins>=1},
@@ -2394,13 +2499,15 @@ function recordFor(modeId,mapId){
 }
 function recordText(modeId,mapId){
   const r=recordFor(modeId,mapId);
-  if(modeId==="fajar") return r&&r.time>0?"◷ "+fmtTenth(r.time):"◷ —";
+  const chal=r&&r.challenge?challengeById(r.challenge):null;
+  const chalTxt=chal?" · "+chal.ic+" "+chal.short:"";
+  if(modeId==="fajar") return (r&&r.time>0?"◷ "+fmtTenth(r.time):"◷ —")+chalTxt;
   if(modeId==="endless"){
-    if(r&&(r.sec>0||r.score>0)) return "∞ "+fmt(r.sec||0)+" · skor "+(r.score||0);
+    if(r&&(r.sec>0||r.score>0)) return "∞ "+fmt(r.sec||0)+" · skor "+(r.score||0)+chalTxt;
     if(Meta.counters.endlessBest>0) return "∞ rekor lama "+fmt(Meta.counters.endlessBest);
     return "∞ —";
   }
-  if(r&&(r.time>0||r.kills>0)) return "◷ "+fmt(r.time||0)+" · ✦ "+(r.kills||0);
+  if(r&&(r.time>0||r.kills>0)) return "◷ "+fmt(r.time||0)+" · ✦ "+(r.kills||0)+chalTxt;
   if(Meta.bestTime>0||Meta.bestKills>0)
     return "lama ◷"+fmt(Meta.bestTime)+"·✦"+Meta.bestKills;
   return "◷ — · ✦ —";
@@ -2449,6 +2556,10 @@ const ACHIEVEMENTS=[
  {id:"forge2",name:"Dua Tempaan",desc:"Forge 2× dalam satu run.",goal:2,stars:20,prog:()=>Meta.counters.maxForgesRun||0},
  {id:"level30",name:"Bintang Puncak",desc:"Capai Level 30 dalam satu run. Membuka pasif Langkah Fajar ke pool.",goal:30,stars:30,poolUnlock:"langkahfajar",prog:()=>Meta.counters.bestLevel||0},
  {id:"nyawa1",name:"Satu Nyawa",desc:"Menang dengan modifier Nyawa Satu.",goal:1,stars:40,prog:()=>Meta.counters.nyawaWins||0},
+ /* v20: 3 pencapaian tantangan preset */
+ {id:"chalutama",name:"Satu Senjata, Satu Lentera",desc:"Menang tantangan Senjata Utama Saja.",goal:1,stars:30,prog:()=>Meta.counters.chalUtama||0},
+ {id:"chalbekal",name:"Tanpa Bekal, Tetap Menyala",desc:"Menang tantangan Tanpa Bekal.",goal:1,stars:20,prog:()=>Meta.counters.chalBekal||0},
+ {id:"chalgerombolan",name:"Fajar Berdesakan",desc:"Menang tantangan Gerombolan Fajar.",goal:1,stars:25,prog:()=>Meta.counters.chalGerombolan||0},
 ];
 const achById=id=>ACHIEVEMENTS.find(a=>a.id===id);
 const poolSkillUnlocked=u=>!u||!u.unlockAch||!!Meta.achievements[u.unlockAch];
@@ -2950,14 +3061,18 @@ function renderPrep(){
     b.innerHTML=html; b.title=title; b.setAttribute("aria-pressed",sel?"true":"false");
     Object.assign(b.dataset,dataset||{});
     b.onclick=onClick; parent.appendChild(b); return b; };
-  chip(bc,Meta.setup.bekal==="none","","<b>○ Tanpa</b><small>—</small>","Tanpa bekal",
+  const bekalOff=Meta.setup.challenge==="tanpabekal"; // v20 tantangan Tanpa Bekal
+  chip(bc,Meta.setup.bekal==="none"||bekalOff,bekalOff?"off":"",
+    "<b>○ Tanpa</b><small>"+(bekalOff?"tantangan":"—")+"</small>","Tanpa bekal",
     ()=>{ Meta.setup.bekal="none"; saveMeta(); syncMapUI(); Snd.gem(2); },{bekal:"none"});
   BEKAL.forEach(bk=>{
     const stock=bekalStock(bk.id), sel=Meta.setup.bekal===bk.id&&stock>0;
-    chip(bc,sel,stock?"":"empty",
+    chip(bc,sel&&!bekalOff,(stock?"":"empty")+(bekalOff?" off":""),
       `<b>${bk.ic} ${bk.short} ×${stock}</b><small>${bk.desc}</small>`,
       `${bk.name}: ${bk.fx} · stok ${stock}/${BEKAL_CAP} · dari menang/elite/kebun`,
-      ()=>{ if(!stock){ Snd.denied();
+      ()=>{ if(bekalOff){ Snd.denied();
+          showToast("○ <b>Tantangan Tanpa Bekal</b> — bekal mati run ini"); return; }
+        if(!stock){ Snd.denied();
           showToast(`${bk.ic} <b>${bk.name}</b> stok kosong — menang / elite / kebun`); return; }
         Meta.setup.bekal=bk.id; saveMeta(); syncMapUI(); Snd.level(); },{bekal:bk.id});
   });
@@ -2998,7 +3113,7 @@ function syncMapUI(){
     const b=document.createElement("button");
     b.className="mapCard"+(Meta.setup.map===m.id?" sel":"");
     b.title=m.desc+" "+m.foes;
-    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=19);background-size:cover;background-position:center"></div>
+    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m.id]}.webp?v=20);background-size:cover;background-position:center"></div>
       <div class="mapBody"><h3>${m.name}</h3>
       <div class="mapMeta"><span>${Meta.setup.mode==="fajar"?"✦ 1.000 kill":"◷ "+fmt(m.dur)}</span><span>${m.diff}</span><span>${Meta.setup.mode==="fajar"?"Spawn standar · meta netral":{padang:"Seimbang",rawa:"XP +25% · cepat +10%",reruntuhan:"DMG +15% · HP +22%"}[m.id]}</span><span class="bossChip">${Meta.setup.mode==="fajar"?"◆ Tanpa boss":m.boss.replace("Boss: ","◆ ")}</span><span class="recordChip">🏆 ${recordText(Meta.setup.mode,m.id)}</span></div></div>`;
     b.onclick=()=>{ Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
@@ -3016,14 +3131,36 @@ function syncMapUI(){
       rr.appendChild(b);
     });
   }
+  /* v20 tantangan preset: chip 1 aktif (ketuk lagi = lepas) */
+  const cr=$("chalRow");
+  if(cr){ cr.innerHTML='<span class="chalLab">TANTANGAN</span>';
+    const mk=(id,sel,html,title)=>{
+      const b=document.createElement("button"); b.type="button";
+      b.className="chalChip"+(sel?" sel":""); b.dataset.challenge=id;
+      b.setAttribute("aria-pressed",sel?"true":"false");
+      b.innerHTML=html; b.title=title;
+      b.onclick=()=>{ Meta.setup.challenge=
+          (Meta.setup.challenge===id&&id!=="none")?"none":id;
+        saveMeta(); syncMapUI(); Snd.gem(Meta.setup.challenge==="none"?2:4); };
+      cr.appendChild(b); };
+    mk("none",Meta.setup.challenge==="none","<b>○ Tanpa</b><small>—</small>","Tanpa tantangan");
+    CHALLENGES.forEach(c=>mk(c.id,Meta.setup.challenge===c.id,
+      `<b>${c.ic} ${c.short}</b><small>${c.desc}</small>`,
+      c.name+": "+c.desc+(Meta.setup.mode==="fajar"
+        ?" · Di Lomba Fajar bonus bintang tantangan mati"+(c.id==="gerombolan"?" + spawn/XP standar":"")
+        :"")));
+  }
   renderPrep(); // v19 persiapan bekal + alat bantu
   const sel=currentMap();
   /* v18 footer jelas: Nyawa Satu disebut namanya, bukan cuma hitungan */
   const riskTxt=activeRisks().length
     ?" · ⚠ "+activeRisks().map(r=>r.name).join(", "):"";
   const prepBk=bekalById(Meta.setup.bekal), prepSp=currentSupport();
-  const prepTxt=(prepBk&&bekalStock(prepBk.id)>0?" · "+prepBk.ic+" "+prepBk.name:"")+
-    (prepSp?" · "+prepSp.ic+" "+prepSp.name+" (Q)":"");
+  const chalNow=currentChallenge();
+  const prepTxt=(prepBk&&bekalStock(prepBk.id)>0&&Meta.setup.challenge!=="tanpabekal"
+      ?" · "+prepBk.ic+" "+prepBk.name:"")+
+    (prepSp?" · "+prepSp.ic+" "+prepSp.name+" (Q)":"")+
+    (chalNow?" · "+chalNow.ic+" "+chalNow.name:"");
   /* v19 rekor tetap di chip kartu + modeDesc; footer ringkas agar
      persiapan muat tanpa memotong kartu map di layar pendek */
   $("selectedMapLabel").textContent=sel.name+" · "+currentMode().name+riskTxt+prepTxt;
@@ -3272,7 +3409,7 @@ function artIcon(id){
     const i=ART_ICON_ORDER[cat].indexOf(id); if(i<0) continue;
     const [file,cols,rows]=ART_SHEETS[cat];
     const idx=cat==="ultimate"?i+6:i, c=idx%cols, r=Math.floor(idx/cols);
-    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=19);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
+    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=20);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
   }
   if(id==="fallback-heal") return artIcon("hp");
   if(id==="fallback-star") return artIcon("nova");
@@ -3283,16 +3420,16 @@ function artIcon(id){
 }
 const HERO_ORDER=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria"];
 function portraitArt(heroId,cls="optPortrait"){
-  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=19);background-size:400% 300%;background-position:0% 0%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=20);background-size:400% 300%;background-position:0% 0%"></span>`;
 }
 /* v10.1: ikon Slot Gerhana khusus (api,es,petir,racun,lentera,mata bulan,bintang wild) */
 function slotArt(idx){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=19);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
+  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=20);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
 }
 function propArt(idx,cls="artIc"){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=19);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=20);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
 }
 function unlockIcon(u){
   if(u.kind==="character") return portraitArt(u.id);
@@ -3318,8 +3455,8 @@ function updateArtPreview(){
   const paint=(el,heroId,row)=>{
     if(!el) return;
     const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
-    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=19);background-position:${c*50}% ${r*100}%"></span>`+
-      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=19);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
+    el.innerHTML=`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=20);background-position:${c*50}% ${r*100}%"></span>`+
+      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=20);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
   };
   paint($("plyPreview"),Meta.equipped.character,0);
   paint($("sheetPly"),hero,sheetPoseRow);
@@ -3612,7 +3749,8 @@ function sanitizeMetaDetailed(raw){
     const counters={};
     for(const k of ["elites","forges","stamps","bengkel","awakens","eclipse",
                     "hardWins","endlessBest","endlessKills","bestLevel",
-                    "fajarWins","nyawaWins","bossFast","bossBestSec","maxForgesRun","wallKills"]){
+                    "fajarWins","nyawaWins","bossFast","bossBestSec","maxForgesRun","wallKills",
+                    "chalUtama","chalBekal","chalGerombolan"]){
       const v=rawC?rawC[k]:undefined;
       counters[k]=v===undefined?0:numClamp(v,0,0,9999999);
       if(v!==undefined&&counters[k]!==v) fixed=true; }
@@ -3637,9 +3775,43 @@ function sanitizeMetaDetailed(raw){
       const arr=v.filter(x=>typeof x==="string").slice(0,30).map(x=>x.slice(0,90));
       if(arr.length!==v.length) fixed=true;
       return arr; };
+    /* v20: kartu build lengkap — id di-whitelist, angka di-clamp */
+    const idLvArr=(v,valid,maxOf)=>{
+      if(v===undefined) return [];
+      if(!Array.isArray(v)){ fixed=true; return []; }
+      const arr=[];
+      for(const x of v.slice(0,12)){
+        if(!x||typeof x!=="object"||!valid(x.id)){ fixed=true; continue; }
+        arr.push({id:x.id,lv:numClamp(x.lv,1,1,maxOf(x.id))}); }
+      return arr; };
+    const idArr=(v,valid)=>{
+      if(v===undefined) return [];
+      if(!Array.isArray(v)){ fixed=true; return []; }
+      const arr=v.filter(x=>typeof x==="string"&&valid(x)).slice(0,12);
+      if(arr.length!==v.length) fixed=true;
+      return arr; };
+    const pickId=(v,valid)=>{ if(v===undefined||v===null) return null;
+      if(valid(v)) return v; fixed=true; return null; };
     const cleanLb={level:numClamp(lb.level,1,1,999),time:numClamp(lb.time,0,0,86400),
       kills:numClamp(lb.kills,0,0,9999999),gems:numClamp(lb.gems,0,0,9999999),
-      upgrades:strArr(lb.upgrades),evolutions:strArr(lb.evolutions)};
+      upgrades:strArr(lb.upgrades),evolutions:strArr(lb.evolutions),
+      hero:pickId(lb.hero,id=>UNLOCKS.some(u=>u.id===id&&u.kind==="character")),
+      map:pickId(lb.map,id=>MAPS.some(m=>m.id===id)),
+      mode:pickId(lb.mode,id=>MODES.some(m=>m.id===id)),
+      challenge:pickId(lb.challenge,id=>!!challengeById(id)),
+      stars:numClamp(lb.stars,0,0,999999),won:lb.won===true,
+      actives:idLvArr(lb.actives,id=>{const u=upgradeById(id);return !!u&&u.kind==="active";},
+        id=>upgradeById(id).max),
+      passives:idLvArr(lb.passives,id=>{const u=upgradeById(id);return !!u&&u.kind==="passive";},
+        id=>upgradeById(id).max),
+      combines:idArr(lb.combines,id=>!!combineById(id)),
+      stamps:idArr(lb.stamps,id=>!!stampById(id)),
+      companion:pickId(lb.companion,id=>!!companionById(id)),
+      compLv:numClamp(lb.compLv,1,1,3),
+      bekal:pickId(lb.bekal,id=>!!bekalById(id)),
+      support:pickId(lb.support,id=>!!supportById(id)),
+      awakened:lb.awakened===true,
+      eclipse:pickId(lb.eclipse,id=>!!ECLIPSE_FORMS[id])};
     for(const k of ["level","time","kills","gems"])
       if(lb[k]!==undefined&&cleanLb[k]!==lb[k]) fixed=true;
     out.lastBuild=cleanLb; }
@@ -3676,7 +3848,12 @@ function sanitizeMetaDetailed(raw){
       companion:pick(su.companion,["none",...COMPANIONS.map(c=>c.id)],"none"),
       bekal:pick(su.bekal,["none",...BEKAL.map(b=>b.id)],"none"),
       support:pick(su.support,["none",...SUPPORTS.map(x=>x.id)],"none"),
+      challenge:pick(su.challenge,["none",...CHALLENGES.map(c=>c.id)],"none"),
       attrs,risks}; }
+  /* v20 pin resep Forge: hanya id combine sah, selain itu lepas */
+  if(r.forgePin===undefined||r.forgePin===null) out.forgePin=null;
+  else if(typeof r.forgePin==="string"&&combineById(r.forgePin)) out.forgePin=r.forgePin;
+  else { out.forgePin=null; fixed=true; }
   /* v19 stok bekal maks 3/jenis, level pendamping 1-3, kebun 4 petak
      timestamp (masa depan di-clamp ke sekarang, tumbuh cap saat matang) */
   intMap("bekal",BEKAL.map(b=>b.id),0,BEKAL_CAP);
@@ -3730,8 +3907,11 @@ function sanitizeMetaDetailed(raw){
           const cv=Number.isFinite(rawN)?clamp(Math.round(rawN*10)/10,0,cap):0;
           if(cv!==rec[k]) fixed=true;
           if(cv>0) clean[k]=cv; }
+        if(rec.challenge!==undefined){
+          if(challengeById(rec.challenge)) clean.challenge=rec.challenge;
+          else fixed=true; }
         for(const k of Object.keys(rec))
-          if(!["time","kills","sec","score"].includes(k)) fixed=true;
+          if(!["time","kills","sec","score","challenge"].includes(k)) fixed=true;
         if(Object.keys(clean).length) records[modeId][mapId]=clean; }
       if(!Object.keys(records[modeId]).length) delete records[modeId]; }
     out.records=records; }
@@ -3846,25 +4026,113 @@ function renderPoolSetup(){
   });
 }
 
+
+/* ================= v20: Rencana Forge + Kartu Build =================
+   Pemain merencanakan pasangan Forge sejak awal: pin 1 resep target
+   (tersimpan), kartu bahan terpin / pasangan dimiliki berpenanda Forge,
+   pause menampilkan progresnya. Forge modal tetap pilihan manual. */
+const pinnedCombine=()=>Meta.forgePin?combineById(Meta.forgePin):null;
+function toggleForgePin(id){
+  if(!combineById(id)) return false;
+  Meta.forgePin=Meta.forgePin===id?null:id;
+  saveMeta();
+  return Meta.forgePin===id;
+}
+window.toggleForgePin=toggleForgePin;
+/* Kartu Build hasil run: ikon lengkap aktif+pasif+forge+segel+
+   pendamping+bekal ringkas 1-2 baris, teks salin ringkas untuk dibagikan. */
+function buildIconsHTML(lb){
+  if(!lb) return "";
+  const hero=lb.hero||Meta.equipped.character;
+  const slot=(icon,lv,title,cls="")=>
+    `<span class="buildSlot filled ${cls}" title="${title}">${icon}${lv?`<small>${lv}</small>`:""}</span>`;
+  const groups=[];
+  const act=[slot(artIcon(hero),lb.awakened?"✦":"K",unlockById(hero).name)];
+  (lb.actives||[]).forEach(x=>act.push(slot(artIcon(x.id),x.lv,
+    displayFor(upgradeById(x.id),hero).name+" Lv"+x.lv)));
+  groups.push(act.join(""));
+  const pas=(lb.passives||[]).map(x=>slot(artIcon(x.id),x.lv,
+    displayFor(upgradeById(x.id),hero).name+" Lv"+x.lv));
+  if(pas.length) groups.push(pas.join(""));
+  const forge=(lb.combines||[]).map(id=>slot(artIcon(id),"C","Forge: "+combineById(id).name));
+  if(lb.eclipse) forge.push(slot(artIcon(lb.eclipse),"☾","Bentuk Gerhana: "+ECLIPSE_FORMS[lb.eclipse].name));
+  if(forge.length) groups.push(forge.join(""));
+  const segel=(lb.stamps||[]).map(id=>slot(stampIcon(id),"","Segel: "+stampById(id).name,"stampSlot"));
+  if(segel.length) groups.push(segel.join(""));
+  const chips=[];
+  if(lb.companion) chips.push(`<span class="buildChip">${companionById(lb.companion).ic} ${companionById(lb.companion).name} Lv${lb.compLv||1}</span>`);
+  if(lb.bekal) chips.push(`<span class="buildChip">${bekalById(lb.bekal).ic} ${bekalById(lb.bekal).name}</span>`);
+  if(lb.support) chips.push(`<span class="buildChip">${supportById(lb.support).ic} ${supportById(lb.support).short} (Q)</span>`);
+  if(chips.length) groups.push(chips.join(""));
+  return groups.join('<span class="buildSep">·</span>');
+}
+function buildShareText(lb){
+  if(!lb) return "";
+  const hero=lb.hero||Meta.equipped.character;
+  const nameOf=id=>displayFor(upgradeById(id),hero).name;
+  const parts=[`🏮 Lentera Bintang — ${unlockById(hero).name}`+
+    (lb.map?` · ${(MAPS.find(m=>m.id===lb.map)||{}).name||""}`:"")+
+    (lb.mode?` · ${modeById(lb.mode).name}`:"")+
+    (lb.challenge?` · ${challengeById(lb.challenge).ic} ${challengeById(lb.challenge).name}`:"")+
+    ` · Lv${lb.level} ◷${fmt(lb.time||0)} ✦${lb.kills||0}`+
+    (lb.stars?` ★+${lb.stars}`:"")+(lb.won?" · MENANG":"")];
+  const act=(lb.actives||[]).map(x=>`${nameOf(x.id)} ${x.lv}`);
+  if(act.length) parts.push("Aktif: "+act.join(", "));
+  const pas=(lb.passives||[]).map(x=>`${nameOf(x.id)} ${x.lv}`);
+  if(pas.length) parts.push("Pasif: "+pas.join(", "));
+  const forge=(lb.combines||[]).map(id=>combineById(id).name);
+  if(lb.eclipse) forge.push("☾ "+ECLIPSE_FORMS[lb.eclipse].name);
+  if(forge.length) parts.push("Forge: "+forge.join(", "));
+  const segel=(lb.stamps||[]).map(id=>stampById(id).name);
+  if(segel.length) parts.push("Segel: "+segel.join(", "));
+  const extra=[];
+  if(lb.companion) extra.push(`Pendamping: ${companionById(lb.companion).name} Lv${lb.compLv||1}`);
+  if(lb.bekal) extra.push(`Bekal: ${bekalById(lb.bekal).name}`);
+  if(lb.support) extra.push(`Alat: ${supportById(lb.support).name}`);
+  if(extra.length) parts.push(extra.join(" · "));
+  if(!act.length&&!pas.length&&(lb.upgrades||[]).length)
+    parts.push(lb.upgrades.join(", "));
+  return parts.join("\n");
+}
+async function copyBuildText(text,btn,fallbackEl){
+  window.__lastBuildText=text;
+  let ok=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text); ok=true; }
+  }catch(e){ ok=false; }
+  if(!ok){
+    /* fallback: tampilkan teks untuk disalin manual */
+    if(fallbackEl){ fallbackEl.value=text; fallbackEl.style.display="block";
+      fallbackEl.focus(); fallbackEl.select();
+      try{ ok=document.execCommand("copy"); }catch(e){ ok=false; } }
+  }
+  if(btn) btn.textContent=ok?"✓ Build Tersalin":"⧉ Salin Build (teks di bawah)";
+  showToast(ok?"⧉ <b>Build tersalin</b>":"⧉ <b>Salin manual</b> — teks build tampil di bawah");
+  Snd.gem(ok?5:2);
+  return ok;
+}
+window.buildShareText=buildShareText; window.copyBuildText=copyBuildText;
+
 /* ================= SCENE ================= */
 class Play extends Phaser.Scene{
   constructor(){ super("play"); }
   preload(){
     // v9: sheet art mini pixel (WebP) — hero 4x3, musuh/boss 4 frame, props, tekstur
-    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=19",{frameWidth:208,frameHeight:176}));
+    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=20",{frameWidth:208,frameHeight:176}));
     ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade"]
-      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=19",{frameWidth:208,frameHeight:176}));
-    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=19",{frameWidth:232,frameHeight:200});
+      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=20",{frameWidth:208,frameHeight:176}));
+    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=20",{frameWidth:232,frameHeight:200});
     ["padang","rawa","reruntuhan"].forEach(m=>{
-      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=19",{frameWidth:272,frameHeight:240});
-      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=19");
+      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=20",{frameWidth:272,frameHeight:240});
+      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera"}[m]+".webp?v=20");
     });
-    this.load.spritesheet("props","assets-own/props.webp?v=19",{frameWidth:256,frameHeight:256});
+    this.load.spritesheet("props","assets-own/props.webp?v=20",{frameWidth:256,frameHeight:256});
     // v10: ikon ilustrasi dipakai juga sebagai proyektil/VFX arena
-    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=19",{frameWidth:128,frameHeight:128});
-    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=19",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=20",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=20",{frameWidth:128,frameHeight:128});
     // v10.1: sprite proyektil/VFX asli 4x3 hadap kanan
-    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=19",{frameWidth:192,frameHeight:144});
+    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=20",{frameWidth:192,frameHeight:144});
     this.load.on("loaderror",f=>{ window.__artLoadError=(window.__artLoadError||[]).concat(f.key); });
   }
   makeArtAnims(){
@@ -4746,6 +5014,13 @@ class Play extends Phaser.Scene{
     this.fajar=this.runMode==="fajar";
     if(this.fajar){ this.risks.rapat=false; this.risks.cepat=false; this.risks.slot=false;
       RUN_TIME=600; BOSS_AT=570; }
+    /* v20 tantangan preset run ini (1 aktif). Di Lomba Fajar bonus bintang
+       tantangan mati + efek spawn/XP Gerombolan mati (standar adil);
+       Utama/Tanpa Bekal adalah handicap diri, tetap berlaku. */
+    this.challenge=challengeById(Meta.setup.challenge)?Meta.setup.challenge:null;
+    this._chalCounted=false;
+    this.bengkelToken=false; this.bengkelFromToken=false; this.bengkelReturn=null;
+    this.syncBengkelTokenHud();
     this.nextFajarElite=60; this.wallTier=0; this.nextWallAt=0; this.wallKills=0;
     this.bossSpawnedAt=0; this._healAcc=0;
     this.runFragments=[]; this.compT=2.2; this.compShots=[];
@@ -4771,6 +5046,9 @@ class Play extends Phaser.Scene{
     this.heldCard=null; this.levelPicks=null;
     this.elimUsedThisScreen=false; this.elimArmed=false; this.holdArmed=false;
     this.stats=baseStats({neutral:this.fajar});
+    /* v20 penyesuaian balance (sim): Utama Saja tanpa kompensasi bossTTK
+       reruntuhan ~26 dtk (jebol) -> serangan utama +20% damage */
+    if(this.challenge==="utama") this.stats.dmg*=1.2;
     if(this.risks.nyawa) this.applyOneHp(); // v18 HP=1, heal jadi bintang kecil
     this.upLevels={};
     this.level=1; this.xp=0; this.xpNext=5; this.kills=0; this.time=0;
@@ -4783,7 +5061,7 @@ class Play extends Phaser.Scene{
     /* v19 Bekal dikonsumsi 1 di awal run (stok berkurang), Alat Bantu siap */
     this.runBekal=null; this.bekalXpMul=1; this.runBekalGain=[];
     { const bk=bekalById(Meta.setup.bekal);
-      if(bk&&bekalStock(bk.id)>0&&consumeBekal){
+      if(bk&&bekalStock(bk.id)>0&&consumeBekal&&this.challenge!=="tanpabekal"){
         Meta.bekal[bk.id]=bekalStock(bk.id)-1; saveMeta();
         this.runBekal=bk.id;
         if(bk.id==="sup") this.bekalXpMul=1.15;
@@ -4867,6 +5145,12 @@ class Play extends Phaser.Scene{
     if(this.risks&&this.risks.nyawa) this.stats.hp+=amount;
     else this.stats.hp=Math.min(this.stats.maxHp,this.stats.hp+amount);
   }
+  noteChallengeWin(){ // v20 pencapaian tantangan (sekali per run menang)
+    if(!this.challenge||this._chalCounted) return;
+    this._chalCounted=true;
+    const c=challengeById(this.challenge);
+    Meta.counters[c.counter]=(Meta.counters[c.counter]||0)+1; saveMeta();
+  }
   noteForge(){ // v18: 2 Forge 1 run
     this.runForges=(this.runForges||0)+1;
     if(this.runForges>(Meta.counters.maxForgesRun||0)){
@@ -4879,7 +5163,8 @@ class Play extends Phaser.Scene{
     hideScreens();
     $("hudLayer").style.display="block";
     const prepSub=(this.runBekal?" • "+bekalById(this.runBekal).ic+" "+bekalById(this.runBekal).name.toUpperCase():"")+
-      (this.supportId?" • "+supportById(this.supportId).ic+" "+supportById(this.supportId).short.toUpperCase()+" (Q)":"");
+      (this.supportId?" • "+supportById(this.supportId).ic+" "+supportById(this.supportId).short.toUpperCase()+" (Q)":"")+
+      (this.challenge?" • "+challengeById(this.challenge).ic+" "+challengeById(this.challenge).name.toUpperCase():"");
     this.banner(this.map.name.toUpperCase(),
       (this.fajar?`LOMBA FAJAR • 1.000 KILL SECEPAT MUNGKIN${this.risks.nyawa?" • ♥ NYAWA SATU":""}`
       :`${modeById(this.runMode).name.toUpperCase()} • BERTAHAN ${fmt(RUN_TIME)} • BOSS ${fmt(BOSS_AT)}${this.risks.nyawa?" • ♥ NYAWA SATU":""}`)+prepSub);
@@ -4893,6 +5178,7 @@ class Play extends Phaser.Scene{
     this.wallTier=0; this.wallKills=0; this.nextWallAt=this.time+180; // v18 dinding lunak +3 mnt
     Meta.wins++; Meta.counters.maps[this.map.id]=true;
     if(this.risks&&this.risks.nyawa) Meta.counters.nyawaWins=(Meta.counters.nyawaWins||0)+1; // v18 menang tercatat
+    this.noteChallengeWin(); // v20
     saveMeta();
     this.maybeGrantBekal(1); // v19 boss tumbang = bekal terjamin
     this.banner("∞ TANPA AKHIR","BOSS TUMBANG — BERTAHAN SELAMA MUNGKIN!");
@@ -4949,8 +5235,13 @@ class Play extends Phaser.Scene{
     earned+=nyawaPart;
     const slotPart=(this.risks&&this.risks.slot)?4:0;
     earned+=slotPart;
+    /* v20 bonus bintang tantangan — mati di Lomba Fajar (standar adil) */
+    const chalObj=this.challenge?challengeById(this.challenge):null;
+    const chalPart=(chalObj&&!this.fajar)?Math.round(earned*chalObj.starMul)-earned:0;
+    earned+=chalPart;
     this.starBreakdown={run:runPart,win:winPart,pekat:pekatPart,
-      risiko:rapatPart+nyawaPart+slotPart,nyawa:nyawaPart,total:earned,won};
+      risiko:rapatPart+nyawaPart+slotPart,nyawa:nyawaPart,
+      tantangan:chalPart,total:earned,won};
     this.endlessSec=endlessSec;
     this.newRecords={time:Math.floor(this.time)>Meta.bestTime&&Meta.bestTime>0,
                      kills:this.kills>Meta.bestKills&&Meta.bestKills>0};
@@ -4979,13 +5270,16 @@ class Play extends Phaser.Scene{
         if(this.endlessKills>(prev.kills||0)) rec.kills=this.endlessKills; }
       else { if(Math.floor(this.time)>(prev.time||0)) rec.time=Math.floor(this.time);
         if(this.kills>(prev.kills||0)) rec.kills=this.kills; }
+      if(isNew||(!prev.time&&!prev.sec&&!prev.score&&Object.keys(rec).length)){
+        if(this.challenge) rec.challenge=this.challenge; else delete rec.challenge; }
       Meta.records[this.runMode]=Meta.records[this.runMode]||{};
       if(Object.keys(rec).length) Meta.records[this.runMode][this.map.id]=rec;
       this.newMapRecord=isNew; }
     if(win&&!this.endlessWon){ Meta.wins++; Meta.counters.maps[this.map.id]=true;
       if(this.runMode==="pekat") Meta.counters.hardWins++;
       if(this.fajar) Meta.counters.fajarWins=(Meta.counters.fajarWins||0)+1;
-      if(this.risks&&this.risks.nyawa) Meta.counters.nyawaWins=(Meta.counters.nyawaWins||0)+1; }
+      if(this.risks&&this.risks.nyawa) Meta.counters.nyawaWins=(Meta.counters.nyawaWins||0)+1;
+      this.noteChallengeWin(); } // v20
     if(win&&!this.endlessWon) this.maybeGrantBekal(1); // v19 menang = bekal terjamin
     Meta.counters.maxForgesRun=Math.max(Meta.counters.maxForgesRun||0,this.runForges||0);
     Meta.counters.bestLevel=Math.max(Meta.counters.bestLevel||0,this.level);
@@ -5000,10 +5294,23 @@ class Play extends Phaser.Scene{
     Meta.totalGems=(Meta.totalGems||0)+this.gemsCollected;
     Meta.totalTime=(Meta.totalTime||0)+Math.floor(this.time);
     Meta.lastRunLevels=Object.assign({},this.upLevels); // v12 progres bahan koleksi
+    /* v20 kartu build lengkap tersimpan (Koleksi › Build + Salin Build) */
     Meta.lastBuild={level:this.level,time:Math.floor(this.time),kills:this.kills,gems:this.gemsCollected,
       upgrades:Object.entries(this.upLevels).map(([id,lv])=>{
-        const u=UPGRADES.find(x=>x.id===id); return u?`${u.ic} ${u.name} Lv${lv}`:id; }),
-      evolutions:Object.keys(this.combined||{}).map(id=>combineById(id).name)};
+        const u=UPGRADES.find(x=>x.id===id); return u?`${u.name} Lv${lv}`:id; }),
+      evolutions:Object.keys(this.combined||{}).map(id=>combineById(id).name),
+      hero:heroId,map:this.map.id,mode:this.runMode,challenge:this.challenge,
+      stars:earned,won,
+      actives:UPGRADES.filter(u=>u.kind==="active"&&(this.upLevels[u.id]||0)>0)
+        .map(u=>({id:u.id,lv:this.upLevels[u.id]})),
+      passives:UPGRADES.filter(u=>u.kind==="passive"&&(this.upLevels[u.id]||0)>0)
+        .map(u=>({id:u.id,lv:this.upLevels[u.id]})),
+      combines:Object.keys(this.combined||{}),
+      stamps:[...(this.stamps||[])],
+      companion:this.companionId||null,
+      compLv:this.companionId?compLv(this.companionId):1,
+      bekal:this.runBekal||null,support:this.supportId||null,
+      awakened:!!this.awakened,eclipse:this.eclipseForm||null};
     saveMeta(); checkAchievements(); syncMetaUI(); syncCharacterUI(); this.earnedStars=earned;
     Snd.setMood("padang");
     if(won){ Snd.win(); this.burst(this.player.x,this.player.y,0xffd97a,60);
@@ -5027,6 +5334,7 @@ class Play extends Phaser.Scene{
         (b.won?"Menang":"Bertahan")+" <b>+"+b.win+"</b>"+
         (b.pekat?" · Pekat <b>+"+b.pekat+"</b>":"")+
         (b.risiko?" · Risiko <b>+"+b.risiko+"</b>":"")+
+        (b.tantangan?" · Tantangan <b>+"+b.tantangan+"</b>":"")+
         " = <b>★ +"+b.total+"</b>"; }
     if($("endBond")){ const bi=this.bondAfter;
       $("endBond").innerHTML=
@@ -5060,6 +5368,9 @@ class Play extends Phaser.Scene{
       const riskNames=RISKS.filter(r=>this.risks&&this.risks[r.id]).map(r=>r.name);
       if(riskNames.length) lines.push("⚠ Risiko: "+riskNames.join(", ")+
         ((this.risks&&this.risks.nyawa)?" (HP 1 · heal→★ · ★/skor ×1,5)":""));
+      if(this.challenge){ const c=challengeById(this.challenge);
+        lines.push(c.ic+" Tantangan: "+c.name+" ("+c.desc+
+          (this.fajar?" · bonus ★ mati di Lomba Fajar":"")+")"); }
       if((this.runFragments||[]).length)
         lines.push("◆ Fragmen baru: "+this.runFragments.join(", ")+
           ` (${FRAGMENTS.filter(f=>Meta.fragments[f.id]).length}/12)`);
@@ -5070,15 +5381,11 @@ class Play extends Phaser.Scene{
       el.appendChild(b); };
     mark("stTime",this.newRecords?.time); mark("stKills",this.newRecords?.kills);
     const eb=$("endBuild");
-    if(eb){ const items=[...Object.entries(this.upLevels||{}),
-        ...Object.keys(this.combined||{}).map(id=>[id,1])];
-      const extra=[...(this.stamps||[]).map(id=>
-          `<span class="buildSlot filled stampSlot" title="${stampById(id).name}">${stampIcon(id)}</span>`),
-        ...(this.awakened?[`<span class="buildSlot filled" title="Terbangun: ${AWAKENED[this.stats.kit].name}">${artIcon(this.stats.kit)}<small>✦</small></span>`]:[]),
-        ...(this.eclipseForm?[`<span class="buildSlot filled" title="Bentuk Gerhana: ${ECLIPSE_FORMS[this.eclipseForm].name}">${artIcon(this.eclipseForm)}<small>☾</small></span>`]:[])];
-      eb.innerHTML=(items.length||extra.length)?items.map(([id,lv])=>
-        `<span class="buildSlot filled" title="${id}">${artIcon(id)}<small>${lv}</small></span>`).join("")+extra.join("")
-        :'<span class="buildSlot"></span>'; }
+    if(eb) eb.innerHTML=buildIconsHTML(Meta.lastBuild)||'<span class="buildSlot"></span>';
+    const copyBtn=$("copyBuildBtn"), fb=$("buildTextFallback");
+    if(fb){ fb.style.display="none"; fb.value=""; }
+    if(copyBtn){ copyBtn.textContent="⧉ Salin Build";
+      copyBtn.onclick=()=>copyBuildText(buildShareText(Meta.lastBuild),copyBtn,fb); }
     if(win&&!this.endless&&!this.fajar) setTimeout(()=>this.openRewardChest(),850);
     else setTimeout(()=>{ showOnlyScreen("endscreen"); },900);
   }
@@ -6316,6 +6623,7 @@ class Play extends Phaser.Scene{
     if(this.bekalXpMul&&this.bekalXpMul!==1) v=Math.ceil(v*this.bekalXpMul); // v19 Sup Bintang
     if(this.runMode==="pekat") v=Math.ceil(v*1.15);
     if(this.risks&&this.risks.cepat) v=Math.ceil(v*1.2); // v15 XP +20%
+    if(this.challenge==="gerombolan"&&!this.fajar) v=Math.ceil(v*1.2); // v20 XP +20%
     this.xp+=v; this.xpGainedTotal=(this.xpGainedTotal||0)+v; this.gemStreak++;
     Snd.gem(this.gemStreak);
     if(this.step===2 && this.level===1)
@@ -6781,14 +7089,48 @@ class Play extends Phaser.Scene{
     (this.bengkelFx||[]).forEach(o=>o.destroy());
     this.bengkel=null; this.bengkelFx=null;
   }
-  openBengkel(){
-    if(!this.bengkel) return;
-    if(!this.bengkel.counted){ this.bengkel.counted=true;
+  /* v20 Bengkel timing: "Simpan" menunda Bengkel jadi token HUD (maks 1),
+     dibuka kapan saja dari HUD/pause, tidak hilang saat level-up. */
+  syncBengkelTokenHud(){
+    const b=$("bengkelTokenBtn");
+    if(b) b.style.display=this.bengkelToken?"flex":"none";
+    const pb=$("pauseBengkelBtn");
+    if(pb) pb.style.display=this.bengkelToken?"":"none";
+  }
+  saveBengkelToken(){
+    if(this.mode!=="bengkel"||this.bengkelFromToken||this.bengkelToken) return false;
+    this.bengkelToken=true;
+    this.removeBengkel();
+    hideScreens(); this.mode="playing"; this.syncHud(); this.syncBengkelTokenHud();
+    this.toast("⚓ <b>Bengkel tersimpan</b> — ketuk token ⚒ kapan saja");
+    Snd.level();
+    return true;
+  }
+  openBengkelToken(fromPause=false){
+    if(!this.bengkelToken) return false;
+    if(this.mode!=="playing"&&this.mode!=="paused") return false;
+    this.bengkelReturn=fromPause?"pause":null;
+    this.openBengkel(true);
+    return true;
+  }
+  openBengkel(fromToken=false){
+    if(!fromToken&&!this.bengkel) return;
+    if(fromToken&&!this.bengkelToken) return;
+    this.bengkelFromToken=!!fromToken;
+    if(!fromToken&&this.bengkel&&!this.bengkel.counted){ this.bengkel.counted=true;
       Meta.counters.bengkel++; saveMeta(); checkAchievements(); }
     this.mode="bengkel"; this.hideShrinePointer();
+    const saveBtn=$("bengkelSaveBtn");
+    if(saveBtn){ saveBtn.disabled=!!fromToken||!!this.bengkelToken;
+      saveBtn.textContent=fromToken?"⚓ Tersimpan":this.bengkelToken?"⚓ Token Penuh":"⚓ Simpan";
+      saveBtn.title=fromToken?"Bengkel dari token":this.bengkelToken?
+        "Sudah ada 1 token Bengkel (maks 1)":"Tunda Bengkel jadi token HUD, buka kapan saja"; }
     $("bengkelStars").textContent="★ "+this.runStars;
     const upBox=$("bengkelUp"); upBox.innerHTML="";
     let ups=UPGRADES.filter(u=>(this.upLevels[u.id]||0)>0&&(this.upLevels[u.id]||0)<u.max);
+    /* v20 Utama Saja: Bengkel tidak menyelundupkan aktif non-khas */
+    if(this.challenge==="utama")
+      ups=ups.filter(u=>u.kind!=="active"||u.id===SIGNATURE_SKILL[this.stats.kit]);
     if(!ups.length) ups=this.levelPool().slice(0,6);
     ups.forEach(u=>{
       const d=displayFor(u,this.stats.kit), cur=this.upLevels[u.id]||0;
@@ -6819,8 +7161,17 @@ class Play extends Phaser.Scene{
     showOnlyScreen("bengkel"); Snd.level();
   }
   closeBengkel(consume){
-    if(consume) this.removeBengkel();
-    else if(this.bengkel) this.bengkel.coolUntil=this.time+2.5;
+    if(consume){
+      if(this.bengkelFromToken) this.bengkelToken=false; // token terpakai
+      else this.removeBengkel();
+    }else if(!this.bengkelFromToken&&this.bengkel)
+      this.bengkel.coolUntil=this.time+2.5;
+    /* dari token + Tinggalkan/X: token tetap disimpan */
+    const backPause=this.bengkelReturn==="pause"&&!consume;
+    this.bengkelFromToken=false; this.bengkelReturn=null;
+    this.syncBengkelTokenHud();
+    if(backPause){ this.mode="paused"; this.syncPauseBuild();
+      showOnlyScreen("pause"); return; }
     hideScreens(); this.mode="playing"; this.syncHud();
   }
   bengkelUpgrade(u){
@@ -6877,10 +7228,16 @@ class Play extends Phaser.Scene{
         const plv=this.upLevels[partnerId]||0;
         return {c,partner,plv,score:plv/partner.max};
       }).sort((x,y)=>y.score-x.score);
-      const top=scored[0];
+      /* v20: resep terpin diprioritaskan di tag agar koheren dgn penanda */
+      const pinRecipe=scored.find(x=>x.c.id===Meta.forgePin);
+      const top=pinRecipe||scored[0];
       const ready=top.plv>=top.partner.max&&cur+1>=u.max;
       const more=scored.length>1?` · +${scored.length-1} resep`:"";
-      return `<span class="chainTag${ready?" ready":""}">⛓ ${displayFor(top.partner,hero).name} Lv ${top.plv}/${top.partner.max} → ${top.c.name}${ready?" · SIAP FORGE":""}${more}</span>`;
+      /* v20 penanda Forge kecil + ikon hasil: bahan resep terpin, atau
+         pasangan bahan sudah dimiliki */
+      const markRecipe=pinRecipe||(top.plv>0?top:null);
+      const mark=markRecipe?`<span class="forgeMark${pinRecipe?" pin":""}" data-forge-mark="${markRecipe.c.id}">${artIcon(markRecipe.c.id)}${pinRecipe?"📌 Forge":"Forge"}</span>`:"";
+      return mark+`<span class="chainTag${ready?" ready":""}">⛓ ${displayFor(top.partner,hero).name} Lv ${top.plv}/${top.partner.max} → ${top.c.name}${ready?" · SIAP FORGE":""}${more}</span>`;
     }
     if(!this.eclipseForm){
       const cid=Object.keys(this.combined||{}).find(id=>ECLIPSE_FORMS[id]&&ECLIPSE_FORMS[id].passive===u.id);
@@ -6910,15 +7267,31 @@ class Play extends Phaser.Scene{
         const name=c?c.name:displayFor(upgradeById(id),s.kit).name;
         return item(artIcon(id),name+" · "+v.map(e=>enchantById(e).name).join(" + "),""); });
     const sec=(head,items,empty)=>`<div class="pbHead">${head}</div><div class="pbItems">${items.length?items.join(""):`<span class="pbItem">${empty}</span>`}</div>`;
+    /* v20 Rencana Forge di pause: progres resep terpin + daftar resep
+       ringkas (ikon pasangan -> hasil) yang bisa di-pin dari sini */
+    const pin=pinnedCombine();
+    const lvOf=id=>Math.min(this.upLevels[id]||0,upgradeById(id).max);
+    const pinLine=pin?`<div class="pbRow">📌 <b>${pin.name}</b>: ${displayFor(upgradeById(pin.a),s.kit).name} Lv ${lvOf(pin.a)}/${upgradeById(pin.a).max} + ${displayFor(upgradeById(pin.b),s.kit).name} Lv ${lvOf(pin.b)}/${upgradeById(pin.b).max}${this.combined[pin.id]?" · ✓ sudah ditempa":(lvOf(pin.a)>=upgradeById(pin.a).max&&lvOf(pin.b)>=upgradeById(pin.b).max?" · SIAP FORGE":"")}</div>`
+      :`<div class="pbRow">📌 Belum ada resep terpin — pin 1 target di bawah / Koleksi</div>`;
+    const recipeList=COMBINES.filter(c=>combineAllowed(c,s.kit)).map(c=>{
+      const isPin=Meta.forgePin===c.id;
+      return `<span class="pbRecipe${isPin?" pinned":""}" title="${c.name}: ${displayFor(upgradeById(c.a),s.kit).name} + ${displayFor(upgradeById(c.b),s.kit).name}">${artIcon(c.a)}+${artIcon(c.b)}→${artIcon(c.id)}<button type="button" class="pinBtn${isPin?" on":""}" data-pause-pin="${c.id}" aria-pressed="${isPin}">${isPin?"📌":"Pin"}</button></span>`;
+    }).join("");
+    const forgePlanHead=`<div class="pbHead">⚒ RENCANA FORGE</div>`+pinLine;
+    const forgePlanList=`<div class="pbHead">RESEP FORGE · PIN TARGET</div>`+
+      `<div class="pbItems">${recipeList}</div>`;
     el.innerHTML=
-      ((currentCompanion()||this.runBekal||this.supportId||RISKS.some(r=>this.risks&&this.risks[r.id]))
-        ?`<div class="pbRow" style="margin-bottom:2px">${currentCompanion()?currentCompanion().ic+" <b>"+currentCompanion().name+" Lv"+compLv(currentCompanion().id)+"</b> ("+compDesc(currentCompanion())+")":""}`+
-         `${this.runBekal?" · "+bekalById(this.runBekal).ic+" <b>"+bekalById(this.runBekal).name+"</b> ("+bekalById(this.runBekal).desc+")":""}`+
-         `${this.supportId?" · "+supportById(this.supportId).ic+" <b>"+supportById(this.supportId).name+"</b> (Q · CD "+supportById(this.supportId).cd+" dtk)":""}`+
+      ((currentCompanion()||this.runBekal||this.supportId||this.challenge||RISKS.some(r=>this.risks&&this.risks[r.id]))
+        ?`<div class="pbRow" style="margin-bottom:2px">${currentCompanion()?currentCompanion().ic+" <b>"+currentCompanion().name+" Lv"+compLv(currentCompanion().id)+"</b>":""}`+
+         `${this.runBekal?" · "+bekalById(this.runBekal).ic+" <b>"+bekalById(this.runBekal).name+"</b>":""}`+
+         `${this.supportId?" · "+supportById(this.supportId).ic+" <b>"+supportById(this.supportId).name+"</b> (Q)":""}`+
+         `${this.challenge?" · "+challengeById(this.challenge).ic+" <b>"+challengeById(this.challenge).name+"</b>"+(this.fajar?" (bonus ★ mati)":""):""}`+
          `${RISKS.filter(r=>this.risks&&this.risks[r.id]).map(r=>" · ⚠ "+r.name).join("")}</div>`:"")+
+      forgePlanHead+
       sec("AKTIF "+actives.length+"/5",actives,"—")+
       sec("PASIF "+passives.length+"/"+this.passiveCap(),passives,"Belum ada pasif")+
       sec("SEGEL LENTERA "+stamps.length+"/"+(this.stampCap||3),stamps,"Jatuh dari elite")+
+      forgePlanList+
       (ench.length?sec("ENCHANT",ench,""):"")+
       `<div class="pbHead">STAT</div><div class="pbStats">`+
       `<span>♥ <b>${Math.ceil(Math.max(0,s.hp))}/${s.maxHp}</b></span>`+
@@ -6937,6 +7310,10 @@ class Play extends Phaser.Scene{
       ((this.risks&&this.risks.nyawa)?`<div class="pbRow">♥ <b>Nyawa Satu</b>: HP 1 · heal jadi ★ kecil (15 heal = ★+1) · bintang/skor ×1,5</div>`:"")+
       (poolBanCount()?`<div class="pbRow">⊘ Pool: ${Object.keys(Meta.poolBan).map(id=>displayFor(upgradeById(id),s.kit).name).join(", ")} nonaktif</div>`:"")+
       `<div class="pbRow">◆ Perisai Gerhana: DPS ke boss di atas cap diredam (kelebihan ×0,15) · racun &amp; Resonansi menembus sebagian</div>`;
+    el.querySelectorAll("[data-pause-pin]").forEach(b=>{
+      b.onclick=()=>{ const now=toggleForgePin(b.dataset.pausePin);
+        Snd.gem(now?5:2); this.syncPauseBuild(); }; });
+    this.syncBengkelTokenHud();
   }
 
   levelPool(){
@@ -6946,6 +7323,9 @@ class Play extends Phaser.Scene{
       if(!poolSkillUnlocked(u)) return false; // v18 skill pool dari pencapaian
       if(!heroAllowed(u,this.stats.kit)) return false;
       if(isPoolBanned(u.id)&&u.id!==SIGNATURE_SKILL[this.stats.kit]) return false; // v17 customize pool
+      /* v20 Senjata Utama Saja: aktif selain skill khas hero mati */
+      if(this.challenge==="utama"&&u.kind==="active"&&
+         u.id!==SIGNATURE_SKILL[this.stats.kit]) return false;
       if(this.eliminated&&this.eliminated.has(u.id)) return false;
       if((this.upLevels[u.id]||0)>=u.max) return false;
       const owned=(this.upLevels[u.id]||0)>0;
@@ -7199,6 +7579,7 @@ class Play extends Phaser.Scene{
       const carried=[...(this.enchants[c.a]||[]),...(this.enchants[c.b]||[])];
       b.innerHTML=`<div class="ic">${artIcon(c.id)}</div><h3>${c.name}</h3>
         <p>${displayFor(upgradeById(c.a),this.stats.kit).name} maks + ${displayFor(upgradeById(c.b),this.stats.kit).name} maks</p><p>${c.desc}</p>
+        ${Meta.forgePin===c.id?`<span class="forgeMark pin">${artIcon(c.id)}📌 Rencana Forge</span>`:""}
         ${carried.length?`<span class="chainTag ready">✦ Enchant terbawa: ${carried.map(e=>enchantById(e).name).join(" + ")}</span>`:""}
         ${f?`<span class="chainTag eclipseTag">☾ Lalu ${f.name}: ${displayFor(pas,this.stats.kit).name} maks (${this.upLevels[f.passive]||0}/${pas.max})</span>`:""}`;
       b.onclick=()=>this.chooseCombine(c);
@@ -7737,7 +8118,8 @@ class Play extends Phaser.Scene{
     const interval=this.fajar?clamp(.85-this.time*.0018,.28,.85)
       :this.endless?clamp(.55-endlessMins*.06,.2,.55)
       :clamp(1.2-this.time*0.0028,0.34,1.2)/((this.map&&this.map.spawn)||1)
-       *(this.runMode==="pekat"?.85:1)*((this.risks&&this.risks.rapat)?.78:1);
+       *(this.runMode==="pekat"?.85:1)*((this.risks&&this.risks.rapat)?.78:1)
+       *(this.challenge==="gerombolan"?1/1.35:1); // v20 spawn +35% (cap 64 tetap)
     if((this.spawnT<=0 && (!this.bossSpawned||this.endless) && this.enemies.length<64) || (this.spawnT<=0 && this.boss && this.enemies.length<30)){
       this.spawnT=interval;
       const batch=this.fajar?Math.min(6,2+Math.floor(this.time/45))
@@ -8428,7 +8810,7 @@ class Play extends Phaser.Scene{
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
     ok("v16 chip + seamless tanpa border-image + aset sendiri",
-      document.querySelector(".versionchip").textContent==="v19"&&
+      document.querySelector(".versionchip").textContent==="v20"&&
       this.textures.exists("proj-vfx")&&
       !getComputedStyle(document.querySelector(".card")).borderImageSource.includes("ui-panel")&&
       !getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn")&&
@@ -8572,7 +8954,7 @@ class Play extends Phaser.Scene{
       syncCollection("combine"); const c=$("collGrid").children.length;
       syncCollection("character"); const ch=$("collGrid").children.length;
       hideScreens(); showOnlyScreen("menu");
-      return a>=6&&c===COMBINES.length&&ch===6; })());
+      return a>=6&&c===COMBINES.length+1&&ch===6; /* v20 +head Rencana Forge */ })());
     ok("special tiga fase semua karakter",(()=>{ let allOk=true;
       for(const cid of Object.keys(CHAR_KITS)){
         Meta.equipped.character=cid; this.startGame();
@@ -8978,7 +9360,7 @@ class Play extends Phaser.Scene{
       this.endGame(false);
       const shown=$("stTime").textContent==="2:05"&&$("stKills").textContent==="77"&&
         $("stLevel").textContent==="9"&&$("stStars").textContent.includes("★")&&
-        $("endBuild").children.length===2&&
+        $("endBuild").querySelectorAll(".buildSlot").length===3&& /* v20 hero+aktif+pasif */
         document.querySelectorAll("#endStats .newRec").length===2&&
         $("againBtn").textContent.includes("Main Lagi");
       this.startGame();
@@ -9102,7 +9484,7 @@ class Play extends Phaser.Scene{
       this.upLevels={orbit:5,nova:4,hp:2};
       Meta.lastRunLevels={orbit:5,nova:4,hp:2}; saveMeta();
       syncCollection("combine");
-      const coll=$("collGrid").textContent.includes("Bahan:")&&
+      const coll=$("collGrid").textContent.includes("Rencana Forge")&&
         $("collGrid").textContent.includes("Lv 5/5")&&
         $("collGrid").textContent.includes("Bentuk")===false&&
         $("collGrid").textContent.includes("Cincin Matahari Padam");
@@ -9392,7 +9774,7 @@ class Play extends Phaser.Scene{
       const okRes=t.includes("Pendamping: Kunang Penyembuh")&&
         t.includes("Risiko: Ombak Rapat, Saku Sempit")&&
         t.includes("Fragmen baru: Kaca Fajar");
-      const chip=document.querySelector(".versionchip").textContent==="v19";
+      const chip=document.querySelector(".versionchip").textContent==="v20";
       Meta.companions=snap.comp; Meta.setup.companion=snap.sel;
       Meta.setup.risks=snap.risks; Meta.fragments=snap.frag;
       saveMeta(); syncMapUI(); this.startGame();
@@ -9411,7 +9793,7 @@ class Play extends Phaser.Scene{
         fragments:{"frag-padang-1":true,"frag-x":true},
         bond:{penjaga:999999,hantu:5}});
       const attrTotal=Object.values(m.setup.attrs).reduce((a,b)=>a+b,0);
-      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===19&&
+      return m.stars===0&&m.wins===3&&m.pity===9&&m.saveVersion===20&&
         m.perks.hp===8&&m.perks.dmg===0&&!("zzz" in m.perks)&&
         m.collection.ksatria===true&&!("pedang" in m.collection)&&!("hantu" in m.collection)&&
         m.equipped.character==="penjaga"&&m.equipped.weapon==="lentera"&&
@@ -9437,7 +9819,7 @@ class Play extends Phaser.Scene{
       return !fixed&&m.stars===40&&m.wins===2&&m.totalKills===640&&
         m.equipped.character==="tabib"&&m.perks.hp===1&&m.perks.dmg===1&&
         m.setup.attrs.vit===2&&Object.keys(m.fragments).length===0&&
-        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===19;
+        m.setup.risks.rapat===false&&m.setup.companion==="none"&&m.saveVersion===20;
     })());
     ok("v16 crit overflow jadi damage",(()=>{
       const mulOk=Math.abs(critOverflowMul(0.8)-1)<1e-9&&
@@ -9503,7 +9885,7 @@ class Play extends Phaser.Scene{
       return sumOk&&bdOk&&bondOk&&statOk&&nearOk;
     })());
     ok("v16 UI label X banner pause results tujuan pencapaian",(()=>{
-      const chip=document.querySelector(".versionchip").textContent==="v19";
+      const chip=document.querySelector(".versionchip").textContent==="v20";
       const resume=$("resumeBtn")&&$("resumeBtn").textContent.includes("Lanjut");
       const retry=$("retryBtn")&&$("retryBtn").textContent.includes("Ulang Setup Sama");
       const shop=$("endShopBtn")&&$("endShopBtn").textContent.includes("Toko");
@@ -9790,7 +10172,7 @@ class Play extends Phaser.Scene{
       Meta.counters=snap.counters; Meta.seenSkills=snap.seen;
       saveMeta(); this.startGame();
       return lockedPool&&retro&&poolOk&&bossOk&&forgeOk&&sabitOk&&
-        ACHIEVEMENTS.length===26;
+        ACHIEVEMENTS.length===29; /* v20 +3 tantangan */
     })());
     ok("v18 sanitize records counters mode fajar terkunci",(()=>{
       const clean=sanitizeMeta({stars:10,wins:0,bestTime:300,bestKills:210,
@@ -9801,7 +10183,7 @@ class Play extends Phaser.Scene{
         counters:{fajarWins:2,nyawaWins:1,bossFast:3,maxForgesRun:2,endlessBest:200},
         records:{fajar:{padang:{time:321.44,zzz:9},mars:{time:1}},
           endless:{rawa:{sec:200,score:750,kills:40}},aneh:{padang:{time:1}}}});
-      return clean.saveVersion===19&&clean.setup.mode==="normal"&&
+      return clean.saveVersion===20&&clean.setup.mode==="normal"&&
         clean.setup.risks.nyawa===true&&clean.setup.risks.rapat===false&&
         clean.counters.fajarWins===2&&clean.counters.maxForgesRun===2&&
         clean.records.fajar.padang.time===321.4&&!clean.records.fajar.mars&&
@@ -9951,13 +10333,197 @@ class Play extends Phaser.Scene{
         setup:{skill:"orbit",map:"padang",mode:"normal",companion:"none",
           bekal:"sup",support:"perisai",attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}},
         perks:{hp:99,dmg:8}});
-      const sanOk=clean.saveVersion===19&&clean.bekal.sup===3&&clean.bekal.roti===2&&
+      const sanOk=clean.saveVersion===20&&clean.bekal.sup===3&&clean.bekal.roti===2&&
         !("aneh" in clean.bekal)&&clean.compLv.kunang===3&&clean.compLv.magnet===2&&
         !("naga" in clean.compLv)&&clean.garden.length===4&&
         clean.garden[0].at<=Date.now()&&clean.garden[2]===null&&
         clean.setup.bekal==="sup"&&clean.setup.support==="none"&&
         clean.perks.hp===8&&clean.perks.dmg===8;
       return caps&&refundOk&&sanOk;
+    })());
+
+    ok("v20 rencana forge pin penanda kartu pause koleksi modal",(()=>{
+      const snap={pin:Meta.forgePin,chal:Meta.setup.challenge};
+      Meta.setup.challenge="none"; saveMeta();
+      this.startGame(); this.xpNext=999999;
+      const pinOk=toggleForgePin("cincin-gerhana")===true&&
+        Meta.forgePin==="cincin-gerhana"&&pinnedCombine().name==="Cincin Gerhana";
+      openCollection(); syncCollection("combine");
+      const collOk=document.querySelectorAll("#collGrid [data-recipe]").length===COMBINES.length&&
+        document.querySelector('[data-pin-recipe="cincin-gerhana"]').textContent.includes("Terpin")&&
+        $("collGrid").textContent.includes("Rencana Forge");
+      document.querySelector('[data-pin-recipe="nova-petir"]').click();
+      const switchOk=Meta.forgePin==="nova-petir";
+      document.querySelector('[data-pin-recipe="nova-petir"]').click();
+      const unpinOk=Meta.forgePin===null;
+      toggleForgePin("cincin-gerhana");
+      /* penanda: bahan terpin + pasangan dimiliki */
+      this.upLevels={orbit:2,frost:2};
+      this.levelPicks=[upgradeById("orbit"),upgradeById("chain"),upgradeById("dmg")];
+      this.mode="levelup"; this.renderLevelChoices();
+      const markPin=!!document.querySelector('[data-forge-mark="cincin-gerhana"]')&&
+        document.querySelector('[data-forge-mark="cincin-gerhana"]').textContent.includes("Forge");
+      const markPartner=!!document.querySelector('[data-forge-mark="badai-aurora"]');
+      hideScreens(); this.mode="playing";
+      this.upLevels={orbit:5,nova:3};
+      this.syncPauseBuild();
+      const pauseOk=$("pauseBuild").textContent.includes("RENCANA FORGE")&&
+        $("pauseBuild").textContent.includes("Cincin Gerhana")&&
+        $("pauseBuild").textContent.includes("Lv 5/5")&&
+        $("pauseBuild").textContent.includes("Lv 3/4")&&
+        document.querySelectorAll("#pauseBuild [data-pause-pin]").length>=6;
+      this.upLevels={orbit:5,nova:4}; this.combined={};
+      this.openForge();
+      const modalOk=this.mode==="forge"&&
+        $("forgeChoices").textContent.includes("Rencana Forge")&&
+        $("forgeChoices").children.length>=2; /* pilihan manual, tidak auto */
+      this.closeForge();
+      Meta.forgePin=snap.pin; Meta.setup.challenge=snap.chal; saveMeta();
+      this.startGame();
+      return pinOk&&collOk&&switchOk&&unpinOk&&markPin&&markPartner&&pauseOk&&modalOk;
+    })());
+    ok("v20 bengkel simpan token hud pause levelup maks1",(()=>{
+      const snap={chal:Meta.setup.challenge};
+      Meta.setup.challenge="none"; saveMeta();
+      this.startGame(); this.xpNext=999999; this.upLevels={dmg:1};
+      this.spawnBengkel(); this.openBengkel();
+      const openOk=this.mode==="bengkel"&&!$("bengkelSaveBtn").disabled;
+      const saved=this.saveBengkelToken()===true&&this.bengkelToken===true&&
+        !this.bengkel&&this.mode==="playing"&&
+        $("bengkelTokenBtn").style.display==="flex";
+      /* tidak hilang saat level-up */
+      this.levelUp(); this.levelReadyAt=0;
+      this.chooseUpgrade(this.levelPicks[0]);
+      const surviveOk=this.bengkelToken===true&&
+        $("bengkelTokenBtn").style.display==="flex";
+      const reopenOk=this.openBengkelToken(false)===true&&this.mode==="bengkel"&&
+        $("bengkelSaveBtn").disabled;
+      const usedOk=this.bengkelUpgrade(upgradeById("dmg"))===true&&
+        this.bengkelToken===false&&$("bengkelTokenBtn").style.display==="none";
+      /* jalur pause: simpan lagi, buka dari pause, tinggalkan -> kembali pause */
+      this.spawnBengkel(); this.openBengkel(); this.saveBengkelToken();
+      this.pauseGame();
+      const pauseBtnOk=$("pauseBengkelBtn").style.display!=="none";
+      const fromPause=this.openBengkelToken(true)===true&&this.mode==="bengkel";
+      this.closeBengkel(false);
+      const backOk=this.mode==="paused"&&this.bengkelToken===true;
+      this.resumeGame();
+      this.openBengkelToken(false); this.runStars=10;
+      const enhanceOk=this.bengkelEnhance()===true&&this.bengkelToken===false;
+      Meta.setup.challenge=snap.chal; saveMeta(); this.startGame();
+      return openOk&&saved&&surviveOk&&reopenOk&&usedOk&&pauseBtnOk&&
+        fromPause&&backOk&&enhanceOk;
+    })());
+    ok("v20 kartu build results salin koleksi build terakhir",(()=>{
+      const snap={chal:Meta.setup.challenge,comp:{...Meta.companions},
+        last:Meta.lastBuild,stars:Meta.stars,wins:Meta.wins};
+      Meta.setup.challenge="gerombolan"; Meta.companions.kunang=true; saveMeta();
+      this.startGame(); this.xpNext=999999;
+      this.upLevels={orbit:3,nova:2,dmg:4,crit:2};
+      this.combined={"cincin-gerhana":true}; this.stamps=["bara","mata"];
+      this.companionId="kunang"; this.runBekal="sup"; this.supportId="perisai";
+      this.time=300; this.kills=500; this.level=20; this.runStars=10;
+      this.endGame(true);
+      const lb=Meta.lastBuild;
+      const dataOk=lb.hero===this.stats.kit&&lb.challenge==="gerombolan"&&
+        lb.actives.length===2&&lb.passives.length===2&&
+        lb.combines.includes("cincin-gerhana")&&lb.stamps.length===2&&
+        lb.companion==="kunang"&&lb.bekal==="sup"&&lb.won===true&&lb.stars>0;
+      const iconsOk=$("endBuild").querySelectorAll(".buildSlot").length>=8&&
+        $("endBuild").textContent.includes("Kunang")&&
+        $("endBuild").textContent.includes("Sup Bintang");
+      const txt=buildShareText(lb);
+      const textOk=txt.includes("Lentera Bintang")&&txt.includes("Aktif:")&&
+        txt.includes("Pasif:")&&txt.includes("Forge: Cincin Gerhana")&&
+        txt.includes("Segel:")&&txt.includes("Pendamping:")&&
+        txt.includes("Bekal: Sup Bintang")&&txt.includes("Gerombolan Fajar");
+      copyBuildText(txt,$("copyBuildBtn"),$("buildTextFallback"));
+      const copyOk=window.__lastBuildText===txt&&!!$("copyBuildBtn");
+      openCollection(); syncCollection("build");
+      const collOk=$("collGrid").textContent.includes("Build Terakhir")&&
+        $("collGrid").textContent.includes("Cincin Gerhana")&&
+        !!$("copyLastBuildBtn");
+      Meta.setup.challenge=snap.chal; Meta.companions=snap.comp;
+      Meta.lastBuild=snap.last; Meta.stars=snap.stars; Meta.wins=snap.wins;
+      saveMeta(); this.startGame();
+      return dataOk&&iconsOk&&textOk&&copyOk&&collOk;
+    })());
+    ok("v20 tantangan preset utama tanpabekal gerombolan fajar adil",(()=>{
+      const snap={chal:Meta.setup.challenge,mode:Meta.setup.mode,
+        bekal:Meta.setup.bekal,stock:{...Meta.bekal},wins:Meta.wins,
+        risks:{...Meta.setup.risks},cu:Meta.counters.chalUtama||0};
+      Meta.setup.risks={rapat:false,cepat:false,slot:false,nyawa:false};
+      Meta.setup.mode="normal"; Meta.setup.challenge="utama"; saveMeta(); syncMapUI();
+      const chipsOk=document.querySelectorAll("#chalRow .chalChip").length===4&&
+        document.querySelector('[data-challenge="utama"]').classList.contains("sel")&&
+        $("selectedMapLabel").textContent.includes("Senjata Utama Saja");
+      this.startGame(); this.xpNext=999999;
+      const sig=SIGNATURE_SKILL[this.stats.kit];
+      const poolOk=this.challenge==="utama"&&
+        this.levelPool().filter(u=>u.kind==="active").every(u=>u.id===sig)&&
+        this.levelPool().some(u=>u.kind==="passive");
+      this.upLevels={orbit:2,dmg:1}; this.spawnBengkel(); this.openBengkel();
+      const bengkelOk=[...document.querySelectorAll("#bengkelUp [data-upgrade-id]")]
+        .every(b=>b.dataset.upgradeId!=="orbit");
+      this.closeBengkel(false); this.removeBengkel();
+      this.time=300; this.endGame(true);
+      const winOk=(Meta.counters.chalUtama||0)===snap.cu+1&&
+        this.starBreakdown.tantangan>0&&
+        $("endExtra").textContent.includes("Tantangan: Senjata Utama Saja")&&
+        ACHIEVEMENTS.length===29;
+      /* Tanpa Bekal: stok tidak terkonsumsi */
+      Meta.bekal={sup:2,roti:0,teh:0}; Meta.setup.bekal="sup";
+      Meta.setup.challenge="tanpabekal"; saveMeta(); syncMapUI();
+      const prepOff=document.querySelector('[data-bekal="sup"]').classList.contains("off");
+      this.startGame();
+      const bekalOk=this.runBekal===null&&Meta.bekal.sup===2&&prepOff;
+      /* Gerombolan: XP +20% */
+      Meta.setup.challenge="gerombolan"; Meta.setup.bekal="none"; saveMeta();
+      this.startGame(); this.xpNext=999999; this.xp=0; this.gainXp(10);
+      const xpOk=this.xp===12;
+      /* Lomba Fajar: spawn/XP standar + bonus bintang mati */
+      Meta.wins=Math.max(Meta.wins,1); Meta.setup.mode="fajar"; saveMeta();
+      this.startGame(); this.xpNext=999999; this.xp=0; this.gainXp(10);
+      const fajarXpOk=this.fajar&&this.xp===10;
+      this.time=200; this.kills=1000; this.runStars=10; this.endGame(true);
+      const fajarStarOk=this.starBreakdown.tantangan===0;
+      Meta.setup.challenge=snap.chal; Meta.setup.mode=snap.mode;
+      Meta.setup.bekal=snap.bekal; Meta.bekal=snap.stock; Meta.wins=snap.wins;
+      Meta.setup.risks=snap.risks; Meta.counters.chalUtama=snap.cu;
+      saveMeta(); syncMapUI(); this.startGame();
+      return chipsOk&&poolOk&&bengkelOk&&winOk&&bekalOk&&xpOk&&fajarXpOk&&fajarStarOk;
+    })());
+    ok("v20 sanitize pin tantangan build rekor migrasi v19",(()=>{
+      const clean=sanitizeMeta({stars:77,wins:2,saveVersion:19,
+        forgePin:"cincin-gerhana",
+        setup:{skill:"orbit",map:"padang",mode:"normal",challenge:"utama",
+          attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}},
+        counters:{chalUtama:1,chalBekal:2,chalGerombolan:3,maps:{}},
+        records:{normal:{padang:{time:300,kills:400,challenge:"gerombolan"}}},
+        lastBuild:{level:20,time:300,kills:500,gems:400,hero:"penjaga",
+          map:"padang",mode:"normal",challenge:"utama",stars:30,won:true,
+          actives:[{id:"orbit",lv:9},{id:"dmg",lv:2},{id:"aneh",lv:1}],
+          passives:[{id:"dmg",lv:4}],combines:["cincin-gerhana","aneh"],
+          stamps:["bara","aneh"],companion:"kunang",compLv:9,bekal:"sup",
+          support:"perisai",upgrades:[],evolutions:[]}});
+      const okClean=clean.saveVersion===20&&clean.stars===77&&
+        clean.forgePin==="cincin-gerhana"&&clean.setup.challenge==="utama"&&
+        clean.counters.chalUtama===1&&clean.counters.chalGerombolan===3&&
+        clean.records.normal.padang.challenge==="gerombolan"&&
+        clean.lastBuild.actives.length===1&&clean.lastBuild.actives[0].lv===5&&
+        clean.lastBuild.combines.length===1&&clean.lastBuild.stamps.length===1&&
+        clean.lastBuild.compLv===3&&clean.lastBuild.challenge==="utama";
+      const dirty=sanitizeMeta({forgePin:"aneh",
+        setup:{challenge:"aneh",attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}},
+        records:{normal:{padang:{time:10,challenge:"aneh"}}}});
+      const okDirty=dirty.forgePin===null&&dirty.setup.challenge==="none"&&
+        !dirty.records.normal.padang.challenge;
+      const mig=sanitizeMeta({stars:50,wins:1,saveVersion:19,
+        setup:{skill:"orbit",map:"rawa",mode:"pekat",
+          attrs:{vit:2,pow:1,agi:1,mag:1},risks:{}}});
+      const okMig=mig.stars===50&&mig.forgePin===null&&
+        mig.setup.challenge==="none"&&mig.setup.map==="rawa";
+      return okClean&&okDirty&&okMig;
     })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
@@ -10001,6 +10567,11 @@ $("rerollBtn").addEventListener("click",()=>{ if(window.LB) window.LB.rerollLeve
 $("stampSellBtn").addEventListener("click",()=>{ if(window.LB) window.LB.sellStamp(); });
 $("stampLeaveBtn").addEventListener("click",()=>{ if(window.LB) window.LB.leaveStamp(); });
 $("bengkelLeaveBtn").addEventListener("click",()=>{ if(window.LB) window.LB.closeBengkel(false); });
+$("bengkelSaveBtn").addEventListener("click",()=>{ if(window.LB) window.LB.saveBengkelToken(); });
+$("bengkelTokenBtn").addEventListener("click",()=>{ Snd.init();
+  if(window.LB) window.LB.openBengkelToken(false); });
+$("pauseBengkelBtn").addEventListener("click",()=>{ Snd.init();
+  if(window.LB) window.LB.openBengkelToken(true); });
 $("elimBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup"||LB.levelArming()) return;
   LB.elimArmed=!LB.elimArmed; LB.holdArmed=false; LB.syncRngTools(); });
 $("holdBtn").addEventListener("click",()=>{ const LB=window.LB; if(!LB||LB.mode!=="levelup"||LB.levelArming()) return;
@@ -10194,16 +10765,58 @@ function syncCollection(tab){
       grid.appendChild(d);
     });
   }else if(collTab==="combine"){
+    /* v20 Rencana Forge: resep pasangan -> hasil berikon, pin 1 target */
     const lvls=(window.LB&&window.LB.upLevels&&Object.keys(window.LB.upLevels).length)
       ?window.LB.upLevels:(Meta.lastRunLevels||{});
+    const head=document.createElement("div"); head.className="fragHead";
+    const pin=pinnedCombine();
+    head.innerHTML=`<span>⚒ Rencana Forge${pin?": 📌 "+pin.name:""}</span>`+
+      `<small>Pin 1 resep — kartu bahan berpenanda Forge</small>`;
+    grid.appendChild(head);
     COMBINES.forEach(c=>{
       const a=upgradeById(c.a), b=upgradeById(c.b), f=ECLIPSE_FORMS[c.id];
       const pas=f?upgradeById(f.passive):null;
-      card(artIcon(c.id),c.name,
-        `Bahan: ${a.name} Lv ${Math.min(lvls[c.a]||0,a.max)}/${a.max} · ${b.name} Lv ${Math.min(lvls[c.b]||0,b.max)}/${b.max}. ${c.desc}`+
-        (f?` ☾ ${f.name}: + ${pas.name} maks (${Math.min(lvls[f.passive]||0,pas.max)}/${pas.max}), 1×/run.`:""),
-        true,"COMBINE"); // v12: resep selalu terbaca + progres bahan
+      const isPin=Meta.forgePin===c.id;
+      const d=document.createElement("div");
+      d.className="collCard"+(isPin?" pinned":""); d.dataset.recipe=c.id;
+      d.innerHTML=`<div class="recipeRow">${artIcon(c.a)}<span class="arr">+</span>${artIcon(c.b)}`+
+        `<span class="arr">→</span>${artIcon(c.id)}</div><b>${c.name}</b>`+
+        `<small>${a.name} Lv ${Math.min(lvls[c.a]||0,a.max)}/${a.max} · ${b.name} Lv ${Math.min(lvls[c.b]||0,b.max)}/${b.max}. ${c.desc}`+
+        (f?` ☾ ${f.name}: + ${pas.name} maks (${Math.min(lvls[f.passive]||0,pas.max)}/${pas.max}), 1×/run.`:"")+`</small>`;
+      const t=document.createElement("button"); t.type="button";
+      t.className="pinBtn"+(isPin?" on":""); t.dataset.pinRecipe=c.id;
+      t.setAttribute("aria-pressed",isPin?"true":"false");
+      t.textContent=isPin?"📌 Terpin · ketuk: lepas":"📌 Pin resep";
+      t.onclick=e=>{ e.stopPropagation();
+        const now=toggleForgePin(c.id); Snd.gem(now?5:2);
+        showToast(now?`📌 <b>Rencana Forge: ${c.name}</b>`:"📌 Pin resep dilepas");
+        syncCollection("combine"); };
+      d.appendChild(t);
+      d.onclick=()=>d.classList.toggle("open");
+      grid.appendChild(d);
     });
+  }else if(collTab==="build"){
+    /* v20 Build Terakhir tersimpan di Koleksi + salin */
+    const lb=Meta.lastBuild;
+    const box=document.createElement("div"); box.className="lastBuildBox";
+    if(!lb||(!lb.actives&&!(lb.upgrades||[]).length)){
+      box.innerHTML=`<b>Build Terakhir</b><small>Belum ada run selesai — build terakhir akan tampil di sini.</small>`;
+    }else{
+      const chal=lb.challenge?challengeById(lb.challenge):null;
+      box.innerHTML=`<b>Build Terakhir</b> · ${unlockById(lb.hero||Meta.equipped.character).name}`+
+        (lb.map?` · ${(MAPS.find(m=>m.id===lb.map)||{}).name||""}`:"")+
+        (lb.mode?` · ${modeById(lb.mode).name}`:"")+
+        (chal?` · ${chal.ic} ${chal.name}`:"")+
+        `<small>Lv${lb.level} · ◷${fmt(lb.time||0)} · ✦${lb.kills||0}`+
+        (lb.stars?` · ★+${lb.stars}`:"")+(lb.won?" · MENANG":"")+`</small>`+
+        `<div class="lbIcons">${buildIconsHTML(lb)}</div>`+
+        `<small>${buildShareText(lb).split("\n").slice(1).join(" · ")}</small>`;
+      const t=document.createElement("button"); t.type="button";
+      t.className="pinBtn"; t.id="copyLastBuildBtn"; t.textContent="⧉ Salin Build";
+      t.onclick=()=>copyBuildText(buildShareText(lb),t,null);
+      box.appendChild(t);
+    }
+    grid.appendChild(box);
   }else if(collTab==="frag"){
     const totalOwned=FRAGMENTS.filter(f=>Meta.fragments[f.id]).length;
     const head=document.createElement("div"); head.className="fragHead";

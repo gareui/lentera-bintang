@@ -1,4 +1,12 @@
-// Simulasi pacing analitik Lentera Bintang (v17).
+// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20).
+// v20: tantangan preset + Lomba Fajar + estimasi bintang/run.
+// Model tantangan: Utama Saja = AoE efektif x0,72 (aktif non-khas mati),
+// pertumbuhan DPS/level +9% -> +7,5% (pasif+khas saja), tanpa Forge,
+// kompensasi serangan utama +20% damage (tanpa ini bossTTK maks ~26 dtk);
+// Gerombolan = spawn +35% (interval/1,35, cap 64 tetap), XP +20%;
+// Tanpa Bekal = tanpa Sup Bintang (pembanding: bekal XP +15%).
+// Bintang/run estimasi: runStars ~6 + elite + 3 mini-boss + kill/250,
+// +5 menang, x1,5 Pekat, x bonus tantangan (mati di Lomba Fajar).
 // v17: bossMul per hero (Penyanyi Resonansi+refrain/echo ke boss/elite ~x1.45,
 // Tabib racun stack 5 + dps x1.3 ke boss/elite ~x1.40, Ksatria melee ke
 // boss/elite x0.88, Pemburu crit-overflow diminishing ~x0.97), perisai DPS
@@ -33,16 +41,17 @@ function enemyAvg(t, dur) {
   const hp = [30, 52, 78][ph], xp = [1.15, 2.1, 3.1][ph];
   return { hp: hp*(1+t/68), xp }; // v14 skala HP dilunakkan
 }
-function simulate(hero, map, mode) {
+function simulate(hero, map, mode, challenge='none', bekal=false) {
   const dur = map.dur, bossAt = dur-30;
   const eliteAt = (mode==='pekat' ? [.12,.26,.42,.58,.72,.84] : [.18,.38,.68,.85])
     .map(f=>Math.round(dur*f)).filter(t=>t<bossAt-20);
   const bengkelAt = [.30,.62].map(f=>Math.round(dur*f));
-  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps, adrenaline=0, ults=0;
+  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.2:1), adrenaline=0, ults=0; // v20 utama +20%
   let aliveHp=0, peakAlive=0, forgeAt=null, segel=0, firstLevel=null, lvAtBoss=0;
   const dpsAt = {};
   for (let t=0; t<bossAt; t++) {
-    const interval = Math.max(0.34, Math.min(1.2, 1.2-t*0.0028))/map.spawn*(mode==='pekat'?0.85:1);
+    const interval = Math.max(0.34, Math.min(1.2, 1.2-t*0.0028))/map.spawn*(mode==='pekat'?0.85:1)
+      /(challenge==='gerombolan'?1.35:1); // v20 spawn +35%
     const batch = 1+Math.floor(t/70); // v14
     const spawned = batch/interval;
     const { hp, xp: xpEach } = enemyAvg(t, dur);
@@ -51,17 +60,18 @@ function simulate(hero, map, mode) {
     const room = Math.max(0, 64-aliveN); // cap kerumunan game
     aliveHp += Math.min(spawned, room)*hp*hpMul;
     // DPS efektif ke kerumunan; ultimate area sesekali
-    let eff = dps*hero.aoe;
+    let eff = dps*hero.aoe*(challenge==='utama'?0.72:1); // v20 AoE aktif hilang
     if (adrenaline>=100) { adrenaline=0; ults++; aliveHp -= dps*6*hero.aoe; }
     const dealt = Math.min(aliveHp, eff);
     aliveHp -= dealt;
     const killRate = dealt/(hp*hpMul);
     kills += killRate;
     adrenaline = Math.min(100, adrenaline + killRate*4);
-    xp += killRate*xpEach*map.xpMul*(mode==='pekat'?1.15:1)*0.935; // v17 magnet +15%: 6,5% permata tertinggal
+    xp += killRate*xpEach*map.xpMul*(mode==='pekat'?1.15:1)*0.935
+      *(challenge==='gerombolan'?1.2:1)*(bekal?1.15:1); // v20 XP tantangan/bekal
     while (xp>=xpNext) {
       xp-=xpNext; level++; xpNext=Math.round(5+(level-1)*5.5);
-      dps*=1.09; if (firstLevel===null) firstLevel=t;
+      dps*=(challenge==='utama'?1.075:1.09); if (firstLevel===null) firstLevel=t;
     }
     if (eliteAt.includes(t)) { // elite terbunuh ~20 dtk kemudian: segel+forge peluang
       segel=Math.min(3,segel+1); dps*=1.08; adrenaline=Math.min(100,adrenaline+25);
@@ -69,7 +79,7 @@ function simulate(hero, map, mode) {
     }
     if (t===Math.round(dur/2)) { dps*=1.08; xp+=60*map.xpMul; } // mini-boss segel+magnet
     if (bengkelAt.includes(t)) dps*=1.07;
-    if (forgeAt===null && t>=dur*0.42) { forgeAt=t; dps*=1.25; }
+    if (challenge!=='utama' && forgeAt===null && t>=dur*0.42) { forgeAt=t; dps*=1.25; }
     peakAlive = Math.max(peakAlive, aliveHp/(hp*hpMul));
     if (t%60===0) dpsAt[t]=Math.round(dps);
   }
@@ -82,10 +92,13 @@ function simulate(hero, map, mode) {
   const bossTtk = bossHp/bossDps; // single target, tanpa AoE bonus
   const eliteHpLate = 150*(1+(dur*0.85)/68)*6*map.hpMul*(mode==='pekat'?1.15:1);
   const eliteDps = softCap(dps*hero.bossMul, Math.max(650,eliteHpLate/5));
-  return { hero:hero.id, map:map.id, mode, level:lvAtBoss, kills:Math.round(kills),
+  const chalMul={none:1,utama:1.30,tanpabekal:1.15,gerombolan:1.25}[challenge];
+  const runStarsEst=6+eliteAt.length+3+kills/250;
+  const starsEst=Math.round((runStarsEst+5)*(mode==='pekat'?1.5:1)*chalMul);
+  return { hero:hero.id, map:map.id, mode, challenge, level:lvAtBoss, kills:Math.round(kills),
     firstLevel, ults, peakAlive:Math.round(peakAlive),
     dpsBoss:Math.round(dps), bossTtk:+bossTtk.toFixed(1),
-    eliteTtkLate:+(eliteHpLate/eliteDps).toFixed(1), dpsAt };
+    eliteTtkLate:+(eliteHpLate/eliteDps).toFixed(1), starsEst, dpsAt };
 }
 const rows=[];
 for (const map of MAPS) for (const mode of ['normal','pekat'])
@@ -98,3 +111,72 @@ console.log('eliteTTK akhir dtk', Math.min(...by('eliteTtkLate')), '-', Math.max
 console.log('ult/run', Math.min(...by('ults')), '-', Math.max(...by('ults')));
 console.log('level pertama dtk', Math.min(...by('firstLevel')), '-', Math.max(...by('firstLevel')));
 console.log('peakAlive (musuh setara)', Math.min(...by('peakAlive')), '-', Math.max(...by('peakAlive')));
+
+// ===== v20: tantangan preset (normal, semua hero/map) =====
+const chalRows=[];
+for (const challenge of ['none','utama','tanpabekal','gerombolan'])
+  for (const map of MAPS) for (const hero of HEROES)
+    chalRows.push(simulate(hero,map,'normal',challenge,challenge==='none'));
+console.log('\n-- v20 tantangan (normal; pembanding none memakai Bekal Sup XP+15%) --');
+for (const challenge of ['none','utama','tanpabekal','gerombolan']) {
+  const r=chalRows.filter(x=>x.challenge===challenge);
+  const mm=k=>[Math.min(...r.map(x=>x[k])),Math.max(...r.map(x=>x[k]))];
+  console.log(challenge.padEnd(12),
+    'bossTTK',mm('bossTtk').join('-'),'dtk',
+    '| level@boss',mm('level').join('-'),
+    '| kills',mm('kills').join('-'),
+    '| peakAlive',mm('peakAlive').join('-'),
+    '| bintang/run ~',mm('starsEst').join('-'));
+}
+// kombinasi terberat: Pekat + Gerombolan (spawn bertumpuk, cap 64)
+const hardRows=[];
+for (const map of MAPS) for (const hero of HEROES)
+  hardRows.push(simulate(hero,map,'pekat','gerombolan'));
+console.log('pekat+gerombolan bossTTK',
+  Math.min(...hardRows.map(x=>x.bossTtk)),'-',Math.max(...hardRows.map(x=>x.bossTtk)),
+  'dtk | peakAlive maks',Math.max(...hardRows.map(x=>x.peakAlive)),
+  '| bintang/run ~',Math.min(...hardRows.map(x=>x.starsEst)),'-',
+  Math.max(...hardRows.map(x=>x.starsEst)));
+
+// ===== v20: Lomba Fajar analitik (spawn terstandardisasi) =====
+// interval clamp(.85-t*.0018,.28,.85), batch min(6,2+floor(t/45)),
+// elite tiap 75 dtk, Bengkel 90/210, meta netral. Tantangan: bonus
+// bintang mati; Gerombolan spawn/XP mati (standar adil) = sama dgn none;
+// Utama Saja handicap diri (AoE x0,72, growth +7,5%, tanpa Forge).
+function simulateFajar(hero, challenge='none') {
+  let level=1,xp=0,xpNext=5,kills=0,dps=hero.baseDps*(challenge==='utama'?1.2:1),adrenaline=0,ults=0;
+  let aliveHp=0,forgeAt=null,segel=0;
+  for (let t=0;t<900;t++) {
+    const interval=Math.max(0.28,Math.min(0.85,0.85-t*0.0018));
+    const batch=Math.min(6,2+Math.floor(t/45));
+    const {hp,xp:xpEach}=enemyAvg(Math.min(t,359),360);
+    const aliveN=aliveHp/hp, room=Math.max(0,64-aliveN);
+    aliveHp+=Math.min(batch/interval,room)*hp;
+    let eff=dps*hero.aoe*(challenge==='utama'?0.72:1);
+    if (adrenaline>=100){adrenaline=0;ults++;aliveHp-=dps*6*hero.aoe;}
+    const dealt=Math.min(aliveHp,eff); aliveHp-=dealt;
+    const killRate=dealt/hp; kills+=killRate;
+    adrenaline=Math.min(100,adrenaline+killRate*4);
+    xp+=killRate*xpEach*0.935;
+    while (xp>=xpNext){xp-=xpNext;level++;xpNext=Math.round(5+(level-1)*5.5);
+      dps*=(challenge==='utama'?1.075:1.09);}
+    if (t>0&&t%75===0){segel=Math.min(3,segel+1);dps*=1.08;adrenaline=Math.min(100,adrenaline+25);}
+    if (t===90||t===210) dps*=1.07;
+    if (challenge!=='utama'&&forgeAt===null&&t>=150){forgeAt=t;dps*=1.25;}
+    if (kills>=1000) return {hero:hero.id,challenge,time:t,level,ults};
+  }
+  return {hero:hero.id,challenge,time:null,level,ults,kills:Math.round(kills)};
+}
+console.log('\n-- v20 Lomba Fajar: detik ke 1.000 kill (analitik) --');
+for (const challenge of ['none','utama']) {
+  const r=HEROES.map(h=>simulateFajar(h,challenge));
+  console.table(r);
+  const times=r.map(x=>x.time).filter(x=>x!==null);
+  console.log('fajar',challenge,'waktu',Math.min(...times),'-',Math.max(...times),'dtk');
+}
+console.log('\n-- v20 rincian bossTTK tantangan (normal) --');
+for (const challenge of ['utama','gerombolan'])
+  for (const map of MAPS)
+    console.log(challenge,map.id,HEROES.map(h=>{
+      const r=simulate(h,map,'normal',challenge);
+      return `${h.id}:${r.bossTtk}s/Lv${r.level}`;}).join(' '));
