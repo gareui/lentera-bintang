@@ -357,3 +357,26 @@ buka `index.html` lewat server statis apa pun.
   `node test/forge-sim.mjs` 20 run: rata-rata 4,4 Forge/run, tunggu
   combine siap → Forge rata-rata 23,4 detik, terlama sekitar 45 detik.
 - Chip versi **v7**, cache-busting `?v=7`.
+
+## v8 — skill per hero + analog kanan twin-stick
+- Pool naik level disaring matriks hero: skill proyektil terlarang untuk
+  Ksatria Korona, 7 skill eksklusif berlabel KHAS berikon khas hero,
+  modifier serangan dasar di-reskin nama+ikon per hero, senjata awal yang
+  tidak cocok terkunci, 7 combine eksklusif baru.
+- Analog kanan ala HoloCure mengarahkan serangan dasar + modifiernya
+  selama ditekan; dilepas kembali auto-aim. Skill otomatis lain tidak
+  ikut diarahkan. PC: tahan klik kiri / panah keyboard membidik.
+- Tes internal **118/118**, QC `node test/qc-v8.mjs`.
+
+## v8.1 — Analog Serangan ON/OFF
+- Pengaturan baru **Analog Serangan ON/OFF** (default ON, tersimpan).
+  OFF: analog kanan hilang, serangan dasar auto-aim penuh, bidik mouse
+  dan panah keyboard mati, Dash/Special kembali besar di kanan bawah
+  dengan bar adrenalin di atasnya. ON: twin-stick v8 seperti semula.
+  Mengganti ke OFF di tengah run langsung memutus bidikan aktif.
+- Tes internal **120/120**, QC `node test/qc-v81.mjs`: klik nyata
+  Pengaturan di 844×390 dan 740×360, OFF bertahan setelah reload,
+  sentuh kanan tidak membidik saat OFF dan auto-aim tetap bekerja,
+  twin-stick dua analog saat ON, bidik mouse PC kedua mode, performa
+  skenario ramai 55 musuh (71 alokasi image, 262 tween), nol error.
+- Chip versi **v8.1**, cache-busting `?v=8.1`.

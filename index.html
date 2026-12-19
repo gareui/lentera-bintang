@@ -1067,6 +1067,17 @@
     #specialBtn{right:86px!important;bottom:132px!important;width:62px!important;height:62px!important;font-size:10px}
     #adrenWrap{bottom:202px!important}
   }
+  /* v8.1: Analog Serangan OFF — analog kanan hilang, Dash/Special besar
+     kembali ke kanan bawah, bar adrenalin di atasnya */
+  body.aim-off #aimBase{display:none!important}
+  body.aim-off #dashBtn{right:20px!important;bottom:24px!important;width:92px!important;height:92px!important}
+  body.aim-off #specialBtn{right:124px!important;bottom:24px!important;width:84px!important;height:84px!important}
+  body.aim-off #adrenWrap{bottom:128px!important}
+  @media (max-height:560px){
+    body.aim-off #dashBtn{right:14px!important;bottom:16px!important;width:80px!important;height:80px!important}
+    body.aim-off #specialBtn{right:106px!important;bottom:16px!important;width:72px!important;height:72px!important}
+    body.aim-off #adrenWrap{bottom:106px!important}
+  }
   .khasTag{position:absolute;top:8px;right:8px;background:linear-gradient(160deg,#ffd166,#ff8c42);
     color:#241d5e;font-size:9.5px;font-weight:950;letter-spacing:.12em;border-radius:5px;padding:2px 6px}
   .choice{position:relative}
@@ -1165,7 +1176,7 @@
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
-      <div class="titleMeta"><span class="versionchip">v8</span></div>
+      <div class="titleMeta"><span class="versionchip">v8.1</span></div>
     </footer>
   </div>
 
@@ -1173,7 +1184,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Setup</h2></div>
-      <div class="versionchip">v8</div></div>
+      <div class="versionchip">v8.1</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <canvas id="plyPreview" width="256" height="320" aria-label="Preview karakter 2.5D ply2d"></canvas>
@@ -1202,7 +1213,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v8</div></div>
+      <div class="versionchip">v8.1</div></div>
       <div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
@@ -1245,7 +1256,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v8</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v8.1</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <canvas id="sheetPly" width="256" height="320" aria-label="Character sheet penjaga ply2d sesuai equipment awal"></canvas>
@@ -1281,16 +1292,17 @@
         <select id="setParticles"><option value="low">Rendah</option><option value="medium">Sedang</option><option value="high">Tinggi</option></select></div>
       <div class="setrow"><label>Joystick</label>
         <select id="setJoy"><option value="dynamic">Dinamis</option><option value="fixed">Tetap</option></select></div>
+      <div class="setrow"><label>Analog Serangan</label><button class="toggle" id="setAimStick" aria-label="Analog serangan kanan"></button></div>
       <div class="setrow"><label>Sensitivitas</label><input type="range" id="setSens" min="60" max="140"></div>
       <div class="setrow"><label>Layar</label>
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v8</span></div>
+      <div class="settingsversion">Lentera Bintang <span class="versionchip">v8.1</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v8</span></div>
+      <div class="brandline"><span class="versionchip">v8.1</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -1322,7 +1334,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v8</span></div>
+      <div class="brandline"><span class="versionchip">v8.1</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -1420,8 +1432,9 @@ const store={
   get(k,d){ try{ const v=localStorage.getItem("lentera-bintang-"+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem("lentera-bintang-"+k,JSON.stringify(v)); }catch(e){} }
 };
-const Settings=Object.assign({music:55,sfx:80,shake:true,particles:"medium",joy:"dynamic",sens:100,display:"fullscreen"},
+const Settings=Object.assign({music:55,sfx:80,shake:true,particles:"medium",joy:"dynamic",sens:100,display:"fullscreen",aimStick:true},
   store.get("settings",{}));
+Settings.aimStick=Settings.aimStick!==false; // v8.1: default ON, hanya false eksplisit yang mematikan
 const Meta=window.Meta=Object.assign({stars:0,bestTime:0,bestKills:0,wins:0,runs:0,chests:0,totalKills:0,totalGems:0,totalTime:0,
   perks:{hp:0,magnet:0,dmg:0},collection:{},equipped:{character:"penjaga",weapon:"lentera",skin:"amber"},lastBuild:null,
   setup:{skill:"orbit",map:"padang",attrs:{vit:2,pow:1,agi:1,mag:1}}},
@@ -1605,6 +1618,17 @@ const PERKS=[
  {id:"dmg",ic:"flame",name:"Api Warisan",desc:"+10% damage awal tiap tingkat",cost:[4,8,12]},
 ];
 function saveSettings(){ store.set("settings",Settings); }
+function applyAimMode(){
+  // v8.1: OFF menyembunyikan analog kanan (CSS body.aim-off) dan memutus
+  // bidikan yang sedang aktif; serangan dasar kembali auto-aim penuh.
+  document.body.classList.toggle("aim-off",!Settings.aimStick);
+  if(!Settings.aimStick){
+    const ab=$("aimBase"); if(ab) ab.style.display="none";
+    const LB=window.LB;
+    if(LB&&LB.aim){ LB.aim.active=false; LB.aim.x=0; LB.aim.y=0; LB.aim.source=null; }
+    if(LB&&LB.aimFx) LB.aimFx.setVisible(false);
+  }
+}
 function saveMeta(){ store.set("meta",Meta); }
 async function enterFullscreenLandscape(){
   try{
@@ -1632,6 +1656,9 @@ function syncSettingsUI(){
   $("setParticles").value=Settings.particles; $("setJoy").value=Settings.joy;
   $("setSens").value=Settings.sens;
   const sh=$("setShake"); sh.textContent=Settings.shake?"NYALA":"MATI"; sh.classList.toggle("on",Settings.shake);
+  const as=$("setAimStick"); if(as){ as.textContent=Settings.aimStick?"ON":"OFF";
+    as.classList.toggle("on",Settings.aimStick); }
+  applyAimMode();
   $("setDisplay").value=Settings.display;
   const mb=$("muteBtn"); if(mb){ mb.textContent=Snd.muted?"MATI":"NYALA"; mb.classList.toggle("on",!Snd.muted); }
 }
@@ -2922,6 +2949,7 @@ class Play extends Phaser.Scene{
       if(e.target.closest("button")||e.target.closest(".screen")) return;
       const p=pos(e);
       if(e.pointerType==="mouse"){
+        if(!Settings.aimStick) return; // v8.1 OFF: bidik mouse mati, auto-aim
         this.aim.active=true; this.aim.id=e.pointerId; this.aim.source="mouse";
         this.aim.ang=mouseAimAng(p);
         this.aim.x=Math.cos(this.aim.ang); this.aim.y=Math.sin(this.aim.ang);
@@ -2931,7 +2959,7 @@ class Play extends Phaser.Scene{
       if(p.x<=640&&!this.joy.active){
         this.joy.id=e.pointerId;
         stickStart(this.joy,$("joyBase"),$("joyKnob"),p,0.14);
-      }else if(p.x>640&&!this.aim.active){
+      }else if(p.x>640&&Settings.aimStick&&!this.aim.active){
         this.aim.id=e.pointerId; this.aim.source="touch";
         stickStart(this.aim,$("aimBase"),$("aimKnob"),p,0.86);
         this.fireT=Math.min(this.fireT,40);
@@ -2960,6 +2988,7 @@ class Play extends Phaser.Scene{
     $("dashBtn").addEventListener("pointerdown",e=>{ e.preventDefault(); this.tryDash(); });
   }
   aimActive(){
+    if(!Settings.aimStick) return false; // v8.1 OFF: selalu auto-aim
     // analog kanan / mouse / panah keyboard sedang mengarahkan serangan dasar
     if(this.aim&&this.aim.active&&(this.aim.x||this.aim.y)) return true;
     return !!(this.keys&&(this.keys.UP.isDown||this.keys.DOWN.isDown||
@@ -4886,8 +4915,8 @@ class Play extends Phaser.Scene{
     ok("klik pengaturan dari jeda tidak tertutup",
       $("settings").style.display==="flex"&&!!topEl.closest("#settings"));
     ok("single-modal jeda tersembunyi", $("pause").style.display==="none");
-    ok("chip versi v8", document.querySelectorAll(".versionchip").length>=2&&
-      document.body.textContent.includes("v8"));
+    ok("chip versi v8.1", document.querySelectorAll(".versionchip").length>=2&&
+      document.body.textContent.includes("v8.1"));
     ok("title hub 5 menu",document.querySelectorAll("#menu .menuitem").length===5&&
       !!document.querySelector("#menu .logo")&&!!document.querySelector("#menu .titleArt .keyart")&&
       $("playBtn").classList.contains("primary"));
@@ -5339,6 +5368,7 @@ class Play extends Phaser.Scene{
     })());
 
     // ===== v8 checks: matriks skill per hero + analog kanan =====
+    Settings.aimStick=true; saveSettings(); applyAimMode();
     ok("matriks pool 200x per hero",(()=>{
       const heroes=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria"];
       for(const hero of heroes){
@@ -5442,6 +5472,43 @@ class Play extends Phaser.Scene{
       this.aim.active=false; this.aim.x=0; this.aim.y=0;
       return a.hp<99999&&b.hp<99999; // b di luar jangkauan slash, kena rantai api
     })());
+    // ===== v8.1 checks: Analog Serangan ON/OFF =====
+    ok("analog serangan OFF tersimpan + layout kanan bawah",(()=>{
+      Settings.aimStick=false; saveSettings(); syncSettingsUI();
+      const saved=store.get("settings",{}).aimStick===false;
+      const layout=document.body.classList.contains("aim-off")&&
+        $("setAimStick").textContent==="OFF"&&
+        $("aimBase").style.display==="none";
+      Settings.aimStick=true; saveSettings(); syncSettingsUI();
+      const backOn=store.get("settings",{}).aimStick===true&&
+        !document.body.classList.contains("aim-off")&&
+        $("setAimStick").textContent==="ON";
+      return saved&&layout&&backOn;
+    })());
+    ok("OFF auto-aim penuh, ON bidik manual",(()=>{
+      Meta.equipped.character="penjaga"; Meta.equipped.weapon="lentera"; this.startGame();
+      this.enemies.slice().forEach(e=>e.spr.destroy()); this.enemies=[];
+      const bawah=this.spawnEnemy("brute",false);
+      bawah.spr.setPosition(this.player.x,this.player.y+220);
+      bawah.hp=99999; bawah.maxHp=99999; bawah.speed=0;
+      const clearBullets=()=>{ this.bullets.slice().forEach(b=>b.spr.destroy()); this.bullets=[]; };
+      clearBullets();
+      // analog menunjuk ke atas, tapi OFF: tembakan harus auto-aim ke musuh di bawah
+      this.aim={active:true,id:96,x:0,y:-1,ang:-Math.PI/2,source:"touch"};
+      Settings.aimStick=false; applyAimMode();
+      const aimOff=!this.aimActive()&&!this.aim.active;
+      this.fire();
+      const autoDown=this.bullets.length>0&&this.bullets.every(b=>b.vy>0);
+      clearBullets();
+      Settings.aimStick=true; applyAimMode();
+      this.aim={active:true,id:96,x:0,y:-1,ang:-Math.PI/2,source:"touch"};
+      this.fire();
+      const manualUp=this.bullets.length>0&&this.bullets.every(b=>b.vy<0);
+      clearBullets();
+      this.aim.active=false; this.aim.x=0; this.aim.y=0;
+      saveSettings();
+      return aimOff&&autoDown&&manualUp;
+    })());
     Meta.equipped.character="penjaga"; Meta.equipped.weapon="lentera"; saveMeta();
     this.startGame();
     const el=document.createElement("div"); el.id="test-result";
@@ -5521,6 +5588,7 @@ document.addEventListener("keydown",e=>{
 $("setMusic").addEventListener("input",e=>{ Settings.music=+e.target.value; saveSettings(); Snd.init(); Snd.applyVolumes(); syncSettingsUI(); });
 $("setSfx").addEventListener("input",e=>{ Settings.sfx=+e.target.value; saveSettings(); Snd.init(); Snd.applyVolumes(); syncSettingsUI(); Snd.gem(3); });
 $("setShake").addEventListener("click",()=>{ Settings.shake=!Settings.shake; saveSettings(); syncSettingsUI(); });
+$("setAimStick").addEventListener("click",()=>{ Settings.aimStick=!Settings.aimStick; saveSettings(); syncSettingsUI(); });
 $("setParticles").addEventListener("change",e=>{ Settings.particles=e.target.value; saveSettings(); if(window.LB) window.LB.applyAmbientQuality(); });
 $("setJoy").addEventListener("change",e=>{ Settings.joy=e.target.value; saveSettings(); });
 $("setSens").addEventListener("input",e=>{ Settings.sens=+e.target.value; saveSettings(); });
