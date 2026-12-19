@@ -252,3 +252,43 @@ buka `index.html` lewat server statis apa pun.
   (internal 82 PASS termasuk vacuum 300 kristal XP utuh, screenshot
   setup/sheet/shrine-pointer/vacuum/VFX di 844x390, 740x360, 1280x720,
   gerbang portrait, audit crop nol clipped, nol error).
+
+## v6 — hub mobile, gacha, koleksi, 5+5, Forge, Slot Gerhana, special tiga fase
+
+- Title hub lengkap: **Main · Karakter · Toko · Koleksi · Pengaturan**.
+- Toko: **gacha karakter** memakai Bintang Gerhana (1× 10, 10× 90), peluang
+  LEGENDARIS 6% / EPIC 24% / LANGKA 70%, pity EPIC+ dalam 10 tarikan,
+  duplikat menjadi rank (+3% damage, +8 nyawa per rank). Berkah Permanen
+  tetap ada sebagai belanja pasti.
+- **Buku Koleksi**: tab Skill Aktif, Pasif, Combine, Karakter; yang belum
+  ditemukan tampil sebagai siluet "???".
+- Setup ringkas: karakter compact selalu terlihat, penjelasan tepat 3 baris
+  (Serangan / Special / Dash), kolom pilihan scroll sendiri.
+- Karakter pixel compact bercerita (ply2d): siluet padat, kepala besar,
+  senjata/profesi langsung terbaca — tongkat lentera raksasa, ransel botol
+  racun + topi daun, sabit bulan, cincin gir + orb, harpa aurora,
+  perisai + pedang + mahkota.
+- **Special tiga fase** per karakter dengan meter adrenalin (kill/elite/
+  kena hit), tombol SPECIAL + label fase + telegraph lingkaran/garis:
+  Salvo Lentera (BIDIK→SALVO→RANTAI), Wabah Rawa (TABUR→MELEDAK→MENULAR),
+  Sabit Bulan (BIDIK→TEBAS→BAYANGAN), Orbit Korona (KUNCI→ORBIT→NOVA),
+  Refrain Aurora (NADA I→II→III), Hantaman Korona (BIDIK→HANTAM→RANTAI).
+  Inspirasi mekanik dari referensi Klein; nama dan aset orisinal.
+- Ksatria benar-benar melee: tebasan bergantian kiri-kanan, tebasan ke-3
+  gelombang api, guard dari mengenai musuh, dash garis api, Arena Korona.
+- Build dibatasi **5 skill aktif + 5 pasif** dua baris di HUD (serangan khas
+  = 1 slot aktif). Logo skill orisinal SVG heksagon, bukan emoji.
+- **Combine Forge**: dua skill aktif level maks ditempa jadi skill baru
+  (6 resep), membebaskan satu slot, VFX custom per combine. Forge jatuh
+  dari elite/jackpot slot.
+- Shrine menjadi **Slot Gerhana 3×3**: 8 garis menang, bintang wild,
+  spin pertama gratis lalu 1 bintang run, mode Tenang/Pertaruhkan ×2,
+  nudge satu reel, jackpot memberi Forge. Notifikasi/panah shrine hanya
+  muncul saat shrine benar-benar ada.
+- Misi Bintang permanen dihapus; **Tantangan Senja** senyap, hanya toast
+  saat selesai.
+- Border tegas 2px, compact khusus ponsel landscape.
+- Tes internal **95/95**, QC `node test/qc-v6.mjs` (844×390, 740×360,
+  1280×720, portrait gate, screenshot hub/toko/koleksi/setup enam karakter/
+  gameplay/forge/slot/special enam karakter) di `test/qc-v6-shots/`.
+- Chip versi **v6**, cache-busting `?v=6`.
