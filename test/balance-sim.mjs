@@ -1,4 +1,4 @@
-// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22).
+// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22, v26 map Puncak).
 // v22: elite x4,5 + cap 55% HP boss, mini-boss cap 80%, boss Pekat
 // HP x1,15, ultimate jarang (kill +1,6 dibatasi ember 2,2/dtk, elite +18,
 // ember waktu +0,55/dtk, cooldown 20 dtk isi x0,35) target ult tiap
@@ -29,6 +29,7 @@ const MAPS = [
   { id:'padang', dur:360, bossHp:1,    spawn:1,    hpMul:1,    xpMul:1 },
   { id:'rawa',   dur:420, bossHp:1.25, spawn:1.12, hpMul:1.12, xpMul:1.25 },
   { id:'reruntuhan', dur:480, bossHp:1.55, spawn:1.2, hpMul:1.22, xpMul:1 },
+  { id:'puncak', dur:540, bossHp:1.85, spawn:1.28, hpMul:1.35, xpMul:1 }, // v26 Puncak Gerhana 9 mnt
 ];
 const HEROES = [
   // baseDps: dmg16*1.06(attr) / fireMs * kitMul * critAvg * efisiensi
@@ -47,7 +48,9 @@ function enemyAvg(t, dur) {
 }
 function simulate(hero, map, mode, challenge='none', bekal=false) {
   const dur = map.dur, bossAt = dur-30;
-  const eliteAt = (mode==='pekat' ? [.12,.26,.42,.58,.72,.84] : [.18,.38,.68,.85])
+  const eliteAt = (map.id==='puncak'
+      ? (mode==='pekat' ? [.08,.20,.34,.50,.66,.80] : [.10,.24,.40,.58,.74,.86]) // v26 elite lebih awal
+      : mode==='pekat' ? [.12,.26,.42,.58,.72,.84] : [.18,.38,.68,.85])
     .map(f=>Math.round(dur*f)).filter(t=>t<bossAt-20);
   const bengkelAt = [.30,.62].map(f=>Math.round(dur*f));
   let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.2:1), adrenaline=0, ults=0, ultCd=0; // v20 utama +20%
@@ -103,7 +106,7 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
   const eliteDps = softCap(dps*hero.bossMul, Math.max(650,eliteHpLate/5));
   const chalMul={none:1,utama:1.30,tanpabekal:1.15,gerombolan:1.25}[challenge];
   const runStarsEst=6+eliteAt.length+3+kills/250;
-  const starsEst=Math.round((runStarsEst+5)*(mode==='pekat'?1.5:1)*chalMul);
+  const starsEst=Math.round((runStarsEst+5+(map.id==='puncak'?4:0))*(mode==='pekat'?1.5:1)*chalMul); // v26 reward puncak
   return { hero:hero.id, map:map.id, mode, challenge, level:lvAtBoss, kills:Math.round(kills),
     firstLevel, ults, peakAlive:Math.round(peakAlive),
     dpsBoss:Math.round(dps), bossTtk:+bossTtk.toFixed(1),

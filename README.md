@@ -1246,3 +1246,60 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   cache-busting `?v=25`. Batas jujur: prompt pasang PWA dan rasa
   offline di HP asli (terutama iOS Safari) perlu playtest Klein;
   frame time headless SwiftShader bukan patokan HP asli.
+
+## v26 — Puncak Gerhana, Kartu Kisah Hero, pencapaian puncak
+- **Map ke-4 Puncak Gerhana** (9 menit, **terbuka setelah menang
+  Reruntuhan Lentera**; kartu terkunci 🔒 + toast, pilihan terkunci di
+  save/impor jatuh aman ke Padang): lantai prosedural khas **obsidian
+  berretak amber** seamless (`tekstur-puncak-gerhana`, generator yang
+  sama), modifier damage pemain +20% / musuh +35% HP / spawn ×1,28,
+  **komposisi campuran lebih awal** (warden/pemanggil/peludah/penyerap
+  sejak ~30–50 dtk) dan **elite lebih awal + lebih banyak** (6 elite
+  mulai 10% durasi; Pekat mulai 8%). Reward lebih: **★+4 menang**
+  (breakdown results terpisah), 4 fragmen baru (total 16; set Puncak
+  = **+4% kritikal permanen**), rekor per map+mode, dan ikut **Lomba
+  Fajar / Tanpa Akhir / Gerhana Pekat / tantangan preset** seperti map
+  lain. Misi Harian menang-map hanya memilih map yang sudah terbuka.
+- **Event Gerhana Total** (tiap ±90 dtk, telegraph 2,2 dtk, aktif
+  14 dtk, tidak di Lomba Fajar): layar **gelap sesaat**, **damage
+  +25% dua pihak** (pemain dan musuh), **permata/XP +30%** + hujan
+  10 permata melingkar saat mulai, cue audio turun-gelap khas.
+  Disebut di kartu map, pause, dan results seperti event lain.
+- **Boss baru Penjaga Puncak**: siluet prosedural beda — **sayap
+  cakram gerhana bertumpuk + mahkota sabit emas**, jubah obsidian
+  berretak amber (`boss-puncak`). Pola gabungan: tembakan radial
+  10 (fase 2: 14) + memanggil bayangan 3 (fase 2: 4); **fase 2** di
+  50% HP: cincin cakram 16 arah + aura amber. Lebih cepat/keras dari
+  boss lain (HP ×1,85, damage 28/31 Pekat).
+- **Kartu Kisah Hero**: tiap hero **3 baris kisah orisinal** + peran +
+  kekuatan, tampil di **Karakter** (ketuk nama) dan **Koleksi ›
+  Karakter** (ketuk kartu) — detail saat tap sesuai aturan teks.
+  Terbuka bertahap ikut **Ikatan Lv1/3/5**; yang belum terbuka hanya
+  menunjukkan syaratnya, tanpa spoiler.
+- **2 pencapaian baru** (total **31**): **Puncak Gerhana** (menang di
+  Puncak, ★40, **retroaktif** dari catatan menang map) dan **Gerhana
+  di Atas Gerhana** (menang Puncak mode Gerhana Pekat, ★60).
+- **Balance-sim map baru** (`node test/balance-sim.mjs`): Puncak
+  Normal bossTTK **7,8–10,6 dtk** (target 6–14), level@boss 19–28,
+  bintang/run ~26–28; Pekat 7,6–11,7 dtk, bintang ~38–42. Catatan
+  jujur: sim tidak memasukkan modifier damage map (+20% Puncak, sama
+  seperti +15% Reruntuhan sejak dulu), jadi TTK nyata sedikit lebih
+  cepat dari angka sim.
+- Floor v25 dijaga; save aditif + sanitize (map whitelist termasuk
+  puncak + guard terkunci, counter `puncakWins`/`puncakPekatWins`,
+  fragmen puncak whitelist, `saveVersion: 26`, kode save `LB26.`
+  dan impor tetap menerima `LB25.`/`LB24.`; save v25 sehat termigrasi
+  tanpa kehilangan progres). PWA cache naik `lentera-bintang-v26`,
+  precache **40 URL** (termasuk boss + lantai puncak). Tes internal
+  **207/207**, QC `node test/qc-v26.mjs` PASS (klik nyata 844×390 +
+  740×360: 4 kartu map muat + footer terlihat, terkunci ditolak →
+  terbuka setelah menang Reruntuhan → gameplay 9 menit → event
+  Gerhana Total gelap → boss intro/fase 2 → results ★+4 +
+  pencapaian, menang Pekat pencapaian kedua, kisah hero Karakter +
+  Koleksi + terkunci Lv3/Lv5, migrasi save v25, SW precache 40,
+  performa kerumunan Puncak 55 musuh campuran + Gerhana Total aktif
+  + pendamping Lv3 **±50 alokasi image / ±400 tween**, nol console
+  error, nol overflow), screenshot `test/qc-v26-shots/`, chip **v26**,
+  cache-busting `?v=26`. Batas jujur: kerasnya Puncak 9 menit +
+  Gerhana Total dua pihak dan rasa boss baru perlu playtest Klein di
+  HP; frame time headless SwiftShader bukan patokan HP asli.

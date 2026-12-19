@@ -408,12 +408,14 @@ save(up(sheet, 4), "enemy-brute.webp")  # 232x200 per frame
 
 # ---------------------------------------------------------------- boss
 BOSS = {"padang": (AMBER, INDIGO), "rawa": (AURORA, (14, 66, 62, 255)),
-        "reruntuhan": (CORAL, (80, 34, 62, 255))}
+        "reruntuhan": (CORAL, (80, 34, 62, 255)),
+        "puncak": (GOLD, (26, 20, 52, 255))}  # v26 Penjaga Puncak obsidian
 def draw_boss(mapid, frame):
     """68x60. v23 siluet beda per map:
     padang = cakram gerhana besar + tanduk amber melengkung;
     rawa = tanduk ranting bercabang + tetes aurora + lumut, tanpa cakram;
-    reruntuhan = halo patah melayang + bahu batu kotak, tanpa cakram.
+    reruntuhan = halo patah melayang + bahu batu kotak, tanpa cakram;
+    puncak (v26) = SAYAP CAKRAM gerhana bertumpuk + mahkota sabit emas.
     Sayap segmentasi 3 bulu, cakar menyatu dengan lengan (satu poligon).
     Konten digeser turun: tidak clip tepi atas."""
     core, cloak = BOSS[mapid]
@@ -424,8 +426,17 @@ def draw_boss(mapid, frame):
     flap = [0, 2, 0, -1][frame % 4]
     wing = _blend(cloak, INK, 0.15)
     wing2 = _blend(cloak, CREAM, 0.14)
+    if mapid == "puncak":
+        # v26 sayap cakram: 3 cakram gerhana bertumpuk per sisi (bukan bulu)
+        for sgn in (-1, 1):
+            for i, (dx, dy, rr) in enumerate([(24, 14, 11), (28, 24, 9), (25, 34, 7)]):
+                ccx, ccy = cx + sgn * dx, dy + bob - flap
+                d.ellipse([ccx - rr, ccy - rr, ccx + rr, ccy + rr],
+                          fill=INK, outline=AMBER if i == 0 else _blend(AMBER, INK, 0.35), width=2)
+                d.ellipse([ccx - rr + 3, ccy - rr + 3, ccx + rr - 3, ccy + rr - 3],
+                          outline=_blend(GOLD, CREAM, 0.35), width=1)
     # sayap segmentasi: 3 bulu tumpang tindih per sisi
-    for sgn in (-1, 1):
+    for sgn in (-1, 1) if mapid != "puncak" else ():
         for i in range(3):
             y0 = 16 + i * 7 + bob - flap
             tipx = cx + sgn * (31 - i * 3)
@@ -450,6 +461,16 @@ def draw_boss(mapid, frame):
             d.line([(cx + sgn * 12, 6 + bob), (cx + sgn * 14, 1 + bob)],
                    fill=(92, 64, 40, 255), width=2)
             star4(d, cx + sgn * 17, 4 + bob, 3, AURORA)  # kunang di ujung ranting
+    elif mapid == "puncak":
+        # v26 mahkota sabit: sabit emas besar melengkung di atas kepala
+        crescent(d, cx, 8 + bob, 10, GOLD, bg=INK)
+        star4(d, cx, 3 + bob, 3, GOLD)
+        for sgn in (-1, 1):  # tanduk obsidian pendek berujung amber
+            d.polygon([(cx + sgn * 6, 14 + bob), (cx + sgn * 15, 8 + bob),
+                       (cx + sgn * 14, 16 + bob), (cx + sgn * 8, 19 + bob)],
+                      fill=(40, 34, 78, 255), outline=INK)
+            d.polygon([(cx + sgn * 13, 9 + bob), (cx + sgn * 15, 8 + bob),
+                       (cx + sgn * 14, 13 + bob)], fill=AMBER)
     else:
         # halo patah: busur coral dengan celah + serpihan melayang
         d.arc([cx - 13, 2 + bob, cx + 13, 22 + bob], start=200, end=520,
@@ -477,6 +498,16 @@ def draw_boss(mapid, frame):
                    fill=CORAL, width=2)
         d.line([(cx - 6, 38 + bob), (cx - 2, 44 + bob), (cx - 6, 50 + bob)],
                fill=CORAL, width=2)
+    if mapid == "puncak":
+        # v26 retak amber bercabang di jubah obsidian + bahu cakram kecil
+        d.line([(cx - 5, 30 + bob), (cx - 2, 38 + bob), (cx - 6, 46 + bob),
+                (cx - 3, 53 + bob)], fill=AMBER, width=2)
+        d.line([(cx + 6, 34 + bob), (cx + 3, 42 + bob), (cx + 7, 50 + bob)],
+               fill=_blend(AMBER, EMBER, 0.4), width=2)
+        d.line([(cx - 2, 38 + bob), (cx + 3, 42 + bob)], fill=GOLD, width=1)
+        for sgn in (-1, 1):
+            d.ellipse([cx + sgn * 13 - 5, 17 + bob, cx + sgn * 13 + 5, 27 + bob],
+                      fill=INK, outline=AMBER, width=2)
     if mapid == "rawa":
         # lumut di bahu/hem + tetes aurora menggantung
         for mx, my, mr in [(-12, 24, 5), (11, 26, 4), (-8, 48, 4), (9, 50, 5)]:
@@ -871,6 +902,8 @@ FLOORS = {
     "tekstur-padang-gerhana": ((27, 33, 74), (34, 42, 92), (24, 58, 78), (86, 110, 190)),
     "tekstur-rawa-kabut":     ((16, 52, 56), (20, 66, 66), (18, 44, 66), (52, 190, 150)),
     "tekstur-reruntuhan-lentera": ((42, 30, 66), (52, 38, 80), (58, 34, 62), (150, 110, 96)),
+    # v26 Puncak Gerhana: obsidian gelap, aksen retak amber (grass=amber redup)
+    "tekstur-puncak-gerhana": ((18, 16, 36), (30, 26, 58), (24, 20, 48), (255, 183, 3)),
 }
 for name, (base, lite, blob, grass) in FLOORS.items():
     S = 256
@@ -897,7 +930,25 @@ for name, (base, lite, blob, grass) in FLOORS.items():
         for ox in (-S, 0, S):
             for oy in (-S, 0, S):
                 d.rectangle([x + ox, y + oy, x + ox + 1, y + oy + 1], fill=col[:3] + (a,))
-    for _ in range(34):
+    if name == "tekstur-puncak-gerhana":
+        # v26 retak amber bercabang, wrap 3x3 agar seamless; alpha sedang
+        # agar lantai tetap tenang di bawah sprite/permata.
+        for _ in range(9):
+            x, y = random.uniform(0, S), random.uniform(0, S)
+            pts = [(x, y)]
+            ang = random.uniform(0, 6.283)
+            for _seg in range(random.randint(3, 5)):
+                ang += random.uniform(-0.9, 0.9)
+                step = random.uniform(14, 30)
+                pts.append((pts[-1][0] + step * math.cos(ang),
+                            pts[-1][1] + step * math.sin(ang)))
+            for ox in (-S, 0, S):
+                for oy in (-S, 0, S):
+                    d.line([(px + ox, py + oy) for px, py in pts],
+                           fill=(255, 183, 3, 58), width=2)
+                    d.line([(px + ox, py + oy) for px, py in pts],
+                           fill=(255, 209, 102, 38), width=1)
+    for _ in range(10 if name == "tekstur-puncak-gerhana" else 34):
         x, y = random.randrange(S), random.randrange(S)
         for ox in (-S, 0, S):
             for oy in (-S, 0, S):
