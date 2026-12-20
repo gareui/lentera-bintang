@@ -1520,3 +1520,27 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   nyata 844×390 + 740×360, performa kerumunan, save LB28 aman,
   nol overflow/page error), screenshot `test/qc-v32-shots/`.
   Batas jujur: sim analitik + headless bukan HP asli Klein.
+
+## v33 — placement/mechanic: level-up, results, settings, ring, timeline
+- **Level-up ala referensi (orisinal)**: panel hero+stat kiri (portrait,
+  nama, LEVEL, ♥/⚔/➤/☾), 4 kartu kanan sejajar muat 844×390 +
+  740×360; layar sempit (<700px) panel hero disembunyikan, kartu utuh.
+- **Results**: skor besar tengah (★+N / skor ∞ / kill Fajar), ikon
+  ◷WAKTU ✦KILL ⬆LEVEL ★KOIN+BONUS, breakdown chip bonus, tray build,
+  aksi Ulang Setup Sama / Main Lagi·Ganti Hero / Toko / Karakter / Hub.
+- **Settings terbaca**: label utuh (Angka Damage, Efek Partikel,
+  Guncangan Layar, Kurangi Guncangan, Analog Kanan (Bidik), dst) +
+  toggle baru **Mini HP Musuh** (bar HP mini di atas musuh terluka/
+  elite, satu Graphics, default NYALA, tersimpan di settings lama).
+- **Special ring charging** mengelilingi tombol ultimate (conic
+  --charge, penuh = emas), **buff ikon+detik di atas joystick**
+  (Angin/Perisai/Kabut/Terbangkit/Gerhana, maks 4 chip).
+- **Spawn timeline terbaca**: chip bawah tengah "◷ Menit N ·
+  komposisi · ♛ Elite/Mini-Boss/Boss mm:ss" mengikuti jendela spawn
+  nyata per map/fase/mode; elite terjadwal tetap, **boss pointer
+  selalu** tampil (di/luar layar) dan tidak lagi menutup pointer elite.
+- Save format tetap v28; chip **v33**, cache SW v33.
+- Tes internal **238/238**, QC `node test/qc-v33.mjs` PASS (klik nyata
+  844×390 + 740×360 semua layar utama + level-up, performa kerumunan,
+  save LB28 aman, nol overflow/page error), screenshot
+  `test/qc-v33-shots/`. Batas jujur: headless bukan HP asli Klein.
