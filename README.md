@@ -10,7 +10,7 @@ Kalahkan dia untuk menang.
 ## Cara main (3 langkah)
 1. **Gerak saja** — joystick sentuh / WASD / panah. Senjata auto-aim menembak sendiri.
 2. **Ambil permata 💎** yang dijatuhkan musuh untuk mengisi bar XP.
-3. **Naik level** — pilih 1 dari 3 kekuatan (tembakan ganda, lentera pengawal,
+3. **Naik level** — pilih 1 dari 4 kekuatan (tembakan ganda, lentera pengawal,
    ledakan cahaya, magnet, dll).
 
 Dash: tombol 💨 / Spasi (kebal sesaat). Elite muncul di menit 1:00 dan 1:58
@@ -1419,3 +1419,41 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   tidak memilih, nol overflow/console error, kerumunan 55 musuh),
   screenshot `test/qc-v29-shots/`. Batas jujur: cukup ringkas atau
   belum tetap verdict mata Klein di HP.
+
+## v30 — tweak referensi: item/drop/mekanik + penempatan UI
+- **Level-up 4 pilihan** campuran aktif/pasif/stat; reroll/eliminate/
+  hold tetap, eliminate hanya level-up (bukan peti); kartu yang
+  melengkapi resep Forge **menyala** + ikon hasil + ⚒SIAP.
+- **Peran skill** ◉ Dekat / ➤ Jauh / ✦ Menyebar: ikon kecil di kartu
+  level-up, tray HUD, dan pause.
+- **Gem merge cap 220**: permata XP aktif di atas cap digabung yang
+  terjauh dulu jadi tier warna/ukuran/angka (≥8 berlabel nilai);
+  total XP tidak hilang. **Magnet pity**: jaminan kristal pelangi
+  terjadwal ≤ menit 4 + elite setelah 3:30 bila belum drop;
+  **food pity** hati dari musuh biasa saat HP <35%.
+- **Peti elite/mini-boss** fisik baru + peti boss/arena: isi condong
+  upgrade dimiliki (bobot 3×), rangkap 2 upgrade 14%, Super pasif
+  pity 12% +8% per peti tanpa Super (cap 60%); semua maks =
+  koin+heal, tidak pernah kosong.
+- **Segel lebur** 🔥 ★+3 dari menu segel (jual juga) — segel keluar
+  dari pool run itu; pips ⬢⬡ n/cap jelas. Forge/Bengkel stasiun
+  fisik bisa **ditinggalkan** (Forge muncul lagi di dekat pemain);
+  peringatan jadwal 10 dtk termasuk magnet/heal; panah arah warna
+  beda per stasiun/drop (Forge amber, Bengkel mint, Slot violet,
+  Segel coral, Peti gold, Magnet merah, Heal peach).
+- **Penempatan HUD**: XP penuh atas + Lv kiri atas, HP di bawahnya,
+  tray aktif/pasif/segel kiri bawah HP (bukan bawah layar), timer
+  tengah atas, ★koin/kill kanan atas, special/dash kanan bawah
+  besar. Map 4 kartu sebaris, level-up 4 kartu sejajar, pause build
+  kiri + stat kanan, loadout hero besar kiri + grid kanan, results
+  ikon angka. Identitas Gerhana Amber orisinal — referensi hanya
+  mekanik/penempatan, tanpa aset/nama/teks salinan.
+- Save format tetap v28 (save lama aman); chip **v30**, `?v=30`,
+  cache SW v30.
+- Tes internal **225/225**, QC `node test/qc-v30.mjs` PASS (klik
+  nyata 844×390 + 740×360: title/loadout/map/HUD placement/
+  level-up 4/pause/segel lebur/slot/peti boss/results, kerumunan
+  55+ musuh + gem cap, save lama, nol overflow/console error),
+  screenshot `test/qc-v30-shots/`. Batas jujur: balance-sim analitik
+  belum memodelkan 4 kartu + peti elite (pemain sedikit lebih kuat);
+  rasa di HP asli tetap verdict Klein.
