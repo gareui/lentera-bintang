@@ -764,14 +764,14 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.88) 0%,rgba(8,6,28,.62) 38%,rgba(8,6,28,.08) 62%,rgba(8,6,28,.18) 100%),
       linear-gradient(180deg,rgba(8,6,28,.28),transparent 34%,transparent 66%,rgba(5,4,18,.72)),
-      url("assets-own/title-poster.jpg?v=28") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=29") center/cover no-repeat}
   .titleLayout{grid-template-columns:minmax(360px,620px) 1fr}
   .titleArt{display:none}
   .menuSub{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#cfc7ff;margin-top:1px}
   .menuitem.primary .menuSub{color:#ffe1a8}
   @media (orientation:landscape) and (max-height:480px){.menuSub{font-size:10.5px}}
   /* Kartu map memakai crop poster orisinal yang sama, diwarnai per dunia */
-  .mapArt{background:url("assets-own/title-poster.jpg?v=28") 78% 42%/cover no-repeat}
+  .mapArt{background:url("assets-own/title-poster.jpg?v=29") 78% 42%/cover no-repeat}
   .mapCard:nth-child(1) .mapArt{filter:saturate(1.02)}
   .mapCard:nth-child(2) .mapArt{background-position:58% 30%;filter:hue-rotate(38deg) saturate(.92) brightness(.94)}
   .mapCard:nth-child(3) .mapArt{background-position:92% 55%;filter:hue-rotate(-32deg) saturate(1.08) brightness(.9)}
@@ -1120,7 +1120,7 @@
     clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
       calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
     background-image:linear-gradient(rgba(13,11,38,.88),rgba(13,11,38,.94)),
-      url(assets-own/tekstur-reruntuhan-lentera.webp?v=28);
+      url(assets-own/tekstur-reruntuhan-lentera.webp?v=29);
     background-size:auto,340px 340px;
     box-shadow:inset 0 0 0 2px rgba(255,209,102,.34),inset 0 3px 0 rgba(255,183,3,.55),
       inset 0 -3px 0 rgba(255,93,115,.28),0 14px 34px rgba(0,0,0,.5)}
@@ -1145,10 +1145,10 @@
   .hudIc{display:inline-block;width:20px;height:20px;vertical-align:-5px}
   .hudIc .artIc{width:20px;height:20px}
   /* Analog: cakram lentera dengan ikon dash ilustrasi di tengah */
-  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=28);
+  #joyBase,#aimBase{background-image:url(assets-own/icons-pasif.webp?v=29);
     background-size:400% 300%;background-position:66.6% 50%;
     box-shadow:inset 0 0 0 3px rgba(255,209,102,.55),0 8px 22px rgba(0,0,0,.55)}
-  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=28);background-size:400% 400%;
+  #aimBase{background-image:url(assets-own/icons-aktif.webp?v=29);background-size:400% 400%;
     background-position:0% 33.3%}
   #joyKnob,#aimKnob{box-shadow:inset 0 0 0 2px var(--skinGlow),0 4px 14px rgba(0,0,0,.6)}
   #specialBtn,#dashBtn{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
@@ -1291,7 +1291,7 @@
   #menu{background:
       linear-gradient(90deg,rgba(5,4,18,.90) 0%,rgba(8,6,28,.64) 38%,rgba(8,6,28,.10) 62%,rgba(8,6,28,.20) 100%),
       linear-gradient(180deg,rgba(8,6,28,.30),transparent 34%,transparent 66%,rgba(5,4,18,.74)),
-      url("assets-own/title-poster.jpg?v=28") center/cover no-repeat}
+      url("assets-own/title-poster.jpg?v=29") center/cover no-repeat}
   #adrenWrap,#buildTray,.previewBox{border:none!important;
     background:linear-gradient(165deg,rgba(45,36,104,.72),rgba(20,17,52,.82));
     border-radius:14px;box-shadow:0 8px 24px rgba(5,3,24,.35)}
@@ -1591,7 +1591,7 @@
     #endBuild .buildSlot{width:26px;height:26px}
     .previewStats{grid-template-columns:repeat(3,minmax(0,1fr));font-size:10.5px;gap:4px}
     .previewStats span{padding:2px 3px;text-align:center;overflow:hidden;text-overflow:ellipsis}
-    .visualTags{display:none!important}
+    .visualTags,.equipTags{display:none!important}
     #endscreen .card{padding:8px 16px}
     #endStats{margin:8px 0 0;gap:8px}
     #endscreen .tag{margin:2px 0}
@@ -2055,6 +2055,37 @@
   .loadoutSum b{color:#ffd166}
   #setup .riskRow,#setup .chalRow{flex-wrap:wrap}
   #setup #prepRow{margin-top:4px}
+  /* ===== v29: diet teks — permukaan ikon+nama+angka, detail tap ⓘ ===== */
+  .infoDot{position:absolute;top:3px;right:3px;width:27px;height:27px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
+    color:#ffe7ba;background:rgba(23,20,58,.72);border:1.5px solid rgba(255,209,102,.65);
+    cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
+  .infoDot:active{transform:scale(.9)}
+  .opt,.choice,.rewardcard,.mapCard,.shopitem,.achCard,.collCard,.bengkelBtn,
+  .riskBtn,.chalChip,.prepChip,.variantCard,.attr,.poolChip,.collect{position:relative}
+  #detailPop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:rgba(8,6,26,.58);z-index:300;padding:16px;box-sizing:border-box}
+  #detailPop.show{display:flex}
+  .detailCard{position:relative;width:min(430px,94vw);max-height:84dvh;overflow-y:auto;
+    background:linear-gradient(165deg,#2b2163,#17143a);border:2px solid rgba(255,209,102,.6);
+    border-radius:18px;padding:18px 20px 16px;color:#fff3d6;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .detailCard h3{margin:0 34px 8px 0;font-size:19px;color:#ffd166}
+  .detailCard p{margin:0;font-size:15px;line-height:1.55;font-weight:650;white-space:pre-line}
+  #detailClose{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;
+    border:1.5px solid rgba(255,209,102,.65);background:rgba(23,20,58,.8);color:#ffe7ba;
+    font-size:17px;font-weight:950;cursor:pointer}
+  .visualTags{display:none!important}
+  .selectedMapLabel{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
+  .achCard small,.profileCard small,.saveBox small,#poolInfo small,.fragHead small{display:none}
+  .shopitem p{display:none}
+  #endscreen .endExtra{display:none}
+  .choice p,.rewardcard p{font-weight:950;color:#ffd166;font-size:16px}
+  #slotReward{text-align:center;line-height:1.4}
+  .loadoutSum{font-size:16px;letter-spacing:.1em}
+  .modeDesc,.poolHint,#poolInfo,.fragHead{position:relative;padding-right:30px}
+  .mapCard h3,.choice h3,.rewardcard h3,.shopitem h3{padding-right:24px}
+  .modeDesc .infoDot{top:50%;transform:translateY(-50%)}
 </style>
 </head>
 <body>
@@ -2106,7 +2137,7 @@
     <button id="dashBtn"><span>DASH</span></button>
     <div id="banner"></div>
     <div id="miniBanner"></div>
-    <div id="bossIntro"><div id="bossIntroName"></div><div id="bossIntroSub">KETUK UNTUK LEWATI</div></div>
+    <div id="bossIntro"><div id="bossIntroName"></div><div id="bossIntroSub">KETUK = LEWAT</div></div>
     <div id="tutorial" role="status"><span class="tutIc" id="tutIc">🕹</span><span id="tutText">Gerak</span><span class="tutDots" id="tutDots"><i></i><i></i><i></i><i></i></span><button id="tutSkip" aria-label="Lewati tutorial">✕</button></div>
   </div>
 
@@ -2124,13 +2155,13 @@
         </nav>
         </section>
       <section class="titleArt" aria-hidden="true">
-      <img class="keyart" src="assets-own/title-poster.jpg?v=28" alt="Key art Lentera Bintang" width="1600" height="900">
+      <img class="keyart" src="assets-own/title-poster.jpg?v=29" alt="Key art Lentera Bintang" width="1600" height="900">
       </section>
     </div>
     <footer class="titleFoot">
       <div id="metaBar"></div>
       <div id="nextGoal" role="status"></div>
-      <div class="titleMeta"><button class="dailyChip" id="dailyChip" aria-label="Misi Harian">☀ Misi 0/3</button><span class="versionchip">v28</span></div>
+      <div class="titleMeta"><button class="dailyChip" id="dailyChip" aria-label="Misi Harian">☀ 0/3</button><span class="versionchip">v29</span></div>
     </footer>
   </div>
 
@@ -2138,7 +2169,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Loadout</h2></div>
-      <div class="versionchip">v28</div></div>
+      <div class="versionchip">v29</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Portrait dan sprite karakter"></div>
@@ -2147,12 +2178,12 @@
           <div class="visualTags" id="visualTags"></div><div class="previewStats" id="previewStats"></div><div class="loadoutSum" id="loadoutSum"></div>
         </section>
         <div class="setupScroll">
-<section class="setupSection open"><button type="button" class="accHead"><span>Karakter</span><b class="accSum" id="sumChar"></b><i>▾</i></button><div class="accBody"><button type="button" class="menubtn" id="randomHeroBtn">🎲 Hero Acak</button><div class="optGrid" id="charOpts"></div></div></section>
+<section class="setupSection open"><button type="button" class="accHead"><span>Karakter</span><b class="accSum" id="sumChar"></b><i>▾</i></button><div class="accBody"><button type="button" class="menubtn" id="randomHeroBtn">🎲 Acak</button><div class="optGrid" id="charOpts"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Senjata Utama</span><b class="accSum" id="sumWeapon"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="weaponOpts"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Skill Awal</span><b class="accSum" id="sumSkill"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="skillOpts"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Pendamping</span><b class="accSum" id="sumComp"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="compOpts"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Pool Level-Up</span><b class="accSum" id="sumPool"></b><i>▾</i></button><div class="accBody"><p class="poolHint" id="poolHintSetup"></p><div class="poolGrid" id="poolOpts"></div></div></section>
-<section class="setupSection"><button type="button" class="accHead"><span>Bekal &amp; Alat</span><b class="accSum" id="sumPrep"></b><i>▾</i></button><div class="accBody"><div id="prepRow" aria-label="Persiapan: bekal dan alat bantu"><div class="prepGroup"><div class="prepLab">BEKAL · 1 RUN</div><div class="prepChips" id="bekalChips"></div></div><div class="prepGroup"><div class="prepLab">ALAT BANTU · Q</div><div class="prepChips" id="supportChips"></div></div></div></div></section>
+<section class="setupSection"><button type="button" class="accHead"><span>Bekal &amp; Alat</span><b class="accSum" id="sumPrep"></b><i>▾</i></button><div class="accBody"><div id="prepRow" aria-label="Persiapan: bekal dan alat bantu"><div class="prepGroup"><div class="prepLab">BEKAL</div><div class="prepChips" id="bekalChips"></div></div><div class="prepGroup"><div class="prepLab">ALAT · Q</div><div class="prepChips" id="supportChips"></div></div></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Modifier &amp; Tantangan</span><b class="accSum" id="sumRisk"></b><i>▾</i></button><div class="accBody"><div class="riskRow" id="riskRow" aria-label="Modifier risiko sukarela"></div><div class="chalRow" id="chalRow" aria-label="Tantangan preset sukarela"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Atribut <span id="attrPoints"></span>/5</span><b class="accSum" id="sumAttr"></b><i>▾</i></button><div class="accBody"><div class="attrGrid" id="attrGrid"></div></div></section>
 <section class="setupSection"><button type="button" class="accHead"><span>Jubah</span><b class="accSum" id="sumSkin"></b><i>▾</i></button><div class="accBody"><div class="optGrid" id="skinOpts"></div></div></section>
@@ -2171,7 +2202,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Pilih Map</h2></div>
-      <div class="versionchip">v28</div></div>
+      <div class="versionchip">v29</div></div>
       <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Terpilih: Padang Gerhana</span>
@@ -2181,12 +2212,12 @@
   </div>
   <div class="screen" id="levelup">
     <div class="card">
-      <h2>NAIK LEVEL</h2><p id="levelHint">⬆ Pilih 1 kartu</p>
+      <h2>NAIK LEVEL</h2><p id="levelHint">⬆ 1 kartu</p>
       <div id="choices"></div>
       <div id="rngTools">
-        <button class="rngBtn" id="rerollBtn" title="Ganti 3 pilihan"><span class="rngIc">↻</span>Reroll<b id="rerollN">2</b></button>
-        <button class="rngBtn" id="elimBtn" title="Buang 1 kartu dari run ini"><span class="rngIc">✕</span>Eliminate<b id="elimN">2</b></button>
-        <button class="rngBtn" id="holdBtn" title="Simpan 1 kartu untuk level berikutnya"><span class="rngIc">⚓</span>Hold<b id="holdN">1</b></button>
+        <button class="rngBtn" id="rerollBtn" title="Ganti 3 pilihan"><span class="rngIc">↻</span><b id="rerollN">2</b></button>
+        <button class="rngBtn" id="elimBtn" title="Buang 1 kartu dari run ini"><span class="rngIc">✕</span><b id="elimN">2</b></button>
+        <button class="rngBtn" id="holdBtn" title="Simpan 1 kartu untuk level berikutnya"><span class="rngIc">⚓</span><b id="holdN">1</b></button>
       </div>
     </div>
   </div>
@@ -2196,14 +2227,14 @@
       <h1 id="endTitle">Menang</h1>
       <p class="tag" id="endTag"></p>
       <div id="endStats">
-        <div class="stat"><b id="stTime">0:00</b><span>BERTAHAN</span></div>
-        <div class="stat"><b id="stKills">0</b><span>MUSUH KALAH</span></div>
-        <div class="stat"><b id="stLevel">1</b><span>LEVEL</span></div>
-        <div class="stat"><b id="stStars">★ 0</b><span>BINTANG</span></div>
+        <div class="stat"><b id="stTime">0:00</b><span>◷</span></div>
+        <div class="stat"><b id="stKills">0</b><span>✦</span></div>
+        <div class="stat"><b id="stLevel">1</b><span>⬆</span></div>
+        <div class="stat"><b id="stStars">★ 0</b><span>★</span></div>
       </div>
       <div id="endBreakdown" aria-label="Rincian bintang"></div>
       <div id="endBond"></div>
-      <div id="endBuild" aria-label="Build akhir"></div><div class="buildActions"><button class="menubtn" id="copyBuildBtn">⧉ Salin Build</button></div><input id="buildTextFallback" readonly aria-label="Teks build untuk disalin manual"><p class="endExtra" id="endExtra"></p>
+      <div id="endBuild" aria-label="Build akhir"></div><div class="buildActions"><button class="menubtn" id="copyBuildBtn">⧉ Build</button><button class="menubtn" id="endDetailBtn">ⓘ Rincian</button></div><input id="buildTextFallback" readonly aria-label="Teks build untuk disalin manual"><p class="endExtra" id="endExtra"></p>
       <div class="menubtns"><button class="bigbtn" id="retryBtn">▶ Ulang Setup Sama</button>
       <button class="menubtn" id="againBtn">↻ Main Lagi</button>
       <button class="menubtn" id="endShopBtn">Toko</button>
@@ -2224,7 +2255,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v28</span></div><h2>Karakter</h2>
+      <div class="brandline"><span class="versionchip">v29</span></div><h2>Karakter</h2>
       <div class="sheetgrid">
         <section class="portraitbox">
           <div class="previewArt" id="sheetPly" role="img" aria-label="Portrait dan sprite character sheet"></div>
@@ -2274,17 +2305,17 @@
         <select id="setDisplay"><option value="fullscreen">Penuh</option><option value="windowed">Jendela</option></select></div>
       <div class="saveBox">
         <label for="saveCode">Kode Save</label>
-        <textarea id="saveCode" rows="3" spellcheck="false" placeholder="Ekspor: kode muncul di sini · Impor: tempel kode di sini" aria-label="Kode save Lentera Bintang"></textarea>
-        <div class="saveBtns"><button class="toggle" id="exportSaveBtn">⧉ Ekspor + Salin</button><button class="toggle" id="importSaveBtn">Impor</button></div>
-        <small>Pindah HP/browser: ekspor, simpan kodenya, impor di tempat baru. Impor menimpa save ini (save lama dibackup dulu).</small>
+        <textarea id="saveCode" rows="3" spellcheck="false" placeholder="Kode save…" aria-label="Kode save Lentera Bintang"></textarea>
+        <div class="saveBtns"><button class="toggle" id="exportSaveBtn">⧉ Ekspor</button><button class="toggle" id="importSaveBtn">Impor</button></div>
+        <span class="infoDot" role="button" aria-label="Detail kode save" data-dt="Kode Save" data-db="Pindah HP/browser: ekspor, simpan kodenya, impor di tempat baru. Impor menimpa save ini (save lama dibackup dulu).">ⓘ</span>
       </div>
-      <div class="settingsversion">Lentera Bintang <span class="versionchip">v28</span></div>
+      <div class="settingsversion"><span class="versionchip">v29</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v28</span></div>
+      <div class="brandline"><span class="versionchip">v29</span></div>
       <h2>Toko</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">Gacha</button>
@@ -2319,7 +2350,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v28</span></div>
+      <div class="brandline"><span class="versionchip">v29</span></div>
       <h2>Koleksi</h2>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Aktif</button>
@@ -2349,7 +2380,7 @@
       <div id="pauseBuild"></div>
       <div class="menubtns">
         <button class="bigbtn" id="resumeBtn">▶ Lanjut</button>
-        <button class="menubtn" id="pauseBengkelBtn" style="display:none">⚒ Bengkel Tersimpan</button>
+        <button class="menubtn" id="pauseBengkelBtn" style="display:none">⚒ Bengkel</button>
         <button class="menubtn" id="pauseSettingsBtn">Pengaturan</button>
 
         <button class="menubtn" id="restartBtn">Ulang</button>
@@ -2375,9 +2406,9 @@
   <div class="screen" id="bengkel" style="display:none">
     <div class="card hubCard" style="width:min(780px,97vw);max-height:94vh;overflow-y:auto">
       <h2>Bengkel Bintang <span id="bengkelStars" style="color:#ffd166"></span></h2>
-      <div class="bengkelHead">UPGRADE TERARAH · GRATIS</div>
+      <div class="bengkelHead">⬆ GRATIS</div>
       <div class="bengkelGrid" id="bengkelUp"></div>
-      <div class="bengkelHead">ENCHANT ACAK · ★2 · DAMAGE/AREA/HASTE/KRITIK/MAGNET/NYAWA</div>
+      <div class="bengkelHead">✦ ENCHANT · ★2</div>
       <div class="bengkelGrid" id="bengkelEnchant"></div>
       <div class="slotBtns">
         <button class="bigbtn" id="bengkelEnhanceBtn" style="margin-top:0">Enhance +8%</button>
@@ -2402,12 +2433,32 @@
       <p class="slotInfo" id="slotInfoLine"></p>
     </div>
   </div>
+<div id="detailPop" role="dialog" aria-modal="true" aria-label="Detail"><div class="detailCard"><button id="detailClose" aria-label="Tutup detail">✕</button><h3 id="detailTitle"></h3><p id="detailBody"></p></div></div>
 </div>
 
 <script src="vendor/phaser.min.js?v=5.2"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+/* v29 diet teks: permukaan hanya ikon+nama pendek+angka keputusan;
+   deskripsi lengkap pindah ke panel detail tap ⓘ (tidak memilih kartu). */
+const escAttr=s=>String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const infoDot=(title,body)=>body?`<span class="infoDot" role="button" aria-label="Detail ${escAttr(title)}" data-dt="${escAttr(title)}" data-db="${escAttr(body)}">ⓘ</span>`:"";
+const shortNums=(desc,n=3)=>{const m=String(desc||"").match(/[+×\-−]?\d+(?:[.,]\d+)?%?/g);
+  return m?m.slice(0,n).join(" · "):"";};
+function showDetail(title,body){ const p=$("detailPop"); if(!p) return;
+  $("detailTitle").textContent=title||""; $("detailBody").textContent=body||"";
+  p.classList.add("show"); }
+function hideDetail(){ const p=$("detailPop"); if(p) p.classList.remove("show"); }
+document.addEventListener("click",e=>{
+  const d=e.target.closest&&e.target.closest(".infoDot");
+  if(d){ e.preventDefault(); e.stopPropagation();
+    showDetail(d.dataset.dt,d.dataset.db); return; }
+  if(e.target.id==="detailPop"||e.target.id==="detailClose") hideDetail();
+},true);
+const _endDetailBtn=$("endDetailBtn");
+if(_endDetailBtn) _endDetailBtn.addEventListener("click",()=>
+  showDetail("Rincian Run",(($("endTag")?.textContent||"")+"\n"+($("endExtra")?.textContent||"")).trim()));
 function showOnlyScreen(id){
   document.querySelectorAll(".screen").forEach(el=>{
     const on=el.id===id;
@@ -2460,7 +2511,7 @@ const fmt = s => Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 /* v16: save divalidasi penuh (sanitizeMeta di bawah, setelah data game
    terdefinisi). Save korup di-backup sebelum ditimpa; save lama sehat
    hanya bertambah field, progres tidak hilang. */
-const SAVE_VERSION=28; // v28 perbaikan playtest: banner, jackpot klaim, stasiun fisik, tanpa kebun, loadout
+const SAVE_VERSION=28; // v29 diet teks UI saja — format save tidak berubah, versi save tetap 28
 const numClamp=(v,def,min,max)=>{
   const n=typeof v==="number"?v:(typeof v==="string"&&v.trim()!==""?Number(v):NaN);
   return Number.isFinite(n)?clamp(Math.floor(n),min,max):def; };
@@ -2602,10 +2653,10 @@ function fragmentBonus(){
 function fragmentBonusLine(){
   const active=MAPS.filter(m=>fragSetDone(m.id))
     .map(m=>({padang:"+2% DMG",rawa:"+10 magnet",reruntuhan:"+6 nyawa",puncak:"+4% kritikal"}[m.id]));
-  if(active.length) return "Bonus fragmen: "+active.join(" · ");
+  if(active.length) return active.join(" · ");
   const near=MAPS.map(m=>({m,n:fragOwnedIn(m.id)})).filter(x=>x.n>0)
     .sort((a,b)=>b.n-a.n)[0];
-  return near?`Fragmen ${near.m.name} ${near.n}/4`:"";
+  return near?`${near.n}/4`:"";
 }
 const RISKS=[
  {id:"rapat",ic:"≋",name:"Ombak Rapat",desc:"Spawn rapat · ★+25%"},
@@ -2822,7 +2873,7 @@ function renderAchievements(box){
   renderDailyPanel(box); // v24 misi harian di panel Pencapaian
   const done=ACHIEVEMENTS.filter(a=>Meta.achievements[a.id]).length;
   const head=document.createElement("div"); head.className="achCard done"; head.style.gridColumn="1/-1";
-  head.innerHTML=`<b>🏆 ${done}/${ACHIEVEMENTS.length} pencapaian</b><small>Reward bintang langsung masuk saat tercapai.</small>`;
+  head.innerHTML=`<b>🏆 ${done}/${ACHIEVEMENTS.length}</b>`;
   box.appendChild(head);
   /* v16: belum selesai di atas, yang terdekat (rasio progres) paling atas */
   [...ACHIEVEMENTS].sort((a,b)=>{
@@ -2833,10 +2884,10 @@ function renderAchievements(box){
   }).forEach(a=>{
     const p=Math.min(a.prog(),a.goal), isDone=!!Meta.achievements[a.id];
     const d=document.createElement("div"); d.className="achCard"+(isDone?" done":"");
-    d.innerHTML=`<b>${isDone?"🏆":"☆"} ${a.name}</b><small>${a.desc}</small>
+    d.innerHTML=infoDot(a.name,a.desc)+`<b>${isDone?"🏆":"☆"} ${a.name}</b>
       <div class="achBar"><i style="width:${Math.round(p/a.goal*100)}%"></i></div>
       <div class="achMeta"><span>${p.toLocaleString("id-ID")}/${a.goal.toLocaleString("id-ID")}</span>
-      <span>${isDone?"SELESAI":"★ +"+a.stars}${a.unlock?" · "+unlockById(a.unlock).name:""}${a.poolUnlock?" · pool: "+upgradeById(a.poolUnlock).name:""}</span></div>`;
+      <span>${isDone?"✓":"★ +"+a.stars}${a.unlock?" · "+unlockById(a.unlock).name:""}${a.poolUnlock?" · "+upgradeById(a.poolUnlock).name:""}</span></div>`;
     box.appendChild(d);
   });
 }
@@ -2937,7 +2988,7 @@ function dailyProgress(type,amount,mode,match){
     }else if(m.reward.bekal){ Meta.stars+=8; rewardTxt="★+8 (bekal penuh)"; }
     else { Meta.stars+=m.reward.stars; rewardTxt="★+"+m.reward.stars; }
     saveMeta(); Snd.achievement();
-    showToast(`☀ <b>Misi Harian selesai</b> · ${m.label} · ${rewardTxt}`);
+    showToast(`☀ <b>${m.label}</b> · ${rewardTxt}`);
     syncMetaUI();
     return true;
   }
@@ -2949,7 +3000,8 @@ function renderDailyPanel(box){
   const doneN=missions.filter(m=>d.done[m.id]).length;
   const head=document.createElement("div"); head.className="achCard done";
   head.style.gridColumn="1/-1"; head.classList.add("dailyHead");
-  head.innerHTML=`<b>☀ Misi Harian · ${doneN}/3 selesai</b><small>Reset tengah malam · progres lintas run · reward langsung masuk.</small>`;
+  head.innerHTML=`<b>☀ ${doneN}/3</b>`+
+    infoDot("Misi Harian","Reset tengah malam · progres lintas run · reward langsung masuk.");
   box.appendChild(head);
   missions.forEach(m=>{
     const p=Math.min(d.prog[m.id]||0,m.target), isDone=!!d.done[m.id];
@@ -2958,7 +3010,7 @@ function renderDailyPanel(box){
     el.innerHTML=`<b>${isDone?"☀":"☆"} ${m.ic} ${m.label}</b>`+
       `<div class="achBar"><i style="width:${Math.round(p/m.target*100)}%"></i></div>`+
       `<div class="achMeta"><span>${p}/${m.target}</span>`+
-      `<span>${isDone?"SELESAI":dailyRewardText(m)}</span></div>`;
+      `<span>${isDone?"✓":dailyRewardText(m)}</span></div>`;
     box.appendChild(el);
   });
 }
@@ -3014,7 +3066,7 @@ function renderProfile(grid){
   ];
   rows.forEach(([label,val,note])=>{
     const d=document.createElement("div"); d.className="achCard profileCard";
-    d.innerHTML=`<b>${label}</b><div class="achMeta"><span style="font-size:17px;color:#ffd166">${val}</span></div><small>${note}</small>`;
+    d.innerHTML=infoDot(label,note)+`<b>${label}</b><div class="achMeta"><span style="font-size:17px;color:#ffd166">${val}</span></div>`;
     grid.appendChild(d);
   });
 }
@@ -3265,9 +3317,9 @@ function syncCharacterUI(){
   $("sheetName").textContent=c.name;
   $("sheetDesc").innerHTML=heroStoryHTML(c.id)+kitLinesHTML(c.id); // v26 kisah dulu di detail tap
   const bi=bondInfo(c.id);
-  $("sheetEquipped").innerHTML=`${kitFor(c.id).elementName} · R${Meta.ranks[c.id]||0} · Ikatan Lv${bi.lv} · ★${Meta.stars}`;
+  $("sheetEquipped").innerHTML=`${kitFor(c.id).elementName} · R${Meta.ranks[c.id]||0} · ♥Lv${bi.lv} · ★${Meta.stars}`;
   if($("sheetBond")) $("sheetBond").innerHTML=
-    `<div class="bondLab"><span>♥ Ikatan ${c.name} · Lv${bi.lv}</span><span>${bi.next==null?"MAX":bi.into+"/"+bi.need+" XP"}</span></div>
+    `<div class="bondLab"><span>♥ Lv${bi.lv}</span><span>${bi.next==null?"MAX":bi.into+"/"+bi.need+" XP"}</span></div>
      <div class="bondBar"><i style="width:${bi.next==null?100:Math.round(bi.into/bi.need*100)}%"></i></div>
      <div class="bondHint">${bondBonusText(bi.lv)}${bi.lv<10?" · Lv"+(bi.lv+1)+": "+bondBonusText(bi.lv+1):""}</div>`;
   $("sheetEquipTags").innerHTML=visualTagsFor().map(t=>`<span>${t}</span>`).join("");
@@ -3286,7 +3338,7 @@ function syncCharacterUI(){
     const owned=!!Meta.collection[u.id], eq=Meta.equipped[u.kind]===u.id;
     const b=document.createElement("button");
     b.className="collect"+(eq?" equipped":"")+(owned?"":" locked");
-    b.innerHTML=`<span class="ic">${owned?unlockIcon(u):"?"}</span><b>${owned?u.name:"???"}</b><small>${owned?u.desc:""}</small>`;
+    b.innerHTML=(owned?infoDot(u.name,u.desc):"")+`<span class="ic">${owned?unlockIcon(u):"?"}</span><b>${owned?u.name:"???"}</b><small>${owned?shortNums(u.desc,2):"★10"}</small>`;
     b.title=owned?u.desc:"";
     b.onclick=()=>{ b.classList.toggle("open"); Snd.gem(2); };
     grid.appendChild(b);
@@ -3299,7 +3351,7 @@ function syncVariantGallery(){
     const owned=!!Meta.collection[u.id], eq=Meta.equipped.character===u.id;
     const b=document.createElement("button");
     b.className="variantCard"+(eq?" sel":"")+(owned?"":" locked");
-    b.innerHTML=`${portraitArt(u.id)}<b>${u.name}</b><small>${owned?u.rarity:"Terkunci"}</small>`;
+    b.innerHTML=`${portraitArt(u.id)}<b>${owned?u.name:"???"}</b><small>${owned?u.rarity:"★10"}</small>`;
     b.onclick=()=>{
       window.__sheetVariant=u.id;
       $("sheetPreviewLabel").textContent="";
@@ -3333,7 +3385,7 @@ let _saveFailAt=0;
 function saveFailedToast(){
   const now=Date.now();
   if(now-_saveFailAt<30000) return; _saveFailAt=now;
-  showToast("⚠ <b>Save gagal</b> — penyimpanan browser penuh/diblokir");
+  showToast("⚠ <b>Save gagal</b>");
 }
 function saveSettings(){ if(!store.set("settings",Settings)) saveFailedToast(); }
 /* v25 aksesibilitas: kelas body dari Settings, diterapkan tiap sync UI
@@ -3403,7 +3455,7 @@ function syncSettingsUI(){
 function syncMetaUI(){
   ensureDaily(); // v24 reset tengah malam saat UI disegarkan
   const dc=$("dailyChip");
-  if(dc) dc.textContent=`☀ Misi ${dailyDoneCount()}/3`;
+  if(dc) dc.textContent=`☀ ${dailyDoneCount()}/3`;
   $("metaBar").innerHTML=
     `<span class="metachip">★ ${Meta.stars}</span>`+
     `<span class="metachip">♛ ${Meta.wins}</span>`+
@@ -3413,7 +3465,7 @@ function syncMetaUI(){
   $("shopStars").textContent=`★ ${Meta.stars}`;
   const ng=$("nextGoal");
   if(ng){ const g=nextGoal();
-    ng.innerHTML=g?g.text:"🎯 <b>Semua pencapaian selesai</b> — kejar rekor!"; }
+    ng.innerHTML=g?g.text:"🎯 <b>★ MAX</b>"; }
   if($("pityInfo")) $("pityInfo").textContent=`EPIC+ ≤${Math.max(1,10-Meta.pity)}`;
   if($("gacha1Btn")){ $("gacha1Btn").disabled=Meta.stars<10; $("gacha1Btn").style.opacity=Meta.stars<10?.45:1;
     $("gacha10Btn").disabled=Meta.stars<90; $("gacha10Btn").style.opacity=Meta.stars<90?.45:1; }
@@ -3422,7 +3474,7 @@ function syncMetaUI(){
     const lv=Meta.perks[perk.id]||0, maxed=lv>=perk.cost.length;
     const cost=maxed?null:perk.cost[lv];
     const div=document.createElement("div"); div.className="shopitem";
-    div.innerHTML=`<div class="ic">${artIcon(perk.iconId||perk.id)}</div><h3>${perk.name}</h3><p>${perk.desc}</p>
+    div.innerHTML=infoDot(perk.name,perk.desc)+`<div class="ic">${artIcon(perk.iconId||perk.id)}</div><h3>${perk.name}</h3>
       <div class="perkArrow">${perk.fmt(lv)}${maxed?"":" → <b>"+perk.fmt(lv+1)+"</b>"}</div>
       <div class="metachip">Lv ${lv}/${perk.cost.length}</div><br>
       <button class="menubtn" ${maxed||Meta.stars<cost?"disabled style='opacity:.45'":""}>
@@ -3435,7 +3487,7 @@ function syncMetaUI(){
   });
   const rb=$("refundBtn");
   if(rb){ const spent=perkSpent();
-    rb.textContent=rb.dataset.armed?`Yakin? Kembali ★${spent}`:`Reset Peningkatan · kembali ★${spent}`;
+    rb.textContent=rb.dataset.armed?`Yakin? ★${spent}`:`↺ Reset · ★${spent}`;
     rb.disabled=spent===0; rb.style.opacity=spent===0?.45:1;
     rb.onclick=()=>{
       if(!rb.dataset.armed){ rb.dataset.armed="1"; syncMetaUI(); return; }
@@ -3454,9 +3506,9 @@ function optButton(item,selected,locked,onClick){
   const b=document.createElement("button");
   b.className="opt"+(selected?" sel":"")+(locked?" locked":"");
   b.title=locked?"":(item.cardDesc||item.desc||"");
-  const sd=item.shortDesc||((item.desc||"").match(/[+\-]?\d+(?:[.,]\d+)?%?/g)||[]).slice(0,2).join(" · ");
+  const sd=item.shortDesc||shortNums(item.desc,2);
   b.innerHTML=locked&&item.lockedHtml?item.lockedHtml
-    :`${locked?"":(item.art||"")}<b>${locked?"Terkunci":item.name}</b><small>${locked?"":sd}</small>`;
+    :`${locked?"":infoDot(item.name,item.cardDesc||item.desc)}${locked?"":(item.art||"")}<b>${locked?"???":item.name}</b><small>${locked?"★10":sd}</small>`;
   b.onclick=()=>{ if(locked){ Snd.denied(); return; } onClick(); };
   return b;
 }
@@ -3478,19 +3530,20 @@ function syncSetupUI(){
   if($("sumChar")){ $("sumChar").textContent=c.name; $("sumSkill").textContent=startSkill().name;
     $("sumAttr").textContent=attrTotal+"/5"; $("sumWeapon").textContent=w.name;
     $("sumSkin").textContent=sk.name;
-    if($("sumComp")) $("sumComp").textContent=currentCompanion()?currentCompanion().name+" Lv"+compLv(currentCompanion().id):"Tanpa";
+    if($("sumComp")) $("sumComp").textContent=currentCompanion()?currentCompanion().ic+" Lv"+compLv(currentCompanion().id):"○";
     const bk=bekalById(Meta.setup.bekal), sp=currentSupport();
-    if($("sumPrep")) $("sumPrep").textContent=(bk&&bekalStock(bk.id)>0?bk.name:"Tanpa bekal")+
-      (sp?" · "+sp.name:"");
+    if($("sumPrep")) $("sumPrep").textContent=(bk&&bekalStock(bk.id)>0?bk.ic+" "+bk.short:"○")+
+      (sp?" · "+sp.ic+" "+sp.short:"");
     const rsk=activeRisks(), chl=currentChallenge();
     if($("sumRisk")) $("sumRisk").textContent=
-      (rsk.length?rsk.map(r=>r.name).join(", "):"Tanpa modifier")+(chl?" · "+chl.name:"");
-    if($("loadoutSum")) $("loadoutSum").innerHTML=
-      `⚔ <b>${w.name}</b> · ✦ <b>${startSkill().name}</b><br>`+
-      `${currentCompanion()?currentCompanion().ic+" <b>"+currentCompanion().name+"</b>":"○ Tanpa pendamping"}`+
-      `${bk&&bekalStock(bk.id)>0?" · "+bk.ic+" <b>"+bk.name+"</b>":""}`+
-      `${sp?" · "+sp.ic+" <b>"+sp.name+"</b>":""}`+
-      `${rsk.length?"<br>⚠ "+rsk.map(r=>r.name).join(", "):""}${chl?" · "+chl.ic+" "+chl.name:""}`; }
+      (rsk.length?rsk.map(r=>r.ic).join(" "):"○")+(chl?" · "+chl.ic+" "+chl.short:"");
+    if($("loadoutSum")){ const ls=$("loadoutSum");
+      ls.innerHTML=["⚔","✦",currentCompanion()?currentCompanion().ic:"○",
+        bk&&bekalStock(bk.id)>0?bk.ic:"○",sp?sp.ic:"○",
+        rsk.length?"⚠×"+rsk.length:"",chl?chl.ic:""].filter(Boolean).join(" · ");
+      ls.title=[w.name,startSkill().name,currentCompanion()?.name,
+        bk&&bekalStock(bk.id)>0?bk.name:"",sp?.name,
+        ...rsk.map(r=>r.name),chl?.name].filter(Boolean).join(" · "); } }
   renderPoolSetup();
   const stF=baseStats(), biF=bondInfo(c.id);
   if($("previewStats")){ /* v16: chip senjata/jubah redundan dibuang (sudah di
@@ -3518,8 +3571,8 @@ function syncSetupUI(){
   };
   fill("charOpts",UNLOCKS.filter(u=>u.kind==="character").map(u=>Object.assign({},u,
     {art:portraitArt(u.id),cardDesc:`${kitFor(u.id).style} · ${kitFor(u.id).elementName}`,
-     shortDesc:`${kitFor(u.id).elementName}${Meta.ranks[u.id]?" · R"+Meta.ranks[u.id]:""} · Ikatan Lv${bondInfo(u.id).lv}`,
-     lockedHtml:`${portraitArt(u.id)}<b>???</b><small class="lockReq">Gacha ★10 / Peti Gerhana</small>`})),"character");
+     shortDesc:`${kitFor(u.id).elementName}${Meta.ranks[u.id]?" R"+Meta.ranks[u.id]:""} ♥${bondInfo(u.id).lv}`,
+     lockedHtml:`${portraitArt(u.id)}<b>???</b><small class="lockReq">★10</small>`})),"character");
   const wbox=$("weaponOpts"); wbox.innerHTML="";
   UNLOCKS.filter(u=>u.kind==="weapon").map(u=>Object.assign({},u,{art:artIcon(u.id)})).forEach(u=>{
     const bad=!weaponAllowed(u.id,c.id);
@@ -3542,7 +3595,7 @@ function syncSetupUI(){
   const cbox=$("compOpts"); if(cbox){ cbox.innerHTML="";
     const noneB=document.createElement("button");
     noneB.className="opt"+(Meta.setup.companion==="none"||!currentCompanion()?" sel":"");
-    noneB.innerHTML=`<span class="compIc" style="color:#aaa0e8">○</span><b>Tanpa Pendamping</b><small>Sendiri saja</small>`;
+    noneB.innerHTML=`<span class="compIc" style="color:#aaa0e8">○</span><b>Tanpa</b><small>—</small>`;
     noneB.onclick=()=>{ Meta.setup.companion="none"; saveMeta(); syncSetupUI(); Snd.gem(2); };
     cbox.appendChild(noneB);
     COMPANIONS.forEach(cp=>{
@@ -3552,8 +3605,9 @@ function syncSetupUI(){
       const b=document.createElement("button");
       b.className="opt"+(sel?" sel":"")+(un?"":" locked");
       b.dataset.comp=cp.id;
-      b.innerHTML=`<span class="compIc" style="color:${un?cp.color:"#3d3578"};font-size:${22+lv*4}px">${cp.ic}</span>`+
-        `<b>${cp.name}${un?` <span class="compLv">Lv${lv}</span>`:""}</b><small>${un?compDesc(cp):cp.req+(Meta.stars>=cp.price?" · ketuk: buka ★"+cp.price:"")}</small>`;
+      b.innerHTML=infoDot(cp.name,compDesc(cp)+"\n"+cp.req)+
+        `<span class="compIc" style="color:${un?cp.color:"#3d3578"};font-size:${22+lv*4}px">${cp.ic}</span>`+
+        `<b>${cp.name}${un?` <span class="compLv">Lv${lv}</span>`:""}</b><small>${un?shortNums(compDesc(cp)):cp.req}</small>`;
       b.onclick=()=>{
         if(un){ Meta.setup.companion=cp.id; saveMeta(); syncSetupUI(); Snd.level(); }
         else if(Meta.stars>=cp.price){ Meta.stars-=cp.price; Meta.companions[cp.id]=true;
@@ -3565,15 +3619,15 @@ function syncSetupUI(){
       if(un){ /* v19 naik level pendamping dibeli bintang */
         const up=document.createElement("button"); up.className="compUpBtn";
         up.dataset.compUp=cp.id;
-        if(lv>=3){ up.textContent="Lv3 · MAX"; up.disabled=true; }
+        if(lv>=3){ up.textContent="Lv3 MAX"; up.disabled=true; }
         else { const cost=COMP_UP_COST[lv];
-          up.textContent=`Naik Lv${lv+1} · ★${cost}`;
+          up.textContent=`⬆ Lv${lv+1} · ★${cost}`;
           up.disabled=Meta.stars<cost;
           up.onclick=()=>{ if(Meta.stars<cost){ Snd.denied(); return; }
             Meta.stars-=cost; Meta.compLv[cp.id]=lv+1;
             Meta.setup.companion=cp.id; saveMeta(); syncMetaUI(); syncSetupUI();
             if(window.LB) window.LB.syncCompanionSprite();
-            showToast(`${cp.ic} <b>${cp.name} Lv${lv+1}</b> · ${compDesc(cp)} · ★−${cost}`);
+            showToast(`${cp.ic} <b>${cp.name} Lv${lv+1}</b> · ★−${cost}`);
             Snd.level(); }; }
         wrap.appendChild(up);
       }
@@ -3585,7 +3639,7 @@ function syncSetupUI(){
   const ag=$("attrGrid"); ag.innerHTML="";
   ATTRS.forEach(a=>{
     const div=document.createElement("div"); div.className="attr";
-    div.innerHTML=`<b>${Meta.setup.attrs[a.id]}</b><span>${a.name}</span><small style="display:block;color:#aaa0e8;font-weight:700">${a.desc}</small>
+    div.innerHTML=infoDot(a.name,a.desc)+`<b>${Meta.setup.attrs[a.id]}</b><span>${a.name}</span><small style="display:block;color:#ffd166;font-weight:900">${shortNums(a.desc,1)}</small>
       <div class="attrBtns"><button aria-label="Kurangi ${a.name}">−</button><button aria-label="Tambah ${a.name}">+</button></div>`;
     const [minus,plus]=div.querySelectorAll("button");
     minus.onclick=()=>{ if(Meta.setup.attrs[a.id]>0){Meta.setup.attrs[a.id]--;saveMeta();syncSetupUI();} };
@@ -3608,11 +3662,12 @@ function renderPrep(){
     b.onclick=onClick; parent.appendChild(b); return b; };
   const bekalOff=Meta.setup.challenge==="tanpabekal"; // v20 tantangan Tanpa Bekal
   chip(bc,Meta.setup.bekal==="none"||bekalOff,bekalOff?"off":"",
-    "<b>○ Tanpa</b><small>"+(bekalOff?"tantangan":"—")+"</small>","Tanpa bekal",
+    "<b>○ Tanpa</b><small>"+(bekalOff?"⊘":"—")+"</small>","Tanpa bekal",
     ()=>{ Meta.setup.bekal="none"; saveMeta(); syncMapUI(); syncSetupUI(); Snd.gem(2); },{bekal:"none"});
   BEKAL.forEach(bk=>{
     const stock=bekalStock(bk.id), sel=Meta.setup.bekal===bk.id&&stock>0;
     chip(bc,sel&&!bekalOff,(stock?"":"empty")+(bekalOff?" off":""),
+      infoDot(bk.name,`${bk.name}: ${bk.fx} · stok ${stock}/${BEKAL_CAP}`)+
       `<b>${bk.ic} ${bk.short} ×${stock}</b><small>${bk.desc}</small>`,
       `${bk.name}: ${bk.fx} · stok ${stock}/${BEKAL_CAP} · dari menang/elite`,
       ()=>{ if(bekalOff){ Snd.denied();
@@ -3627,6 +3682,7 @@ function renderPrep(){
   SUPPORTS.forEach(sp=>{
     const un=supportUnlocked(sp.id), sel=Meta.setup.support===sp.id&&un;
     chip(sc,sel,un?"":"locked",
+      infoDot(sp.name,`${sp.name} · CD ${sp.cd}s${un?"":" · "+sp.req}`)+
       `<b>${un?sp.ic:"🔒"} ${sp.short}</b><small>${un?sp.desc:sp.req}</small>`,
       `${sp.name}: ${{perisai:"kebal 3 detik",lompat:"dash i-frame ekstra",jaring:"magnet semua permata"}[sp.id]} · cooldown ${sp.cd} detik · tombol HUD / Q${un?"":" · terbuka: "+sp.req}`,
       ()=>{ if(!un){ Snd.denied();
@@ -3651,8 +3707,10 @@ function syncMapUI(){
         Meta.setup.mode=m.id; saveMeta(); syncMapUI(); Snd.level(); };
       mr.appendChild(b);
     });
-    $("modeDesc").textContent=currentMode().desc+
-      " Rekor "+currentMap().name+": "+recordText(Meta.setup.mode,Meta.setup.map)+".";
+    $("modeDesc").innerHTML=(shortNums(currentMode().desc,3)||currentMode().name)+
+      " · 🏆 "+recordText(Meta.setup.mode,Meta.setup.map)+
+      infoDot(currentMode().name,currentMode().desc+
+        "\nRekor "+currentMap().name+": "+recordText(Meta.setup.mode,Meta.setup.map));
   }
   const grid=$("mapGrid"); grid.innerHTML="";
   MAPS.forEach(m=>{
@@ -3661,9 +3719,10 @@ function syncMapUI(){
     b.className="mapCard"+(Meta.setup.map===m.id?" sel":"")+(locked?" locked":"");
     b.dataset.map=m.id;
     b.title=locked?"Terkunci — menang di Reruntuhan Lentera dulu":m.desc+" "+m.foes;
-    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera",puncak:"puncak-gerhana"}[m.id]}.webp?v=28);background-size:cover;background-position:center"></div>
+    b.innerHTML=`<div class="mapArt" style="--m1:${m.m1};--m2:${m.m2};background-image:url(assets-own/tekstur-${{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera",puncak:"puncak-gerhana"}[m.id]}.webp?v=29);background-size:cover;background-position:center"></div>
       <div class="mapBody"><h3>${locked?"🔒 ":""}${m.name}</h3>
-      <div class="mapMeta"><span>${Meta.setup.mode==="fajar"?"✦ 1.000 kill":"◷ "+fmt(m.dur)}</span><span>${m.diff}</span><span>${locked?"Menang Reruntuhan dulu":Meta.setup.mode==="fajar"?"Spawn standar · meta netral":{padang:"Seimbang",rawa:"XP +25% · cepat +10%",reruntuhan:"DMG +15% · HP +22%",puncak:"DMG +20% · HP +35% · ★+4"}[m.id]}</span><span class="bossChip">${Meta.setup.mode==="fajar"?"◆ Tanpa boss":m.boss.replace("Boss: ","◆ ")}</span><span class="recordChip">🏆 ${recordText(Meta.setup.mode,m.id)}</span></div></div>`;
+      <div class="mapMeta"><span>${Meta.setup.mode==="fajar"?"✦ 1.000":"◷ "+fmt(m.dur)}</span><span>${m.diff}</span><span>${locked?"🔒 Reruntuhan":Meta.setup.mode==="fajar"?"◆ netral":{padang:"—",rawa:"XP+25% ➤+10%",reruntuhan:"DMG+15% ♥+22%",puncak:"DMG+20% ♥+35% ★+4"}[m.id]}</span><span class="bossChip">${Meta.setup.mode==="fajar"?"◆ —":m.boss.replace("Boss: ","◆ ")}</span><span class="recordChip">🏆 ${recordText(Meta.setup.mode,m.id)}</span></div></div>`+
+      infoDot(m.name,m.desc+"\n"+m.mod+"\n"+m.foes+"\n"+m.boss);
     b.onclick=()=>{ if(locked){ Snd.denied();
         showToast("🔒 <b>Puncak Gerhana</b> — menang di Reruntuhan Lentera dulu"); return; }
       Meta.setup.map=m.id; saveMeta(); syncMapUI(); Snd.level(); };
@@ -3675,7 +3734,7 @@ function syncMapUI(){
       const b=document.createElement("button"); const on=!!Meta.setup.risks[r.id];
       b.className="riskBtn"+(on?" sel":""); b.dataset.risk=r.id;
       b.setAttribute("aria-pressed",on?"true":"false");
-      b.innerHTML=`<span class="riskIc">${r.ic}</span>${r.name}<small>${r.desc}</small>`;
+      b.innerHTML=infoDot(r.name,r.name+" — "+r.desc)+`<span class="riskIc">${r.ic}</span>${r.name}<small>${r.desc}</small>`;
       b.onclick=()=>{ Meta.setup.risks[r.id]=!Meta.setup.risks[r.id];
         saveMeta(); syncMapUI(); syncSetupUI(); Snd.gem(on?2:4); };
       rr.appendChild(b);
@@ -3695,7 +3754,7 @@ function syncMapUI(){
       cr.appendChild(b); };
     mk("none",Meta.setup.challenge==="none","<b>○ Tanpa</b><small>—</small>","Tanpa tantangan");
     CHALLENGES.forEach(c=>mk(c.id,Meta.setup.challenge===c.id,
-      `<b>${c.ic} ${c.short}</b><small>${c.desc}</small>`,
+      infoDot(c.name,c.name+" — "+c.desc)+`<b>${c.ic} ${c.short}</b><small>${c.desc}</small>`,
       c.name+": "+c.desc+(Meta.setup.mode==="fajar"
         ?" · Di Lomba Fajar bonus bintang tantangan mati"+(c.id==="gerombolan"?" + spawn/XP standar":"")
         :"")));
@@ -3714,7 +3773,7 @@ function syncMapUI(){
   /* v19 rekor tetap di chip kartu + modeDesc; footer ringkas agar
      persiapan muat tanpa memotong kartu map di layar pendek */
   $("selectedMapLabel").textContent=sel.name+" · "+currentMode().name+riskTxt+prepTxt;
-  $("startRunBtn").textContent="MULAI — "+sel.name.toUpperCase()+" · "+currentMode().name.toUpperCase();
+  $("startRunBtn").textContent="▶ MULAI · "+sel.name.toUpperCase();
 }
 /* v16: fade bawah accordion = petunjuk masih bisa scroll */
 function updateScrollFade(){
@@ -3927,7 +3986,7 @@ function artIcon(id){
     const i=ART_ICON_ORDER[cat].indexOf(id); if(i<0) continue;
     const [file,cols,rows]=ART_SHEETS[cat];
     const idx=cat==="ultimate"?i+6:i, c=idx%cols, r=Math.floor(idx/cols);
-    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=28);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
+    return `<span class="artIc" style="background-image:url(assets-own/${file}.webp?v=29);background-size:${cols*100}% ${rows*100}%;background-position:${cols>1?c/(cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%"></span>`;
   }
   if(id==="fallback-heal") return artIcon("hp");
   if(id==="fallback-star") return artIcon("nova");
@@ -3938,16 +3997,16 @@ function artIcon(id){
 }
 const HERO_ORDER=["penjaga","tabib","pemburu","arsitek","penyanyi","ksatria","peramal"]; // v27
 function portraitArt(heroId,cls="optPortrait"){
-  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=28);background-size:400% 300%;background-position:0% 0%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/hero-${heroId}.webp?v=29);background-size:400% 300%;background-position:0% 0%"></span>`;
 }
 /* v10.1: ikon Slot Gerhana khusus (api,es,petir,racun,lentera,mata bulan,bintang wild) */
 function slotArt(idx){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=28);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
+  return `<span class="artIc" style="background-image:url(assets-own/icons-slot.webp?v=29);background-size:400% 200%;background-position:${c/3*100}% ${r*100}%"></span>`;
 }
 function propArt(idx,cls="artIc"){
   const c=idx%4,r=Math.floor(idx/4);
-  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=28);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
+  return `<span class="${cls}" style="background-image:url(assets-own/props.webp?v=29);background-size:400% 300%;background-position:${c/3*100}% ${r/2*100}%"></span>`;
 }
 function unlockIcon(u){
   if(u.kind==="character") return portraitArt(u.id);
@@ -3975,10 +4034,10 @@ function updateArtPreview(){
     const i=Math.max(0,HERO_ORDER.indexOf(heroId)), c=i%3, r=Math.floor(i/3);
     /* v27: portrait Peramal sel tunggal terpisah, 6 hero lama tetap sheet 3x2 */
     const pbg=heroId==="peramal"
-      ?`<span class="pbg" style="background-image:url(assets-own/portrait-peramal.webp?v=28);background-size:100% 100%;background-position:50% 50%"></span>`
-      :`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=28);background-position:${c*50}% ${r*100}%"></span>`;
+      ?`<span class="pbg" style="background-image:url(assets-own/portrait-peramal.webp?v=29);background-size:100% 100%;background-position:50% 50%"></span>`
+      :`<span class="pbg" style="background-image:url(assets-own/portrait-6-hero.webp?v=29);background-position:${c*50}% ${r*100}%"></span>`;
     el.innerHTML=pbg+
-      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=28);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
+      `<span class="pspr" style="background-image:url(assets-own/hero-${heroId}.webp?v=29);background-position:0% ${row*50}%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.65)) hue-rotate(${hueShift}deg) saturate(1.12)"></span>`;
   };
   paint($("plyPreview"),Meta.equipped.character,0);
   paint($("sheetPly"),hero,sheetPoseRow);
@@ -4553,8 +4612,8 @@ function poolToggleClick(id,rerender){
   if(!r.ok){ Snd.denied(); showToast("⊘ "+r.reason); return false; }
   Snd.gem(r.banned?2:4);
   const u=upgradeById(id);
-  showToast(r.banned?`⊘ <b>${u.name}</b> nonaktif dari pool (${poolBanCount()}/${POOL_BAN_MAX})`
-                    :`✦ <b>${u.name}</b> aktif lagi di pool`);
+  showToast(r.banned?`⊘ <b>${u.name}</b> OFF (${poolBanCount()}/${POOL_BAN_MAX})`
+                    :`● <b>${u.name}</b> ON`);
   if(rerender) rerender();
   return true;
 }
@@ -4562,10 +4621,11 @@ function poolToggleClick(id,rerender){
 function renderPoolSetup(){
   const box=$("poolOpts"); if(!box) return;
   const hero=Meta.equipped.character, sig=SIGNATURE_SKILL[hero];
-  if($("sumPool")) $("sumPool").textContent=poolBanCount()?("−"+poolBanCount()+"/"+POOL_BAN_MAX+" nonaktif"):"Semua aktif";
-  if($("poolHintSetup")) $("poolHintSetup").textContent=
-    "Ketuk untuk menonaktifkan maks "+POOL_BAN_MAX+" skill dari pilihan level-up. "+
-    "Skill khas "+equippedUnlock("character").name+" tidak bisa dinonaktifkan (jalur Terbangun).";
+  if($("sumPool")) $("sumPool").textContent=poolBanCount()?("⊘"+poolBanCount()+"/"+POOL_BAN_MAX):"●";
+  if($("poolHintSetup")) $("poolHintSetup").innerHTML=
+    "⊘ maks "+POOL_BAN_MAX+infoDot("Pool Level-Up",
+      "Ketuk untuk menonaktifkan maks "+POOL_BAN_MAX+" skill dari pilihan level-up. "+
+      "Skill khas "+equippedUnlock("character").name+" tidak bisa dinonaktifkan (jalur Terbangun).");
   box.innerHTML="";
   UPGRADES.forEach(u=>{
     const banned=isPoolBanned(u.id), isSig=u.id===sig;
@@ -4577,9 +4637,9 @@ function renderPoolSetup(){
     b.setAttribute("aria-pressed",banned?"true":"false");
     b.disabled=isSig||locked;
     b.innerHTML=`${artIcon(u.id)}<span>${locked?"???":d.name}<small>${
-      locked?"🔒 Pencapaian "+achById(u.unlockAch).name:
-      isSig?"KHAS · jalur Terbangun":banned?"NONAKTIF dari pool":
-      (u.kind==="active"?"Aktif":"Pasif")+(u.exclusive?" · khas "+unlockById(u.exclusive).name:"")+" · ketuk: nonaktifkan"
+      locked?"🔒 "+achById(u.unlockAch).name:
+      isSig?"KHAS":banned?"⊘ OFF":
+      (u.kind==="active"?"● Aktif":"○ Pasif")+(u.exclusive?" · "+unlockById(u.exclusive).name:"")
     }</small></span>`;
     b.onclick=()=>poolToggleClick(u.id,()=>{ renderPoolSetup(); });
     box.appendChild(b);
@@ -4668,7 +4728,7 @@ async function copyBuildText(text,btn,fallbackEl){
       try{ ok=document.execCommand("copy"); }catch(e){ ok=false; } }
   }
   if(btn) btn.textContent=ok?"✓ Build Tersalin":"⧉ Salin Build (teks di bawah)";
-  showToast(ok?"⧉ <b>Build tersalin</b>":"⧉ <b>Salin manual</b> — teks build tampil di bawah");
+  showToast(ok?"⧉ <b>Tersalin</b>":"⧉ <b>Salin manual</b>");
   Snd.gem(ok?5:2);
   return ok;
 }
@@ -4679,20 +4739,20 @@ class Play extends Phaser.Scene{
   constructor(){ super("play"); }
   preload(){
     // v9: sheet art mini pixel (WebP) — hero 4x3, musuh/boss 4 frame, props, tekstur
-    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=28",{frameWidth:208,frameHeight:176}));
+    HERO_ORDER.forEach(h=>this.load.spritesheet("hero-"+h,"assets-own/hero-"+h+".webp?v=29",{frameWidth:208,frameHeight:176}));
     ["husk","charger","splitter","sprinter","cultist","leech","warden","summoner","spitter","shade"]
-      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=28",{frameWidth:208,frameHeight:176}));
-    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=28",{frameWidth:232,frameHeight:200});
+      .forEach(t=>this.load.spritesheet("enemy-"+t,"assets-own/enemy-"+t+".webp?v=29",{frameWidth:208,frameHeight:176}));
+    this.load.spritesheet("enemy-brute","assets-own/enemy-brute.webp?v=29",{frameWidth:232,frameHeight:200});
     ["padang","rawa","reruntuhan","puncak"].forEach(m=>{ // v26
-      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=28",{frameWidth:272,frameHeight:240});
-      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera",puncak:"puncak-gerhana"}[m]+".webp?v=28");
+      this.load.spritesheet("boss-"+m,"assets-own/boss-"+m+".webp?v=29",{frameWidth:272,frameHeight:240});
+      this.load.image("tekstur-"+m,"assets-own/tekstur-"+{padang:"padang-gerhana",rawa:"rawa-kabut",reruntuhan:"reruntuhan-lentera",puncak:"puncak-gerhana"}[m]+".webp?v=29");
     });
-    this.load.spritesheet("props","assets-own/props.webp?v=28",{frameWidth:256,frameHeight:256});
+    this.load.spritesheet("props","assets-own/props.webp?v=29",{frameWidth:256,frameHeight:256});
     // v10: ikon ilustrasi dipakai juga sebagai proyektil/VFX arena
-    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=28",{frameWidth:128,frameHeight:128});
-    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=28",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-aktif","assets-own/icons-aktif.webp?v=29",{frameWidth:128,frameHeight:128});
+    this.load.spritesheet("icons-pasif","assets-own/icons-pasif.webp?v=29",{frameWidth:128,frameHeight:128});
     // v10.1: sprite proyektil/VFX asli 4x3 hadap kanan
-    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=28",{frameWidth:192,frameHeight:144});
+    this.load.spritesheet("proj-vfx","assets-own/proj-vfx.webp?v=29",{frameWidth:192,frameHeight:144});
     this.load.on("loaderror",f=>{ window.__artLoadError=(window.__artLoadError||[]).concat(f.key); });
   }
   makeArtAnims(){
@@ -5388,7 +5448,7 @@ class Play extends Phaser.Scene{
     this.player.setPosition(WORLD.w/2,WORLD.h/2).setAlpha(1);
     this.applySkin(); this.syncAttachments(); if(this.stats.orbit) this.rebuildOrbiters(); this.syncDepths();
     this.vel={x:0,y:0}; this.face=1;
-    this.syncHud(); this.setObjective("<b>Gerak</b> — senjata menembak sendiri");
+    this.syncHud(); this.setObjective("<b>Gerak</b>");
     $("bossbar").style.display="none";
     /* v14 tutorial run pertama: 4 langkah ikon, tanpa teks panjang */
     this.tutorial=!Meta.tutorialDone; this.tutStep=0; this.dashUsed=false;
@@ -5452,12 +5512,12 @@ class Play extends Phaser.Scene{
     this.syncTutorial(); // v14: resetRun berjalan sebelum mode playing
     hideScreens();
     $("hudLayer").style.display="block";
-    const prepSub=(this.runBekal?" • "+bekalById(this.runBekal).ic+" "+bekalById(this.runBekal).name.toUpperCase():"")+
-      (this.supportId?" • "+supportById(this.supportId).ic+" "+supportById(this.supportId).short.toUpperCase()+" (Q)":"")+
-      (this.challenge?" • "+challengeById(this.challenge).ic+" "+challengeById(this.challenge).name.toUpperCase():"");
+    const prepSub=(this.runBekal?" "+bekalById(this.runBekal).ic:"")+
+      (this.supportId?" "+supportById(this.supportId).ic:"")+
+      (this.challenge?" "+challengeById(this.challenge).ic:"");
     this.banner(this.map.name.toUpperCase(),
-      (this.fajar?`LOMBA FAJAR • 1.000 KILL SECEPAT MUNGKIN${this.risks.nyawa?" • ♥ NYAWA SATU":""}`
-      :`${modeById(this.runMode).name.toUpperCase()} • BERTAHAN ${fmt(RUN_TIME)} • BOSS ${fmt(BOSS_AT)}${this.risks.nyawa?" • ♥ NYAWA SATU":""}`)+prepSub);
+      (this.fajar?`☀ 1.000 KILL${this.risks.nyawa?" ♥1":""}`
+      :`◷${fmt(RUN_TIME)} ♛${fmt(BOSS_AT)}${this.risks.nyawa?" ♥1":""}`)+prepSub);
     for(let i=0;i<(this.fajar?10:5);i++) this.spawnEnemy("shade",false);
   }
 
@@ -5472,8 +5532,8 @@ class Play extends Phaser.Scene{
     this.noteChallengeWin(); // v20
     saveMeta();
     this.maybeGrantBekal(1); // v19 boss tumbang = bekal terjamin
-    this.banner("∞ TANPA AKHIR","BOSS TUMBANG — BERTAHAN SELAMA MUNGKIN!");
-    this.setObjective("<b>Tanpa Akhir!</b> Musuh menguat tiap menit");
+    this.banner("∞ TANPA AKHIR");
+    this.setObjective("∞ Musuh menguat");
     this.ringFx(this.player.x,this.player.y,0xffd166,260,800,1);
     this.shardFx(this.player.x,this.player.y-20,0xffd166,36,380,900);
     Snd.win(); Snd.setMood("gerhana"); this.syncHud(); checkAchievements();
@@ -5493,8 +5553,8 @@ class Play extends Phaser.Scene{
       if(e.marker) e.marker.setTint(0x8b6cff);
       spawned++;
     }
-    this.banner("☾ PENJAGA GERHANA","GEROMBOLAN ELITE ×"+spawned+" — DINDING MENEBAL");
-    this.setObjective("<b>Penjaga Gerhana!</b> Gerombolan elite datang");
+    this.banner("☾ PENJAGA GERHANA","ELITE ×"+spawned);
+    this.setObjective("☾ Elite datang");
     Snd.bossWarn(); this.shakeCam(320,0.01); this.syncHud();
     /* jeda menyusut: 60 dtk -> min 35 dtk */
     this.nextWallAt=this.time+Math.max(35,60-Math.max(0,mins-3)*5);
@@ -5623,14 +5683,14 @@ class Play extends Phaser.Scene{
     $("stLevel").textContent=this.level;
     if($("stStars")) $("stStars").textContent="★ +"+this.earnedStars;
     $("endTag").textContent=this.endless
-      ?`Boss tumbang, lalu bertahan ${fmt(endlessSec)} lagi. Skor ${this.scoreParts.total}.`
-      :this.fajar?(win?`1.000 kill dalam ${fmtTenth(this.time)} — rekor ${this.map.name}: ${recordText("fajar",this.map.id)}.`
-                      :`Padam di ${this.kills}/1.000 kill · ${fmtTenth(this.time)}.`)
-      :win?"Gerhana terlewati — lentera tetap menyala."
-      :"Lentera padam di "+fmt(this.time)+" — coba lagi, Penjaga.";
+      ?`∞ +${fmt(endlessSec)} · ${this.scoreParts.total}`
+      :this.fajar?(win?`☀ 1.000 kill · ${fmtTenth(this.time)}`
+                      :`${this.kills}/1.000 kill · ${fmtTenth(this.time)}`)
+      :win?"☾ Lentera menyala"
+      :"◆ Padam "+fmt(this.time);
     if($("endBreakdown")&&this.starBreakdown){ const b=this.starBreakdown;
-      $("endBreakdown").innerHTML="★ Run <b>"+b.run+"</b> · "+
-        (b.won?"Menang":"Bertahan")+" <b>+"+b.win+"</b>"+
+      $("endBreakdown").innerHTML="★ <b>"+b.run+"</b> · "+
+        (b.won?"♛":"◷")+" <b>+"+b.win+"</b>"+
         (b.puncak?" · Puncak <b>+"+b.puncak+"</b>":"")+
         (b.pekat?" · Pekat <b>+"+b.pekat+"</b>":"")+
         (b.risiko?" · Risiko <b>+"+b.risiko+"</b>":"")+
@@ -5638,10 +5698,10 @@ class Play extends Phaser.Scene{
         " = <b>★ +"+b.total+"</b>"; }
     if($("endBond")){ const bi=this.bondAfter;
       $("endBond").innerHTML=
-        `<div class="bondLab"><span>♥ Ikatan ${unlockById(heroId).name} · Lv${bi.lv} (+${this.bondGain} XP)</span>`+
+        `<div class="bondLab"><span>♥ Lv${bi.lv} (+${this.bondGain} XP)</span>`+
         `<span>${bi.next==null?"MAX":bi.into+"/"+bi.need+" XP"}</span></div>`+
         `<div class="bondBar"><i style="width:${bi.next==null?100:Math.round(bi.into/bi.need*100)}%"></i></div>`+
-        (this.bondLevelUp?`<div class="bondHint">NAIK TINGKAT! ${bondBonusText(bi.lv)}</div>`:""); }
+        (this.bondLevelUp?`<div class="bondHint">⬆ ${bondBonusText(bi.lv)}</div>`:""); }
     if($("endExtra")){ const lines=[modeById(this.runMode).name+" · "+this.map.name+
           " · 🏆 "+recordText(this.runMode,this.map.id)+(this.newMapRecord?" REKOR BARU":""),
         `◆ Permata ${this.gemsCollected} · ♛ Elite ${this.runElites||0} · ⚒ Forge ${this.runForges||0} · ⬢ Segel ${this.runStamps||0}`];
@@ -5679,14 +5739,14 @@ class Play extends Phaser.Scene{
       $("endExtra").textContent=lines.join("\n"); }
     document.querySelectorAll("#endStats .newRec").forEach(e=>e.remove());
     const mark=(id,on)=>{ if(!on) return; const el=$(id)?.closest(".stat"); if(!el) return;
-      const b=document.createElement("span"); b.className="newRec"; b.textContent="REKOR BARU";
+      const b=document.createElement("span"); b.className="newRec"; b.textContent="🏆 BARU";
       el.appendChild(b); };
     mark("stTime",this.newRecords?.time); mark("stKills",this.newRecords?.kills);
     const eb=$("endBuild");
     if(eb) eb.innerHTML=buildIconsHTML(Meta.lastBuild)||'<span class="buildSlot"></span>';
     const copyBtn=$("copyBuildBtn"), fb=$("buildTextFallback");
     if(fb){ fb.style.display="none"; fb.value=""; }
-    if(copyBtn){ copyBtn.textContent="⧉ Salin Build";
+    if(copyBtn){ copyBtn.textContent="⧉ Build";
       copyBtn.onclick=()=>copyBuildText(buildShareText(Meta.lastBuild),copyBtn,fb); }
     if(win&&!this.endless&&!this.fajar) setTimeout(()=>this.openRewardChest(),850);
     else setTimeout(()=>{ showOnlyScreen("endscreen"); },900);
@@ -5748,7 +5808,7 @@ class Play extends Phaser.Scene{
       const b=document.createElement("button");
       b.className="rewardcard"+(r.superId?" superCard":"");
       b.style.animationDelay=(i*95)+"ms";
-      b.innerHTML=`<div class="ic">${r.ic}</div><h3>${r.name}</h3><p>${r.desc}</p><span class="rarity">${r.rarity}</span>`;
+      b.innerHTML=infoDot(r.name,r.desc)+`<div class="ic">${r.ic}</div><h3>${r.name}</h3><p>${shortNums(r.desc)||""}</p><span class="rarity">${r.rarity}</span>`;
       b.onclick=()=>this.chooseReward(r);
       box.appendChild(b);
     });
@@ -5806,8 +5866,8 @@ class Play extends Phaser.Scene{
   syncTutorial(){
     const el=$("tutorial"); if(!el) return;
     if(!this.tutorial||this.mode!=="playing"){ el.style.display="none"; return; }
-    const steps=[["🕹","Gerak — senjata menembak sendiri"],["◆","Ambil permata XP"],
-      ["⬆","Naik level — pilih 1 kartu"],["💨","Dash / Ultimate ✦ saat penuh"]];
+    const steps=[["🕹","Gerak"],["◆","Ambil ◆"],
+      ["⬆","Pilih kartu"],["💨","Dash · ✦ penuh"]];
     const st=steps[Math.min(this.tutStep,3)];
     $("tutIc").textContent=st[0]; $("tutText").textContent=st[1];
     [...$("tutDots").children].forEach((d,i)=>d.classList.toggle("on",i<=this.tutStep));
@@ -6151,7 +6211,7 @@ class Play extends Phaser.Scene{
     const bk=grantBekal();
     if(!bk){ this.runStars=(this.runStars||0)+2; return "full"; }
     this.runBekalGain=(this.runBekalGain||[]).concat(bk.name);
-    this.toast(`${bk.ic} <b>Bekal: ${bk.name}</b> ×${bekalStock(bk.id)} (${bk.desc})`);
+    this.toast(`${bk.ic} <b>${bk.name}</b> ×${bekalStock(bk.id)} · ${bk.desc}`);
     return bk.id;
   }
   maybeDropFragment(x,y,source){
@@ -6174,7 +6234,7 @@ class Play extends Phaser.Scene{
     const spr=this.add.image(x,y,"fragShard").setDepth(7).setScale(.68).setTint(tint);
     this.gems.push({spr,val:0,fragment:f.id,baseScale:.68,vx:0,vy:0,t:0});
     this.ringFx(x,y,tint,110,620,.9);
-    this.toast(`◆ <b>Fragmen Lentera</b> jatuh — ambil!`);
+    this.toast(`◆ <b>Fragmen!</b>`);
     return f.id;
   }
   grantFragment(f){
@@ -6182,7 +6242,7 @@ class Play extends Phaser.Scene{
     Meta.fragments[f.id]=true; saveMeta();
     this.runFragments=(this.runFragments||[]).concat(f.name);
     const owned=fragOwnedIn(f.map), mapName=MAPS.find(m=>m.id===f.map).name;
-    this.banner("◆ FRAGMEN LENTERA",`${f.name} · ${mapName} ${owned}/4`);
+    this.banner("◆ FRAGMEN",`${f.name} ${owned}/4`);
     this.toast(`◆ <b>${f.name}</b> · ${owned}/4`+
       (owned>=4?` · Set lengkap: ${FRAG_SET_BONUS[f.map].label}`:""));
     Snd.level(); syncMetaUI();
@@ -6262,7 +6322,7 @@ class Play extends Phaser.Scene{
       {fontFamily:"Segoe UI,system-ui,sans-serif",fontSize:"26px",fontStyle:"bold",
        color:af.css,stroke:"#17143a",strokeThickness:5})
       .setOrigin(.5).setDepth(80);
-    if(!quiet){ this.miniBanner(`${af.ic} ELITE ${af.name.toUpperCase()} · ${af.desc}`,af.css);
+    if(!quiet){ this.miniBanner(`${af.ic} ELITE ${af.name.toUpperCase()}`,af.css);
       Snd.affixSpawn(); }
     this.ringFx(e.spr.x,e.spr.y,af.color,120,520,.9);
     return af;
@@ -6287,8 +6347,8 @@ class Play extends Phaser.Scene{
     if(e.shadow) e.shadow.setScale(e.baseScale*1.5,e.baseScale*.62);
     this.midBoss=e;
     if(this.runMode==="pekat"){ this.spawnEnemy("charger",true); this.spawnEnemy("sprinter",true); }
-    this.banner("MINI-BOSS!","KALAHKAN — MAGNET + HEAL MENANTI");
-    this.setObjective("<b>Mini-boss!</b> Ikuti penanda merah");
+    this.banner("MINI-BOSS!","🧲 + ♥");
+    this.setObjective("<b>Mini-boss!</b> ➤");
     this.ringFx(e.spr.x,e.spr.y,0xff5d73,220,700,.9);
     this.shakeCam(300,0.01); Snd.bossWarn(); this.syncHud();
     return e;
@@ -6297,7 +6357,7 @@ class Play extends Phaser.Scene{
   dropMagnet(x,y){
     const spr=this.dropRainbow(x,y);
     this.magnetDropped=true;
-    this.toast("🧲 <b>Magnet Bintang</b> — ambil untuk menyedot permata");
+    this.toast("🧲 <b>Magnet!</b>");
     return spr;
   }
   spawnBoss(){
@@ -6321,7 +6381,7 @@ class Play extends Phaser.Scene{
     this.boss.phase2=false; this.boss.phaseT=5; this.boss.introT=2;
     /* v21 intro boss 2 dtk: nama besar + zoom halus, ketuk untuk lewati */
     this.showBossIntro(this.map.boss.replace("Boss: ","").toUpperCase());
-    this.setObjective("<b>Kalahkan boss!</b> Dash menghindar");
+    this.setObjective("<b>♛ Boss!</b> Dash");
     this.ringFx(x,y,0xff5d73,260,760,.95); this.ringFx(x,y,0xffb703,170,620,.85);
     this.shardFx(x,y,0xffd166,28,380,820);
     this.shakeCam(400,0.01); Snd.setMood("boss"); Snd.bossWarn(); this.syncHud();
@@ -6370,7 +6430,7 @@ class Play extends Phaser.Scene{
     const p=this.player;
     const targets=this.gems.filter(g=>!g.heart&&!g.rainbow&&!g.forge&&!g.stamp&&!g.fragment&&!g.vacuum);
     const total=targets.reduce((a,g)=>a+g.val,0);
-    if(!targets.length){ this.banner("✦ KRISTAL PELANGI","TIDAK ADA KRISTAL DI MAP"); return 0; }
+    if(!targets.length){ this.banner("✦ KRISTAL PELANGI","○"); return 0; }
     targets.sort((a,b)=>dist2(p.x,p.y,a.spr.x,a.spr.y)-dist2(p.x,p.y,b.spr.x,b.spr.y));
     const animated=targets.slice(0,90), merged=targets.slice(90);
     this.vacuumPending=animated.length;
@@ -6391,7 +6451,7 @@ class Play extends Phaser.Scene{
       this.rainbowFx(p.x,p.y);
       this.gainXp(sum); // v22 pengali Rawa di gainXp, tanpa ceil dobel
     }
-    this.banner("✦ KRISTAL PELANGI!","SEMUA KRISTAL XP TERSEDOT KE KAMU");
+    this.banner("✦ KRISTAL PELANGI!","◆◆◆");
     this.rainbowFx(p.x,p.y);
     Snd.level();
     return total;
@@ -7092,7 +7152,7 @@ class Play extends Phaser.Scene{
       this.maybeDropFragment(x+6,y-70,"midBoss");
       this.dropHeart(x+30,y+12); this.dropMagnet(x-34,y-16);
       this.maybeGrantBekal(.6); // v19
-      this.banner("MINI-BOSS TUMBANG!","MAGNET + HEAL DIJATUHKAN");
+      this.banner("MINI-BOSS TUMBANG!","🧲 + ♥");
       this.progressQuest("elite",1); }
     else if(e.elite){ this.dropStamp(x,y-44); // v12: segel terjamin dari elite
       this.maybeDropFragment(x-6,y-70,"elite");
@@ -7101,7 +7161,7 @@ class Play extends Phaser.Scene{
       this.progressQuest("elite",1);
       if(deadAffix){ /* v21 reward afiks lebih: bintang + permata besar */
         this.runStars+=1; this.dropGem(x,y-24,12);
-        this.miniBanner(`${affixById(deadAffix).ic} ELITE ${affixById(deadAffix).name.toUpperCase()} TUMBANG · ★+1`,
+        this.miniBanner(`${affixById(deadAffix).ic} ELITE TUMBANG · ★+1`,
           affixById(deadAffix).css); }
       this.maybeGrantBekal(deadAffix?.5:.35); // v19/v21 elite menjatuhkan bekal
       if(Math.random()<0.32) this.dropRainbow(x-30,y-14);
@@ -7114,7 +7174,7 @@ class Play extends Phaser.Scene{
     if(this.fajar&&this.kills>=FAJAR_TARGET&&this.mode==="playing"){
       this.banner("☀ 1.000 KILL!",fmtTenth(this.time)); this.endGame(true); return; }
     if(this.step===1){ this.step=2;
-      this.setObjective("Ambil <b>permata</b> untuk naik level"); }
+      this.setObjective("Ambil <b>◆</b>"); }
     this.syncHud();
   }
 
@@ -7150,7 +7210,7 @@ class Play extends Phaser.Scene{
     this.xp+=v; this.xpGainedTotal=(this.xpGainedTotal||0)+v; this.gemStreak++;
     Snd.gem(this.gemStreak);
     if(this.step===2 && this.level===1)
-      this.setObjective("Kumpulkan permata sampai <b>XP penuh</b>");
+      this.setObjective("<b>◆ → XP</b>");
     if(this.xp>=this.xpNext && this.mode==="playing"&&!(this.vacuumPending>0)) this.levelUp();
     this.syncHud();
   }
@@ -7179,7 +7239,7 @@ class Play extends Phaser.Scene{
     $("specialName").textContent=kit.special.name.split(" ")[0].toUpperCase();
     const btn=$("specialBtn");
     btn.classList.toggle("ready",a>=100&&!this.special);
-    $("specialHint").textContent=a>=100&&!this.special?"SIAP! KETUK":a+"%";
+    $("specialHint").textContent=a>=100&&!this.special?"SIAP!":a+"%";
   }
   specialTargets(n){
     const snap=this.snapshotEnemies(); // v25 pool, bukan salinan baru
@@ -7531,7 +7591,7 @@ class Play extends Phaser.Scene{
     this.gems.push({spr,val:0,stamp:st.id,noMagnet:true,pickupAt:this.time+(forcedId?2.5:.6),
       baseScale:.95,vx:0,vy:0,t:0});
     this.ringFx(x,y,0xffb703,95,560,.95); this.shardFx(x,y,0xffd166,12,240,620);
-    this.toast(`⬢ <b>Segel Lentera</b> jatuh — ${st.name}`);
+    this.toast(`⬢ <b>${st.name}</b>`);
     return st;
   }
   openStamp(id){
@@ -7539,7 +7599,8 @@ class Play extends Phaser.Scene{
     this.pendingStamp=id; this.mode="stamp"; this.hideShrinePointer();
     $("stampBig").innerHTML=stampIcon(id);
     $("stampName").textContent=st.name;
-    $("stampDesc").textContent=st.desc+` Maks ${this.stampCap||3} terpasang di serangan dasar.`;
+    $("stampDesc").innerHTML=shortNums(st.desc)+
+      infoDot(st.name,st.desc+` Maks ${this.stampCap||3} terpasang di serangan dasar.`);
     const box=$("stampSlots"); box.innerHTML="";
     for(let i=0;i<(this.stampCap||3);i++){
       const cur=this.stamps[i], b=document.createElement("button");
@@ -7593,8 +7654,8 @@ class Play extends Phaser.Scene{
     if(pr.level<pr.needLevel||pr.sigLv<pr.sigMax) return false;
     this.awakened=true; Meta.counters.awakens++; saveMeta(); checkAchievements();
     const aw=AWAKENED[pr.hero];
-    this.banner("✦ TERBANGUN: "+aw.name.toUpperCase(),aw.desc.toUpperCase());
-    this.toast(`✦ <b>Terbangun</b> — ${aw.desc}`);
+    this.banner("✦ "+aw.name.toUpperCase());
+    this.toast(`✦ <b>${aw.name}</b>`);
     this.ringFx(this.player.x,this.player.y,0xffd166,230,760,1);
     this.ringFx(this.player.x,this.player.y,0xff8fa0,150,640,.9);
     this.shardFx(this.player.x,this.player.y-16,0xffd166,30,340,820);
@@ -7646,7 +7707,7 @@ class Play extends Phaser.Scene{
     Meta.seenEclipse[cid]=true; Meta.counters.eclipse++;
     this.noteForge(); saveMeta(); checkAchievements();
     hideScreens(); this.mode="playing";
-    this.banner("☾ BENTUK GERHANA: "+f.name.toUpperCase(),f.desc.toUpperCase());
+    this.banner("☾ "+f.name.toUpperCase());
     this.elementalFx(combineById(cid).element,this.player.x,this.player.y,true);
     this.ringFx(this.player.x,this.player.y,0xff5d73,260,820,1);
     this.ringFx(this.player.x,this.player.y,0xffd166,180,700,.95);
@@ -7674,8 +7735,8 @@ class Play extends Phaser.Scene{
     const glow=this.add.image(x,y-40,"glow").setDepth(6).setTint(0x22d3c5).setAlpha(.8).setScale(1.4);
     const ring=this.add.image(x,y+52,"vfxRing").setDepth(6).setTint(0x22d3c5).setAlpha(.85).setScale(.6,.48);
     this.bengkel={spr,x,y,coolUntil:0}; this.bengkelFx=[beam,glow,ring,label];
-    this.banner("⚒ BENGKEL BINTANG","IKUTI PANAH — UPGRADE / ENCHANT / ENHANCE");
-    this.toast("⚒ <b>Bengkel Bintang</b> muncul");
+    this.banner("⚒ BENGKEL");
+    this.toast("⚒ <b>Bengkel</b> ➤");
     this.altarFx(x,y,false); Snd.level();
     return this.bengkel;
   }
@@ -7697,7 +7758,7 @@ class Play extends Phaser.Scene{
     this.bengkelToken=true;
     this.removeBengkel();
     hideScreens(); this.mode="playing"; this.syncHud(); this.syncBengkelTokenHud();
-    this.toast("⚓ <b>Bengkel tersimpan</b> — ketuk token ⚒ kapan saja");
+    this.toast("⚓ <b>Tersimpan</b> ⚒");
     Snd.level();
     return true;
   }
@@ -7717,7 +7778,7 @@ class Play extends Phaser.Scene{
     this.mode="bengkel"; this.hideShrinePointer();
     const saveBtn=$("bengkelSaveBtn");
     if(saveBtn){ saveBtn.disabled=!!fromToken||!!this.bengkelToken;
-      saveBtn.textContent=fromToken?"⚓ Tersimpan":this.bengkelToken?"⚓ Token Penuh":"⚓ Simpan";
+      saveBtn.textContent=fromToken?"⚓ Tersimpan":this.bengkelToken?"⚓ Penuh":"⚓ Simpan";
       saveBtn.title=fromToken?"Bengkel dari token":this.bengkelToken?
         "Sudah ada 1 token Bengkel (maks 1)":"Tunda Bengkel jadi token HUD, buka kapan saja"; }
     $("bengkelStars").textContent="★ "+this.runStars;
@@ -7731,21 +7792,22 @@ class Play extends Phaser.Scene{
       const d=displayFor(u,this.stats.kit), cur=this.upLevels[u.id]||0;
       const b=document.createElement("button"); b.className="bengkelBtn";
       b.dataset.upgradeId=u.id;
-      b.innerHTML=`${artIcon(u.id)}<span>${d.name}<small>Lv ${cur} → ${cur+1}</small></span>`;
+      b.innerHTML=infoDot(d.name,d.desc)+`${artIcon(u.id)}<span>${d.name}<small>Lv${cur}→${cur+1}</small></span>`;
       b.onclick=()=>this.bengkelUpgrade(u);
       upBox.appendChild(b);
     });
     const enBox=$("bengkelEnchant"); enBox.innerHTML="";
     const targets=[...UPGRADES.filter(u=>u.kind==="active"&&(this.upLevels[u.id]||0)>0).map(u=>u.id),
                    ...Object.keys(this.combined||{})];
-    if(!targets.length) enBox.innerHTML='<span style="font-weight:900;color:#cfc7ff">Belum ada skill aktif</span>';
+    if(!targets.length) enBox.innerHTML='<span style="font-weight:900;color:#cfc7ff">○</span>';
     targets.forEach(id=>{
       const c=combineById(id), u=upgradeById(id);
       const name=c?c.name:displayFor(u,this.stats.kit).name;
       const cur=(this.enchants[id]||[]).map(e=>enchantById(e).name).join(" + ");
       const b=document.createElement("button"); b.className="bengkelBtn";
       b.dataset.enchantId=id; b.disabled=this.runStars<2;
-      b.innerHTML=`${artIcon(id)}<span>${name}<small>${cur||"Enchant ★2"}</small></span>`;
+      b.innerHTML=infoDot(name,"Enchant acak ★2: damage/area/haste/kritik/magnet/nyawa")+
+        `${artIcon(id)}<span>${name}<small>${cur||"★2"}</small></span>`;
       b.onclick=()=>this.bengkelEnchant(id);
       enBox.appendChild(b);
     });
@@ -7827,18 +7889,18 @@ class Play extends Phaser.Scene{
       const pinRecipe=scored.find(x=>x.c.id===Meta.forgePin);
       const top=pinRecipe||scored[0];
       const ready=top.plv>=top.partner.max&&cur+1>=u.max;
-      const more=scored.length>1?` · +${scored.length-1} resep`:"";
+      const more=scored.length>1?` +${scored.length-1}`:"";
       /* v20 penanda Forge kecil + ikon hasil: bahan resep terpin, atau
          pasangan bahan sudah dimiliki */
       const markRecipe=pinRecipe||(top.plv>0?top:null);
-      const mark=markRecipe?`<span class="forgeMark${pinRecipe?" pin":""}" data-forge-mark="${markRecipe.c.id}">${artIcon(markRecipe.c.id)}${pinRecipe?"📌 Forge":"Forge"}</span>`:"";
-      return mark+`<span class="chainTag${ready?" ready":""}">⛓ ${displayFor(top.partner,hero).name} Lv ${top.plv}/${top.partner.max} → ${top.c.name}${ready?" · SIAP FORGE":""}${more}</span>`;
+      const mark=markRecipe?`<span class="forgeMark${pinRecipe?" pin":""}" data-forge-mark="${markRecipe.c.id}">${artIcon(markRecipe.c.id)}${pinRecipe?"📌⚒":"⚒"}</span>`:"";
+      return mark+`<span class="chainTag${ready?" ready":""}">⛓ ${displayFor(top.partner,hero).name} ${top.plv}/${top.partner.max} → ${top.c.name}${ready?" ⚒SIAP":""}${more}</span>`;
     }
     if(!this.eclipseForm){
       const cid=Object.keys(this.combined||{}).find(id=>ECLIPSE_FORMS[id]&&ECLIPSE_FORMS[id].passive===u.id);
       if(cid){ const f=ECLIPSE_FORMS[cid];
         const ready=cur+1>=u.max;
-        return `<span class="chainTag eclipseTag${ready?" ready":""}">☾ ${f.name} · pasif maks ${Math.min(cur+1,u.max)}/${u.max}${ready?" · SIAP DI FORGE":""}</span>`;
+        return `<span class="chainTag eclipseTag${ready?" ready":""}">☾ ${f.name} ${Math.min(cur+1,u.max)}/${u.max}${ready?" ⚒SIAP":""}</span>`;
       }
     }
     return "";
@@ -7866,15 +7928,14 @@ class Play extends Phaser.Scene{
        ringkas (ikon pasangan -> hasil) yang bisa di-pin dari sini */
     const pin=pinnedCombine();
     const lvOf=id=>Math.min(this.upLevels[id]||0,upgradeById(id).max);
-    const pinLine=pin?`<div class="pbRow">📌 <b>${pin.name}</b>: ${displayFor(upgradeById(pin.a),s.kit).name} Lv ${lvOf(pin.a)}/${upgradeById(pin.a).max} + ${displayFor(upgradeById(pin.b),s.kit).name} Lv ${lvOf(pin.b)}/${upgradeById(pin.b).max}${this.combined[pin.id]?" · ✓ sudah ditempa":(lvOf(pin.a)>=upgradeById(pin.a).max&&lvOf(pin.b)>=upgradeById(pin.b).max?" · SIAP FORGE":"")}</div>`
-      :`<div class="pbRow">📌 Belum ada resep terpin — pin 1 target di bawah / Koleksi</div>`;
+    const pinLine=pin?`<div class="pbRow">📌 <b>${pin.name}</b> ${lvOf(pin.a)}/${upgradeById(pin.a).max} + ${lvOf(pin.b)}/${upgradeById(pin.b).max}${this.combined[pin.id]?" ✓":(lvOf(pin.a)>=upgradeById(pin.a).max&&lvOf(pin.b)>=upgradeById(pin.b).max?" ⚒SIAP":"")}</div>`
+      :`<div class="pbRow">📌 ○</div>`;
     const recipeList=COMBINES.filter(c=>combineAllowed(c,s.kit)).map(c=>{
       const isPin=Meta.forgePin===c.id;
       return `<span class="pbRecipe${isPin?" pinned":""}" title="${c.name}: ${displayFor(upgradeById(c.a),s.kit).name} + ${displayFor(upgradeById(c.b),s.kit).name}">${artIcon(c.a)}+${artIcon(c.b)}→${artIcon(c.id)}<button type="button" class="pinBtn${isPin?" on":""}" data-pause-pin="${c.id}" aria-pressed="${isPin}">${isPin?"📌":"Pin"}</button></span>`;
     }).join("");
-    const forgePlanHead=`<div class="pbHead">⚒ RENCANA FORGE</div>`+pinLine;
-    const forgePlanList=`<div class="pbHead">RESEP FORGE · PIN TARGET</div>`+
-      `<div class="pbItems">${recipeList}</div>`;
+    const forgePlanHead=`<div class="pbHead">⚒ FORGE</div>`+pinLine;
+    const forgePlanList=`<div class="pbItems">${recipeList}</div>`;
     el.innerHTML=
       ((currentCompanion()||this.runBekal||this.supportId||this.challenge||RISKS.some(r=>this.risks&&this.risks[r.id]))
         ?`<div class="pbRow" style="margin-bottom:2px">${currentCompanion()?currentCompanion().ic+" <b>"+currentCompanion().name+" Lv"+compLv(currentCompanion().id)+"</b>":""}`+
@@ -7884,8 +7945,8 @@ class Play extends Phaser.Scene{
          `${RISKS.filter(r=>this.risks&&this.risks[r.id]).map(r=>" · ⚠ "+r.name).join("")}</div>`:"")+
       forgePlanHead+
       sec("AKTIF "+actives.length+"/5",actives,"—")+
-      sec("PASIF "+passives.length+"/"+this.passiveCap(),passives,"Belum ada pasif")+
-      sec("SEGEL LENTERA "+stamps.length+"/"+(this.stampCap||3),stamps,"Jatuh dari elite")+
+      sec("PASIF "+passives.length+"/"+this.passiveCap(),passives,"—")+
+      sec("SEGEL "+stamps.length+"/"+(this.stampCap||3),stamps,"—")+
       forgePlanList+
       (ench.length?sec("ENCHANT",ench,""):"")+
       `<div class="pbHead">STAT</div><div class="pbStats">`+
@@ -7894,20 +7955,20 @@ class Play extends Phaser.Scene{
       `<span>➤ <b>${Math.round(s.speed)}</b></span>`+
       `<span>☾ <b>${Math.round(s.crit*100)}%</b>${s.crit>1?" +"+Math.round((critOverflowMul(s.crit)-1)*100)+"% DMG":""}</span>`+
       `<span>◎ <b>${Math.round(s.magnet)}</b></span>`+
-      `<span>↯ <b>${(1000/s.fireMs).toFixed(1).replace(".",",")}/dtk</b></span>`+
-      `<span>💨 <b>${(s.dashCd/1000).toFixed(1).replace(".",",")} dtk</b></span>`+
-      `<span>★ run <b>${this.runStars||0}</b></span></div>`+
-      `<div class="pbRow" style="margin-top:8px">${this.awakened?"✦ Terbangun: <b>"+AWAKENED[pr.hero].name+"</b>"
-        :`Terbangun: Lv ${Math.min(pr.level,pr.needLevel)}/${pr.needLevel} · ${pr.sigName} ${pr.sigLv}/${pr.sigMax}`}`+
+      `<span>↯ <b>${(1000/s.fireMs).toFixed(1).replace(".",",")}/s</b></span>`+
+      `<span>💨 <b>${(s.dashCd/1000).toFixed(1).replace(".",",")}s</b></span>`+
+      `<span>★ <b>${this.runStars||0}</b></span></div>`+
+      `<div class="pbRow" style="margin-top:8px">${this.awakened?"✦ Terbangun <b>"+AWAKENED[pr.hero].name+"</b>"
+        :`Terbangun Lv${Math.min(pr.level,pr.needLevel)}/${pr.needLevel} · ${pr.sigLv}/${pr.sigMax}`}`+
       `${this.eclipseForm?" · ☾ <b>"+ECLIPSE_FORMS[this.eclipseForm].name+"</b>":""}`+
-      `${this.enhanceCount?" · Enhance rank "+this.enhanceCount:""}</div>`+
-      `<div class="pbRow">${modeById(this.runMode).name}${this.fajar?" · ✦ "+this.kills+"/1.000 · ◷ "+fmtTenth(this.time)+" · meta netral (rank/ikatan/perk nonaktif)":""}${this.endless?" · ∞ "+fmt(this.time-this.endlessAt)+" · skor "+this.endlessScoreParts().total+(this.wallTier?" · Penjaga Gerhana ×"+this.wallTier:""):""} · ♥ Ikatan Lv${bondInfo(s.kit).lv} · ↻${this.rerolls} ✕${this.eliminates} ⚓${this.holdsLeft}</div>`+
-      ((this.risks&&this.risks.nyawa)?`<div class="pbRow">♥ <b>Nyawa Satu</b>: HP 1 · heal jadi ★ kecil (15 heal = ★+1) · bintang/skor ×1,5</div>`:"")+
-      (poolBanCount()?`<div class="pbRow">⊘ Pool: ${Object.keys(Meta.poolBan).map(id=>displayFor(upgradeById(id),s.kit).name).join(", ")} nonaktif</div>`:"")+
-      `<div class="pbRow">◆ Perisai Gerhana: DPS ke boss di atas cap diredam (kelebihan ×0,15) · racun &amp; Resonansi menembus sebagian</div>`+
-      `<div class="pbRow">${arenaEventFor(this.map.id).ic} Event arena: <b>${arenaEventFor(this.map.id).name}</b> tiap ±90 dtk`+
-      `${this.arenaEvent?" · SEDANG "+(this.arenaEvent.phase==="warn"?"DATANG":"AKTIF"):""}`+
-      ` · Elite afiks: ${ELITE_AFFIXES.map(a=>a.ic+" "+a.name).join(" · ")} (maks ${AFFIX_CAP})</div>`;
+      `${this.enhanceCount?" · ⚒×"+this.enhanceCount:""}</div>`+
+      `<div class="pbRow">${modeById(this.runMode).name}${this.fajar?" · ✦ "+this.kills+"/1.000 · ◷ "+fmtTenth(this.time):""}${this.endless?" · ∞ "+fmt(this.time-this.endlessAt)+" · "+this.endlessScoreParts().total+(this.wallTier?" · ☾×"+this.wallTier:""):""} · ♥Lv${bondInfo(s.kit).lv} · ↻${this.rerolls} ✕${this.eliminates} ⚓${this.holdsLeft}</div>`+
+      ((this.risks&&this.risks.nyawa)?`<div class="pbRow">♥ HP1 · heal→★ · ×1,5</div>`:"")+
+      (poolBanCount()?`<div class="pbRow">⊘ ${Object.keys(Meta.poolBan).map(id=>displayFor(upgradeById(id),s.kit).name).join(", ")}</div>`:"")+
+      `<div class="pbRow">${arenaEventFor(this.map.id).ic} <b>${arenaEventFor(this.map.id).name}</b> ±90s`+
+      `${this.arenaEvent?" · "+(this.arenaEvent.phase==="warn"?"➤":"●"):""}`+
+      ` · ${ELITE_AFFIXES.map(a=>a.ic).join(" ")}`+
+      infoDot("Perisai Gerhana","DPS ke boss di atas cap diredam (kelebihan ×0,15) · racun & Resonansi menembus sebagian")+"</div>";
     el.querySelectorAll("[data-pause-pin]").forEach(b=>{
       b.onclick=()=>{ const now=toggleForgePin(b.dataset.pausePin);
         Snd.gem(now?5:2); this.syncPauseBuild(); }; });
@@ -8000,9 +8061,9 @@ class Play extends Phaser.Scene{
       b.style.animationDelay=(i*85)+"ms";
       const cur=this.upLevels[u.id]||0;
       const d=displayFor(u,this.stats.kit);
-      b.innerHTML=`${u._held?'<span class="holdTag">⚓ HOLD</span>':""}${u.exclusive?'<span class="khasTag">KHAS</span>':""}<div class="ic">${artIcon(u.id)}</div><h3>${d.name}</h3><p>${d.desc}</p>
+      b.innerHTML=infoDot(d.name,d.desc)+`${u._held?'<span class="holdTag">⚓</span>':""}${u.exclusive?'<span class="khasTag">KHAS</span>':""}<div class="ic">${artIcon(u.id)}</div><h3>${d.name}</h3><p>${shortNums(d.desc)}</p>
                    <span class="kindTag ${u.kind}">${u.cat?u.cat.toUpperCase():u.kind==="active"?"AKTIF":"PASIF"}</span>
-                   <span class="lv">${cur===0?"BARU!":"LEVEL "+(cur+1)}</span>${this.forgeChainTag(u)}`;
+                   <span class="lv">${cur===0?"✦ BARU":"Lv"+(cur+1)}</span>${this.forgeChainTag(u)}`;
       b.onclick=()=>this.tapLevelCard(u);
       box.appendChild(b);
     });
@@ -8049,7 +8110,7 @@ class Play extends Phaser.Scene{
   }
   eliminateCard(u){
     if(this.mode!=="levelup"||(this.eliminates??0)<=0||this.elimUsedThisScreen) return false;
-    if(u.id.startsWith("fallback-")){ this.toast("Kartu fallback tidak bisa dieliminate"); return false; }
+    if(u.id.startsWith("fallback-")){ this.toast("⊘ Fallback"); return false; }
     this.eliminates--; this.elimUsedThisScreen=true; this.elimArmed=false;
     this.eliminated.add(u.id);
     if(this.heldCard&&this.heldCard.id===u.id) this.heldCard=null;
@@ -8093,13 +8154,13 @@ class Play extends Phaser.Scene{
     }
     u.apply(this.stats);
     if(this.risks&&this.risks.nyawa&&u.id==="hp"){ this.runStars+=2;
-      this.toast("♥→★ <b>Jantung Bintang</b> jadi ★+2 (Nyawa Satu)"); }
+      this.toast("♥→★ +2"); }
     if(this.risks&&this.risks.nyawa&&u.id==="fallback-heal") this.runStars+=3;
     if(u.id==="orbit"||u.id==="rasi") this.rebuildOrbiters(); // v27 this.syncBuildTray();
     hideScreens();
     this.mode="playing"; this.advanceTutorial(3); this.syncTutorial();
     if(this.step<3){ this.step=3;
-      this.setObjective("<b>Bertahan!</b> Boss datang "+fmt(BOSS_AT)); }
+      this.setObjective("<b>Bertahan!</b> ♛ "+fmt(BOSS_AT)); }
     this.burst(this.player.x,this.player.y,0x53d8d2,24);
     const ready=this.combineReadyPairs();
     if(ready.length) this.toast(`⚒ <b>${displayFor(upgradeById(ready[0].a),this.stats.kit).name} + ${displayFor(upgradeById(ready[0].b),this.stats.kit).name}</b>`);
@@ -8123,7 +8184,7 @@ class Play extends Phaser.Scene{
       fx:[beam,glow,ring,label]});
     this.forgeDrops=(this.forgeDrops||0)+1;
     this.altarFx(x,y,false);
-    this.toast("⚒ <b>Forge</b> muncul di arena — jalan mendekat untuk menempa"); Snd.forgeCue();
+    this.toast("⚒ <b>Forge</b> ➤"); Snd.forgeCue();
     return true;
   }
   updateForgeCadence(){
@@ -8172,8 +8233,9 @@ class Play extends Phaser.Scene{
       const c=combineById(cid), f=ECLIPSE_FORMS[cid], pas=upgradeById(f.passive);
       const b=document.createElement("button"); b.className="choice sel"; b.style.width="240px";
       b.style.animationDelay=(i*95)+"ms"; b.dataset.eclipseId=cid;
-      b.innerHTML=`<div class="ic">${artIcon(cid)}</div><h3>☾ ${f.name}</h3>
-        <p>${c.name} + ${displayFor(pas,this.stats.kit).name} maks menyatu (efek tetap, slot bebas)</p><p>${f.desc} 1×/run.</p>`;
+      b.innerHTML=infoDot(f.name,`${c.name} + ${displayFor(pas,this.stats.kit).name} maks menyatu (efek tetap, slot bebas). ${f.desc} 1×/run.`)+
+        `<div class="ic">${artIcon(cid)}</div><h3>☾ ${f.name}</h3>
+        <p>${shortNums(f.desc)||"1×/run"}</p>`;
       b.onclick=()=>this.chooseEclipse(cid);
       box.appendChild(b);
     });
@@ -8182,18 +8244,20 @@ class Play extends Phaser.Scene{
       b.style.animationDelay=((i+eclipseReady.length)*95)+"ms";
       const f=ECLIPSE_FORMS[c.id], pas=f?upgradeById(f.passive):null;
       const carried=[...(this.enchants[c.a]||[]),...(this.enchants[c.b]||[])];
-      b.innerHTML=`<div class="ic">${artIcon(c.id)}</div><h3>${c.name}</h3>
-        <p>${displayFor(upgradeById(c.a),this.stats.kit).name} maks + ${displayFor(upgradeById(c.b),this.stats.kit).name} maks</p><p>${c.desc}</p>
-        ${Meta.forgePin===c.id?`<span class="forgeMark pin">${artIcon(c.id)}📌 Rencana Forge</span>`:""}
-        ${carried.length?`<span class="chainTag ready">✦ Enchant terbawa: ${carried.map(e=>enchantById(e).name).join(" + ")}</span>`:""}
-        ${f?`<span class="chainTag eclipseTag">☾ Lalu ${f.name}: ${displayFor(pas,this.stats.kit).name} maks (${this.upLevels[f.passive]||0}/${pas.max})</span>`:""}`;
+      b.innerHTML=infoDot(c.name,`${displayFor(upgradeById(c.a),this.stats.kit).name} maks + ${displayFor(upgradeById(c.b),this.stats.kit).name} maks. ${c.desc}`)+
+        `<div class="ic">${artIcon(c.id)}</div><h3>${c.name}</h3>
+        <p>${shortNums(c.desc)}</p>
+        <span class="chainTag">⛓ ${displayFor(upgradeById(c.a),this.stats.kit).name} + ${displayFor(upgradeById(c.b),this.stats.kit).name}</span>
+        ${Meta.forgePin===c.id?`<span class="forgeMark pin">${artIcon(c.id)}📌⚒</span>`:""}
+        ${carried.length?`<span class="chainTag ready">✦ ${carried.map(e=>enchantById(e).name).join(" + ")}</span>`:""}
+        ${f?`<span class="chainTag eclipseTag">☾ ${f.name} ${this.upLevels[f.passive]||0}/${pas.max}</span>`:""}`;
       b.onclick=()=>this.chooseCombine(c);
       box.appendChild(b);
     });
     const skip=document.createElement("button"); skip.className="choice"; skip.style.width="220px";
     skip.style.animationDelay=((ready.length+eclipseReady.length)*95)+"ms";
     const nextPct=[12,8,5][Math.min(this.enchantCount||0,2)];
-    skip.innerHTML=`<div class="ic">${artIcon("hp")}</div><h3>Enchant Saja</h3>
+    skip.innerHTML=`<div class="ic">${artIcon("hp")}</div><h3>Enchant</h3>
       <p>+${nextPct}% · ♥+25</p>`;
     skip.onclick=()=>{ this.applyEnchant();
       hideScreens(); this.mode="playing"; this.syncHud(); };
@@ -8215,7 +8279,7 @@ class Play extends Phaser.Scene{
     Meta.seenCombines[c.id]=true; Meta.counters.forges++; saveMeta(); checkAchievements(); dailyProgress("forge",1); // v24
     this.rebuildOrbiters(); this.syncBuildTray();
     hideScreens(); this.mode="playing";
-    this.banner("COMBINE: "+c.name.toUpperCase(),"SATU SLOT AKTIF BEBAS KEMBALI");
+    this.banner("⚒ "+c.name.toUpperCase());
     this.elementalFx(c.element,this.player.x,this.player.y,true);
     this.ringFx(this.player.x,this.player.y,0xff8fa0,190,620,1);
     this.shardFx(this.player.x,this.player.y,0xffd166,26,320,760);
@@ -8230,7 +8294,7 @@ class Play extends Phaser.Scene{
     this.shapeBurst(shape,this.player.x,this.player.y-16,8,.62,false);
     this.slashSweep(this.player.x,this.player.y-10,-Math.PI/2,2.2,0xff8fa0,1.5,1);
     this.progressQuest("combine",1);
-    if(carried.length) this.toast(`✦ Enchant terbawa: ${carried.map(e=>enchantById(e).name).join(" + ")}`);
+    if(carried.length) this.toast(`✦ ${carried.map(e=>enchantById(e).name).join(" + ")}`);
     Snd.level(); this.syncHud();
   }
   closeForge(){
@@ -8370,12 +8434,12 @@ class Play extends Phaser.Scene{
     this.phase=ph; Snd.setMood(ph===1?"rawa":"gerhana");
     if(ph===1){
       this.phaseOverlay.setFillStyle(0x12b5a5,0.11);
-      this.banner("☾ FASE 2: RAWA KABUT","PEMBURU & PEMBELAH DATANG");
-      this.setObjective("Waspada <b>charger</b> menerjang lurus");
+      this.banner("☾ RAWA KABUT","PEMBURU + PEMBELAH");
+      this.setObjective("⚠ <b>Charger</b> lurus");
     }else if(ph===2){
       this.phaseOverlay.setFillStyle(0x17143a,0.23);
-      this.banner("◆ FASE 3: GERHANA","TAHAN SAMPAI PENJAGA DATANG");
-      this.setObjective("<b>Gerhana!</b> Boss "+fmt(BOSS_AT)+" — siapkan dash");
+      this.banner("◆ GERHANA");
+      this.setObjective("<b>☾ Gerhana!</b> ♛ "+fmt(BOSS_AT));
     }
     Snd.boss();
   }
@@ -8384,7 +8448,7 @@ class Play extends Phaser.Scene{
     this.ringFx(this.player.x,this.player.y,0x22d3c5,150,560,.8);
     this.shardFx(this.player.x,this.player.y-20,0x9ff5ec,14,260,620);
     if(r<0.34){
-      this.banner("✦ HUJAN PERMATA!","AMBIL SEBELUM HILANG");
+      this.banner("✦ HUJAN PERMATA!");
       for(let i=0;i<14;i++) this.dropGem(
         clamp(this.player.x+(Math.random()-.5)*760,60,WORLD.w-60),
         clamp(this.player.y+(Math.random()-.5)*500,60,WORLD.h-60),1);
@@ -8392,7 +8456,7 @@ class Play extends Phaser.Scene{
         clamp(this.player.x+(Math.random()-.5)*700,70,WORLD.w-70),
         clamp(this.player.y+(Math.random()-.5)*460,70,WORLD.h-70));
     }else if(r<0.67){
-      this.buffT=14; this.banner("✦ ANGIN BINTANG!","GERAK & TEMBAK LEBIH CEPAT 14 DETIK");
+      this.buffT=14; this.banner("✦ ANGIN BINTANG!","14s");
     }else{
       this.fogT=16; this.banner("☾ KABUT TEBAL!","MUSUH MELAMBAT, TAPI DATANG LEBIH BANYAK");
       for(let i=0;i<8;i++) this.spawnEnemy(Math.random()<.5?"sprinter":"shade",false);
@@ -8448,7 +8512,7 @@ class Play extends Phaser.Scene{
       .setOrigin(.5,.92);
     this.gems.push({spr,val:0,chest:true,noMagnet:true,baseScale:.34,vx:0,vy:0,t:0});
     this.ringFx(x,y,0xffb703,130,620,.95);
-    this.toast("▦ <b>Peti Runtuhan</b> — ambil!");
+    this.toast("▦ <b>Peti!</b>");
     return spr;
   }
   scheduleBlast(x,y){
@@ -8544,10 +8608,10 @@ class Play extends Phaser.Scene{
     const x=clamp(this.player.x+(Math.random()<.5?-350:350),90,WORLD.w-90);
     const y=clamp(this.player.y+(Math.random()-.5)*300,90,WORLD.h-90);
     this.shrine=this.add.image(x,y,"props",4).setDepth(7).setOrigin(.5,.94).setScale(.8); this.altarFx(x,y,false);
-    this.shrineLabel=this.stationLabel(x,y-128,"◆ SLOT GERHANA","#9ff5ec");
+    this.shrineLabel=this.stationLabel(x,y-128,"◆ SLOT","#9ff5ec");
     this.makeShrineFx(x,y);
     this.banner("SHRINE KABUT MUNCUL","IKUTI PANAH EMAS — SLOT GERHANA MENANTI");
-    this.setObjective("Ikuti panah emas ke <b>Shrine Kabut</b> — Slot Gerhana 3×3");
+    this.setObjective("➤ <b>◆ Slot</b>");
     this.updateShrinePointer();
   }
   /* Berkas cahaya vertikal + cincin target berdenyut di titik shrine,
@@ -8648,21 +8712,21 @@ class Play extends Phaser.Scene{
     $("slotSpinBtn").style.opacity=pend?.45:1;
     $("slotLeaveBtn").style.opacity=pend?.45:1;
     if($("slotClaimBtn")) $("slotClaimBtn").classList.toggle("show",pend);
-    $("slotInfoLine").innerHTML=`★ <b>${this.runStars}</b> · spin ${this.slot.spins}`+
-      (this.slot.mode==="risk"?" · ×2 · +12%/30s":"");
+    $("slotInfoLine").innerHTML=`★ <b>${this.runStars}</b> · ↻${this.slot.spins}`+
+      (this.slot.mode==="risk"?" · ×2":"");
   }
   toggleSlotMode(){
     if(!this.slot) return;
     this.slot.mode=this.slot.mode==="calm"?"risk":"calm"; this.renderSlot();
   }
-  slotRewardText(sym,mul){
-    return {fire:`🔥 Api — Damage +${12*mul}%`,
-      frost:`❄ Beku — Aura beku +${mul}`,
-      bolt:`⚡ Petir — Rantai petir +${mul}`,
-      poison:`☠ Racun — Regen +${(0.7*mul).toFixed(1)} · Lifesteal +${(0.3*mul).toFixed(1)}`,
-      light:`✦ Lentera — Pulih ♥+${35*mul}`,
-      shadow:`☾ Mata Bulan — Kritik +${8*mul}%`,
-      wild:`★ Bintang — ★+${2*mul}`}[sym];
+  slotRewardText(sym,mul){ /* v29 ikon+angka saja */
+    return {fire:`🔥 +${12*mul}%`,
+      frost:`❄ +${mul}`,
+      bolt:`⚡ +${mul}`,
+      poison:`☠ +${(0.7*mul).toFixed(1).replace(".",",")} · ♥+${(0.3*mul).toFixed(1).replace(".",",")}`,
+      light:`✦ ♥+${35*mul}`,
+      shadow:`☾ +${8*mul}%`,
+      wild:`★ +${2*mul}`}[sym];
   }
   /* v28: hasil spin TIDAK langsung diterapkan. Garis menang tersorot,
      hadiah tertulis, pemain menekan KLAIM HADIAH — tidak ada langkah
@@ -8674,19 +8738,16 @@ class Play extends Phaser.Scene{
     this.slot.pending=wins.length?{wins,mul,jackpot}:null;
     const box=$("slotReward"), claim=$("slotClaimBtn");
     if(!wins.length){
-      $("slotResult").textContent="Tidak ada garis menang";
+      $("slotResult").textContent="○";
       if(box){ box.className=""; box.innerHTML=""; }
       if(claim) claim.classList.remove("show");
       return;
     }
     const lines=wins.map(w=>this.slotRewardText(w.sym,mul));
-    if(jackpot) lines.push("♛ JACKPOT — ★+2 · ⚒ Forge fisik muncul di arena"+
-      " (ikuti panah) · peluang Kristal Pelangi");
-    $("slotResult").textContent=(jackpot?"♛ JACKPOT! ":"")+wins.length+
-      " garis menang — tekan KLAIM HADIAH";
+    if(jackpot) lines.push("♛ JACKPOT ★+2 ⚒");
+    $("slotResult").textContent=jackpot?"♛ JACKPOT":"×"+wins.length;
     if(box){ box.className="show";
-      box.innerHTML=`<div class="rwHead">HADIAH MENUNGGU DIKLAIM</div>`+
-        lines.map(l=>`<div>${l}</div>`).join(""); }
+      box.innerHTML=lines.map(l=>`<div>${l}</div>`).join(""); }
     if(claim) claim.classList.add("show");
     Snd.level();
   }
@@ -8716,7 +8777,7 @@ class Play extends Phaser.Scene{
       if(Math.random()<0.5) this.dropRainbow(this.player.x-150,this.player.y-110);
       this.progressQuest("jackpot",1);
     }
-    $("slotResult").textContent="✓ Hadiah diklaim"+(jackpot?" — ⚒ Forge menunggu di arena":"");
+    $("slotResult").textContent="✓ Diklaim"+(jackpot?" ⚒":"");
     const box=$("slotReward"), claim=$("slotClaimBtn");
     if(box){ box.className=""; box.innerHTML=""; }
     if(claim) claim.classList.remove("show");
@@ -8725,9 +8786,9 @@ class Play extends Phaser.Scene{
   }
   spinSlot(forced){
     if(this.mode!=="risk"||!this.slot) return null;
-    if(this.slot.pending){ $("slotResult").textContent="Klaim hadiah dulu sebelum spin lagi"; return null; }
+    if(this.slot.pending){ $("slotResult").textContent="Klaim dulu"; return null; }
     if(this.slot.spins>0){
-      if(this.runStars<1){ $("slotResult").textContent="★ 0 — bintang tidak cukup"; return null; }
+      if(this.runStars<1){ $("slotResult").textContent="★ kurang"; return null; }
       this.runStars-=1;
     }
     this.slot.spins++; this.slot.nudged=false; this.slot.winLines=[];
@@ -8766,7 +8827,7 @@ class Play extends Phaser.Scene{
   }
   leaveSlot(){
     if(this.slot&&this.slot.pending){
-      $("slotResult").textContent="Klaim hadiah dulu, baru keluar"; return false; }
+      $("slotResult").textContent="Klaim dulu"; return false; }
     hideScreens();
     if(this.shrine){ this.altarFx(this.shrine.x,this.shrine.y,false);
       if(this.shrineLabel) this.shrineLabel.destroy();
@@ -8842,7 +8903,7 @@ class Play extends Phaser.Scene{
     this._stationWarn=this._stationWarn||{};
     const warn=(key,at,label)=>{ if(at!=null&&at-this.time<=10&&at>this.time&&
       !this._stationWarn[key]){ this._stationWarn[key]=1;
-      this.toast(`${label} muncul 10 detik lagi`); } };
+      this.toast(`${label} · 10s`); } };
     if(!this.fajar&&!this.shrine) warn("shrine"+Math.round(this.time+this.shrineT),this.time+this.shrineT,"◆ <b>Slot Gerhana</b>");
     if(this.bengkelIdx<(this.bengkelAt||[]).length)
       warn("bengkel"+this.bengkelIdx,this.bengkelAt[this.bengkelIdx],"⚒ <b>Bengkel Bintang</b>");
@@ -8895,7 +8956,7 @@ class Play extends Phaser.Scene{
     if(il>0.01){
       if(!this.moved){ this.moved=true; this.advanceTutorial(1);
         if(this.step===0){ this.step=1;
-          this.setObjective("Dekati musuh — <b>senjata menembak sendiri</b>"); } }
+          this.setObjective("Dekati musuh"); } }
       const dashMul=this.dashT>0?2.6:1;
       const sp=s.speed*dashMul*(this.buffT>0?1.28:1)*Math.min(1,il);
       p.x=clamp(p.x+ix/il*sp*dt,44,WORLD.w-44);
@@ -9005,12 +9066,12 @@ class Play extends Phaser.Scene{
         this.banner("ELITE TANPA AKHIR!","SEGEL + HEAL MENANTI"); }
       if(this.time>=this.nextEndlessHeal){ this.nextEndlessHeal=this.time+100;
         this.dropHeart(clamp(p.x+150,80,WORLD.w-80),clamp(p.y-110,80,WORLD.h-80));
-        this.toast("♥ <b>Heal</b> Tanpa Akhir"); }
+        this.toast("♥ Heal"); }
       if(this.time>=this.nextEndlessBengkel&&!this.bengkel){ this.nextEndlessBengkel=this.time+150;
         this.spawnBengkel(); }
       const tier=Math.floor((this.time-this.endlessAt)/60);
       if(tier>this.endlessTier){ this.endlessTier=tier;
-        this.toast(`∞ <b>Tanpa Akhir menit ${tier}</b> — musuh menguat`);
+        this.toast(`∞ <b>Menit ${tier}</b>`);
         Meta.counters.endlessBest=Math.max(Meta.counters.endlessBest||0,Math.floor(this.time-this.endlessAt));
         saveMeta(); checkAchievements(); }
       /* v18 dinding lunak Penjaga Gerhana setelah +3 menit */
@@ -9030,7 +9091,7 @@ class Play extends Phaser.Scene{
     if(this.magnetAt==null&&this.midBossSpawned) this.magnetAt=this.midBossAt+25;
     if(!this.fajar&&!this.healDropped&&this.time>=this.healAt){ this.healDropped=true;
       this.dropHeart(clamp(p.x+150,80,WORLD.w-80),clamp(p.y-110,80,WORLD.h-80));
-      this.toast("♥ <b>Heal</b> sebelum boss final"); }
+      this.toast("♥ Heal"); }
     if(this.magnetAt!=null&&!this.magnetDropped&&this.time>=this.magnetAt){
       this.dropMagnet(clamp(p.x-160,80,WORLD.w-80),clamp(p.y-120,80,WORLD.h-80)); }
     if(!this.fajar&&this.time>=BOSS_AT&&!this.bossSpawned) this.spawnBoss();
@@ -9785,7 +9846,7 @@ class Play extends Phaser.Scene{
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
     ok("v16 chip + seamless tanpa border-image + aset sendiri",
-      document.querySelector(".versionchip").textContent==="v28"&&
+      document.querySelector(".versionchip").textContent==="v29"&&
       this.textures.exists("proj-vfx")&&
       !getComputedStyle(document.querySelector(".card")).borderImageSource.includes("ui-panel")&&
       !getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn")&&
@@ -10456,11 +10517,11 @@ class Play extends Phaser.Scene{
       const tag=this.forgeChainTag(upgradeById("orbit"));
       const cardTag=tag.includes("⛓")&&tag.includes("Cincin Gerhana");
       this.upLevels.orbit=upgradeById("orbit").max-1;
-      const readyTag=this.forgeChainTag(upgradeById("orbit")).includes("SIAP FORGE");
+      const readyTag=this.forgeChainTag(upgradeById("orbit")).includes("SIAP");
       this.upLevels={orbit:5,nova:4,hp:2};
       Meta.lastRunLevels={orbit:5,nova:4,hp:2}; saveMeta();
       syncCollection("combine");
-      const coll=$("collGrid").textContent.includes("Rencana Forge")&&
+      const coll=$("collGrid").textContent.includes("⚒ Forge")&&
         $("collGrid").textContent.includes("Lv 5/5")&&
         $("collGrid").textContent.includes("Bentuk")===false&&
         $("collGrid").textContent.includes("Cincin Matahari Padam");
@@ -10535,7 +10596,7 @@ class Play extends Phaser.Scene{
       const scaled=eLate.hp>eBase.hp*1.8;
       this.endGame(false);
       const res=$("endTitle").textContent.includes("Tanpa Akhir")&&
-        $("endBond").textContent.includes("Ikatan")&&
+        $("endBond").textContent.includes("♥ Lv")&&
         Meta.counters.endlessBest>=130&&this.bondGain>0;
       Meta.setup.mode=snap.mode; Meta.wins=snap.wins; Meta.bond=snap.bond;
       Meta.achievements=snap.ach; Meta.stars=snap.stars;
@@ -10565,7 +10626,7 @@ class Play extends Phaser.Scene{
       const good=cards.length===7&&$("previewStats").textContent.includes("Lv")&&
         $("previewStats").textContent.includes("♥")&&
         (Meta.equipped.character==="ksatria"||(!!locked&&
-          locked.textContent.includes("???")&&locked.textContent.includes("Gacha")));
+          locked.textContent.includes("???")&&locked.textContent.includes("★10")));
       if(snap.ksatria)Meta.collection.ksatria=true; saveMeta(); syncSetupUI();
       return good; })());
     ok("v14 angka damage toggle crit membesar",(()=>{
@@ -10615,7 +10676,7 @@ class Play extends Phaser.Scene{
       this.stamps=["bara"]; this.enchants={multi:["dmg"]};
       this.syncPauseBuild();
       const t=$("pauseBuild").textContent;
-      return t.includes("AKTIF")&&t.includes("PASIF")&&t.includes("SEGEL LENTERA")&&
+      return t.includes("AKTIF")&&t.includes("PASIF")&&t.includes("SEGEL")&&
         t.includes("ENCHANT")&&t.includes("STAT")&&t.includes("Terbangun"); })());
     ok("v14 tutorial run pertama 4 langkah",(()=>{
       const snap=Meta.tutorialDone;
@@ -10623,7 +10684,7 @@ class Play extends Phaser.Scene{
       const shown=this.tutorial&&$("tutorial").style.display==="flex"&&
         $("tutText").textContent.includes("Gerak");
       this.advanceTutorial(1);
-      const step2=$("tutText").textContent.includes("permata");
+      const step2=$("tutText").textContent.includes("◆");
       this.advanceTutorial(3);
       this.dashReadyAt=0; this.tryDash();
       const done=!this.tutorial&&Meta.tutorialDone===true&&
@@ -10668,8 +10729,8 @@ class Play extends Phaser.Scene{
       const picked=!!Meta.fragments[dropId]&&this.runFragments.length===1;
       syncCollection("frag");
       const coll=$("collGrid").textContent;
-      const collOk=coll.includes("Fragmen Lentera 1/16")&&coll.includes("???")&&
-        coll.includes("Mini-boss / boss Rawa Kabut")&&coll.includes("Set lengkap");
+      const collOk=coll.includes("1/16")&&coll.includes("???")&&
+        coll.includes("◆ Rawa Kabut")&&coll.includes("+2% damage");
       Meta.fragments=snap; Meta.setup.map=snapMap; saveMeta(); this.startGame();
       return dropped&&picked&&collOk; })());
     ok("v15 fragmen boss langsung terkumpul + set bonus permanen",(()=>{
@@ -10750,7 +10811,7 @@ class Play extends Phaser.Scene{
       const okRes=t.includes("Pendamping: Kunang Penyembuh")&&
         t.includes("Risiko: Ombak Rapat, Saku Sempit")&&
         t.includes("Fragmen baru: Kaca Fajar");
-      const chip=document.querySelector(".versionchip").textContent==="v28";
+      const chip=document.querySelector(".versionchip").textContent==="v29";
       Meta.companions=snap.comp; Meta.setup.companion=snap.sel;
       Meta.setup.risks=snap.risks; Meta.fragments=snap.frag;
       saveMeta(); syncMapUI(); this.startGame();
@@ -10848,7 +10909,7 @@ class Play extends Phaser.Scene{
       const bd=$("endBreakdown").textContent;
       const bdOk=bd.includes("Pekat")&&bd.includes("Risiko")&&bd.includes("★ +27");
       const bondOk=$("endBond").innerHTML.includes("bondBar")&&
-        $("endBond").textContent.includes("Ikatan");
+        $("endBond").textContent.includes("♥ Lv");
       const extra=$("endExtra").textContent;
       const statOk=extra.includes("Permata 44")&&extra.includes("Elite 2")&&
         extra.includes("Forge 1")&&extra.includes("Segel 3");
@@ -10861,7 +10922,7 @@ class Play extends Phaser.Scene{
       return sumOk&&bdOk&&bondOk&&statOk&&nearOk;
     })());
     ok("v16 UI label X banner pause results tujuan pencapaian",(()=>{
-      const chip=document.querySelector(".versionchip").textContent==="v28";
+      const chip=document.querySelector(".versionchip").textContent==="v29";
       const resume=$("resumeBtn")&&$("resumeBtn").textContent.includes("Lanjut");
       const retry=$("retryBtn")&&$("retryBtn").textContent.includes("Ulang Setup Sama");
       const shop=$("endShopBtn")&&$("endShopBtn").textContent.includes("Toko");
@@ -10903,8 +10964,9 @@ class Play extends Phaser.Scene{
       Meta.fragments={"frag-padang-1":true,"frag-padang-2":true,
         "frag-padang-3":true,"frag-padang-4":true};
       saveMeta(); syncSetupUI();
-      const fragOk=$("previewStats").textContent.includes("Bonus fragmen")&&
-        $("previewStats").textContent.includes("+2% DMG");
+      const fragOk=$("previewStats").textContent.includes("◆")&&
+        $("previewStats").textContent.includes("+2% DMG")&&
+        !$("previewStats").textContent.includes("Bonus fragmen");
       const noEllipsisChip=!$("previewStats").textContent.includes("Lentera Bintang");
       Meta.equipped.character=snapChar; Meta.collection=snapColl;
       Meta.fragments=snapFrag; saveMeta(); syncSetupUI(); syncCharacterUI();
@@ -11309,7 +11371,7 @@ class Play extends Phaser.Scene{
       openCollection(); syncCollection("combine");
       const collOk=document.querySelectorAll("#collGrid [data-recipe]").length===COMBINES.length&&
         document.querySelector('[data-pin-recipe="cincin-gerhana"]').textContent.includes("Terpin")&&
-        $("collGrid").textContent.includes("Rencana Forge");
+        $("collGrid").textContent.includes("⚒ Forge");
       document.querySelector('[data-pin-recipe="nova-petir"]').click();
       const switchOk=Meta.forgePin==="nova-petir";
       document.querySelector('[data-pin-recipe="nova-petir"]').click();
@@ -11320,20 +11382,20 @@ class Play extends Phaser.Scene{
       this.levelPicks=[upgradeById("orbit"),upgradeById("chain"),upgradeById("dmg")];
       this.mode="levelup"; this.renderLevelChoices();
       const markPin=!!document.querySelector('[data-forge-mark="cincin-gerhana"]')&&
-        document.querySelector('[data-forge-mark="cincin-gerhana"]').textContent.includes("Forge");
+        document.querySelector('[data-forge-mark="cincin-gerhana"]').textContent.includes("⚒");
       const markPartner=!!document.querySelector('[data-forge-mark="badai-aurora"]');
       hideScreens(); this.mode="playing";
       this.upLevels={orbit:5,nova:3};
       this.syncPauseBuild();
-      const pauseOk=$("pauseBuild").textContent.includes("RENCANA FORGE")&&
+      const pauseOk=$("pauseBuild").textContent.includes("⚒ FORGE")&&
         $("pauseBuild").textContent.includes("Cincin Gerhana")&&
-        $("pauseBuild").textContent.includes("Lv 5/5")&&
-        $("pauseBuild").textContent.includes("Lv 3/4")&&
+        $("pauseBuild").textContent.includes("5/5")&&
+        $("pauseBuild").textContent.includes("3/4")&&
         document.querySelectorAll("#pauseBuild [data-pause-pin]").length>=6;
       this.upLevels={orbit:5,nova:4}; this.combined={};
       this.openForge();
       const modalOk=this.mode==="forge"&&
-        $("forgeChoices").textContent.includes("Rencana Forge")&&
+        $("forgeChoices").textContent.includes("📌")&&
         $("forgeChoices").children.length>=2; /* pilihan manual, tidak auto */
       this.closeForge();
       Meta.forgePin=snap.pin; Meta.setup.challenge=snap.chal; saveMeta();
@@ -11399,7 +11461,7 @@ class Play extends Phaser.Scene{
       const copyOk=window.__lastBuildText===txt&&!!$("copyBuildBtn");
       openCollection(); syncCollection("build");
       const collOk=$("collGrid").textContent.includes("Build Terakhir")&&
-        $("collGrid").textContent.includes("Cincin Gerhana")&&
+        !!$("collGrid").querySelector(".infoDot")&&
         !!$("copyLastBuildBtn");
       Meta.setup.challenge=snap.chal; Meta.companions=snap.comp;
       Meta.lastBuild=snap.last; Meta.stars=snap.stars; Meta.wins=snap.wins;
@@ -11902,7 +11964,7 @@ class Play extends Phaser.Scene{
       return !!man&&man.getAttribute("href")==="manifest.webmanifest"&&
         !!theme&&theme.content==="#17143a"&&!!apple&&apple.content==="yes"&&
         !!icon&&icon.getAttribute("href")==="icons/icon-192.png"&&
-        document.querySelector(".versionchip").textContent==="v28";
+        document.querySelector(".versionchip").textContent==="v29";
     })());
     ok("v25 pool snapshot hitSet tekstur legacy terprune",(()=>{
       this.startGame();
@@ -12180,7 +12242,7 @@ class Play extends Phaser.Scene{
       const staged=wins.length===3&&!!this.slot.pending&&this.slot.pending.jackpot&&
         this.stats.dmg===dmg0&&$("slotClaimBtn").classList.contains("show")&&
         $("slotReward").textContent.includes("JACKPOT")&&
-        $("slotReward").textContent.includes("Damage +12%")&&
+        $("slotReward").textContent.includes("🔥 +12%")&&
         document.querySelectorAll("#slotGrid .slotCell.win").length===9;
       const leaveBlocked=this.leaveSlot()===false&&this.mode==="risk";
       const claimed=this.claimSlot()===true&&this.stats.dmg>dmg0&&
@@ -12239,6 +12301,51 @@ class Play extends Phaser.Scene{
         document.querySelector("#setup h2").textContent==="Loadout";
       hideScreens(); showOnlyScreen("menu");
       return okHeads&&sum;
+    })());
+
+    ok("v29 diet teks loadout title ringkas",(()=>{
+      openSetup();
+      const sum=$("loadoutSum").textContent;
+      const words=t=>t.trim().split(/\s+/).filter(x=>/[A-Za-z]{2,}/.test(x)).length;
+      const loadOk=words(sum)===0&&
+        document.querySelectorAll("#setup .infoDot").length>=7&&
+        getComputedStyle($("visualTags")).display==="none";
+      hideScreens(); showOnlyScreen("menu"); syncMetaUI();
+      const titleOk=$("dailyChip").textContent.includes("/3")&&
+        !$("dailyChip").textContent.includes("Misi");
+      return loadOk&&titleOk&&
+        document.querySelector(".versionchip").textContent==="v29";
+    })());
+    ok("v29 detail tap tanpa memilih",(()=>{
+      openSetup();
+      const before=Meta.equipped.character;
+      const dot=document.querySelector("#charOpts .opt .infoDot");
+      dot.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
+      const shown=$("detailPop").classList.contains("show")&&
+        $("detailBody").textContent.length>3;
+      const same=Meta.equipped.character===before;
+      hideDetail(); hideScreens(); showOnlyScreen("menu");
+      return shown&&same&&!$("detailPop").classList.contains("show");
+    })());
+    ok("v29 slot hadiah ikon angka klaim tetap",(()=>{
+      this.startGame(); this.spawnShrine(); this.openRisk();
+      this.spinSlot(["fire","fire","fire","frost","frost","frost","bolt","bolt","bolt"]);
+      const rw=$("slotReward").textContent;
+      const okRw=rw.includes("🔥 +12%")&&rw.includes("JACKPOT")&&
+        !rw.includes("Damage")&&
+        $("slotClaimBtn").classList.contains("show")&&
+        $("slotClaimBtn").textContent.includes("KLAIM");
+      const claimed=this.claimSlot()===true; this.leaveSlot();
+      return okRw&&claimed;
+    })());
+    ok("v29 kartu levelup angka detail tap",(()=>{
+      this.startGame(); this.levelUp();
+      const cards=[...document.querySelectorAll("#choices .choice")];
+      const okC=cards.length===3&&cards.every(c=>c.querySelector(".infoDot"))&&
+        cards.every(c=>c.querySelector("p").textContent.split(/\s+/)
+          .filter(w=>/[A-Za-z]{4,}/.test(w)).length===0);
+      hideScreens(); this.mode="playing";
+      return okC;
     })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");
@@ -12490,8 +12597,8 @@ function syncCollection(tab){
   if(pInfo){
     const show=collTab==="active"||collTab==="passive";
     pInfo.style.display=show?"flex":"none";
-    if(show) pInfo.innerHTML=`<span>⊘ Pool level-up: ${poolBanCount()}/${POOL_BAN_MAX} dinonaktifkan</span>`+
-      `<small>Ketuk tombol di kartu untuk nonaktifkan/aktifkan · skill khas hero terpasang terkunci</small>`;
+    if(show) pInfo.innerHTML=`<span>⊘ ${poolBanCount()}/${POOL_BAN_MAX}</span>`+
+      infoDot("Pool Level-Up","Ketuk tombol di kartu untuk nonaktifkan/aktifkan · skill khas hero terpasang terkunci");
   }
   const card=(iconHtml,title,desc,seen,seenLabel)=>{
     const d=document.createElement("div");
@@ -12515,10 +12622,10 @@ function syncCollection(tab){
       t.className="poolToggle"+(banned?" on":"");
       t.dataset.poolToggle=u.id;
       t.setAttribute("aria-pressed",banned?"true":"false");
-      if(locked){ t.disabled=true; t.textContent="🔒 Terkunci"; }
-      else if(!seen){ t.disabled=true; t.textContent="Temukan dulu"; }
-      else if(isSig){ t.disabled=true; t.textContent="KHAS · jalur Terbangun"; }
-      else t.textContent=banned?"NONAKTIF · ketuk: aktifkan":"Aktif di pool · ketuk: nonaktifkan";
+      if(locked){ t.disabled=true; t.textContent="🔒"; }
+      else if(!seen){ t.disabled=true; t.textContent="???"; }
+      else if(isSig){ t.disabled=true; t.textContent="KHAS"; }
+      else t.textContent=banned?"⊘ OFF":"● ON";
       t.onclick=e=>{ e.stopPropagation();
         poolToggleClick(u.id,()=>syncCollection(collTab)); };
       d.appendChild(t);
@@ -12531,8 +12638,8 @@ function syncCollection(tab){
       ?window.LB.upLevels:(Meta.lastRunLevels||{});
     const head=document.createElement("div"); head.className="fragHead";
     const pin=pinnedCombine();
-    head.innerHTML=`<span>⚒ Rencana Forge${pin?": 📌 "+pin.name:""}</span>`+
-      `<small>Pin 1 resep — kartu bahan berpenanda Forge</small>`;
+    head.innerHTML=`<span>⚒ Forge${pin?" 📌 "+pin.name:""}</span>`+
+      infoDot("Rencana Forge","Pin 1 resep — kartu bahan berpenanda Forge");
     grid.appendChild(head);
     COMBINES.forEach(c=>{
       const a=upgradeById(c.a), b=upgradeById(c.b), f=ECLIPSE_FORMS[c.id];
@@ -12547,10 +12654,10 @@ function syncCollection(tab){
       const t=document.createElement("button"); t.type="button";
       t.className="pinBtn"+(isPin?" on":""); t.dataset.pinRecipe=c.id;
       t.setAttribute("aria-pressed",isPin?"true":"false");
-      t.textContent=isPin?"📌 Terpin · ketuk: lepas":"📌 Pin resep";
+      t.textContent=isPin?"📌 Terpin":"📌 Pin";
       t.onclick=e=>{ e.stopPropagation();
         const now=toggleForgePin(c.id); Snd.gem(now?5:2);
-        showToast(now?`📌 <b>Rencana Forge: ${c.name}</b>`:"📌 Pin resep dilepas");
+        showToast(now?`📌 <b>${c.name}</b>`:"📌 Lepas");
         syncCollection("combine"); };
       d.appendChild(t);
       d.onclick=()=>d.classList.toggle("open");
@@ -12561,7 +12668,7 @@ function syncCollection(tab){
     const lb=Meta.lastBuild;
     const box=document.createElement("div"); box.className="lastBuildBox";
     if(!lb||(!lb.actives&&!(lb.upgrades||[]).length)){
-      box.innerHTML=`<b>Build Terakhir</b><small>Belum ada run selesai — build terakhir akan tampil di sini.</small>`;
+      box.innerHTML=`<b>Build Terakhir</b><small>—</small>`;
     }else{
       const chal=lb.challenge?challengeById(lb.challenge):null;
       box.innerHTML=`<b>Build Terakhir</b> · ${unlockById(lb.hero||Meta.equipped.character).name}`+
@@ -12571,9 +12678,9 @@ function syncCollection(tab){
         `<small>Lv${lb.level} · ◷${fmt(lb.time||0)} · ✦${lb.kills||0}`+
         (lb.stars?` · ★+${lb.stars}`:"")+(lb.won?" · MENANG":"")+`</small>`+
         `<div class="lbIcons">${buildIconsHTML(lb)}</div>`+
-        `<small>${buildShareText(lb).split("\n").slice(1).join(" · ")}</small>`;
+        infoDot("Build Terakhir",buildShareText(lb));
       const t=document.createElement("button"); t.type="button";
-      t.className="pinBtn"; t.id="copyLastBuildBtn"; t.textContent="⧉ Salin Build";
+      t.className="pinBtn"; t.id="copyLastBuildBtn"; t.textContent="⧉ Build";
       t.onclick=()=>copyBuildText(buildShareText(lb),t,null);
       box.appendChild(t);
     }
@@ -12581,12 +12688,13 @@ function syncCollection(tab){
   }else if(collTab==="frag"){
     const totalOwned=FRAGMENTS.filter(f=>Meta.fragments[f.id]).length;
     const head=document.createElement("div"); head.className="fragHead";
-    head.innerHTML=`<span>◆ Fragmen Lentera ${totalOwned}/${FRAGMENTS.length}</span><small>Mini-boss & boss tiap map</small>`;
+    head.innerHTML=`<span>◆ ${totalOwned}/${FRAGMENTS.length}</span>`+
+      infoDot("Fragmen Lentera","Mini-boss & boss tiap map");
     grid.appendChild(head);
     MAPS.forEach(m=>{
       const owned=fragOwnedIn(m.id), bonus=FRAG_SET_BONUS[m.id];
       const mh=document.createElement("div"); mh.className="fragHead";
-      mh.innerHTML=`<span>${m.name} · ${owned}/4</span><small>${owned>=4?"AKTIF: ":"Set lengkap: "}${bonus.label}</small>`;
+      mh.innerHTML=`<span>${m.name} · ${owned}/4</span><small>${owned>=4?"✓ ":""}${bonus.label.replace(" permanen","")}</small>`;
       grid.appendChild(mh);
       FRAGMENTS.filter(f=>f.map===m.id).forEach(f=>{
         const seen=!!Meta.fragments[f.id];
@@ -12594,7 +12702,7 @@ function syncCollection(tab){
           `Sumber: mini-boss & boss ${m.name} (pertama terjamin, lalu peluang; elite peluang kecil).`,
           seen,"FRAGMEN");
         if(!seen){ const d=grid.lastChild;
-          d.querySelector("small").textContent=`Mini-boss / boss ${m.name}`;
+          d.querySelector("small").textContent=`◆ ${m.name}`;
           d.querySelector("small").style.display="block"; }
       });
     });

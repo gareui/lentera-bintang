@@ -1394,3 +1394,28 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   kerumunan 55 musuh, nol console error/overflow), screenshot
   `test/qc-v28-shots/`, chip **v28**, `?v=28`. Batas jujur: rasa
   HP asli tetap verdict Klein.
+
+## v29 — diet teks UI (feedback: "banyak sekali tulisan, pusing")
+- **Permukaan = ikon + nama pendek + angka keputusan** (biaya, Lv,
+  perubahan angka, hadiah, resep). Deskripsi lengkap pindah ke
+  **panel detail tap ⓘ** di pojok kartu (hero/senjata/skill/
+  pendamping/atribut/bekal/alat/map/mode/modifier/tantangan/perk/
+  pencapaian/misi/profil/kartu level-up/Forge/Bengkel/peti/segel/
+  koleksi/build/rincian run) — mengetuk ⓘ tidak memilih kartu.
+- Kata terlihat per layar @844×390 sebelum→sesudah: title 18→17,
+  loadout 54→28, map 69→48, HUD 28→19, level-up 75→~50, slot
+  jackpot 71→~41 (hadiah ikon+angka, mis. 🔥 +12%; JACKPOT ★+2 ⚒;
+  tombol KLAIM HADIAH tetap besar), toko 22→22 (pane perk/
+  pencapaian tanpa deskripsi permukaan), koleksi 37→10.
+- Loadout ringkasan deretan ikon, stat angka saja, hero terkunci
+  `???` + ★10; banner/objective/toast/tutorial kata kunci pendek;
+  label stasiun ⚒ FORGE / ⚒ BENGKEL / ◆ SLOT; results rincian di
+  ⓘ Rincian; pause ringkas ikon+angka.
+- Save tidak berubah (`SAVE_VERSION` tetap 28, kode `LB28.` tetap
+  bisa diimpor/diekspor); chip **v29**, `?v=29`, cache SW v29.
+- Tes internal **220/220**, QC `node test/qc-v29.mjs` PASS (klik
+  nyata 844×390 + 740×360: title/loadout/map/gameplay/level-up/
+  slot jackpot klaim/toko/koleksi, hitung kata terlihat, tap-detail
+  tidak memilih, nol overflow/console error, kerumunan 55 musuh),
+  screenshot `test/qc-v29-shots/`. Batas jujur: cukup ringkas atau
+  belum tetap verdict mata Klein di HP.
