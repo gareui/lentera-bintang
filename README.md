@@ -1493,3 +1493,30 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   settings/pause/gameplay/results, performa kerumunan, save aman,
   nol overflow/page error), screenshot `test/qc-v31-shots/`.
   Batas jujur: rasa nav bawah + Kunang Emas di HP asli verdict Klein.
+
+## v32 — audit drop/item + balance + visual layar utama
+- **Riset ulang HoloCure (referensi mekanik saja, orisinal Gerhana
+  Amber)**: drop langka berpanah warna, peti boss condong upgrade
+  dimiliki, food 20% maks HP, magnet sangat langka (di run pendek
+  terjadwal/pity), anvil = upgrade terarah, segel drop langka.
+- **Drop elite rapi**: segel + peti tetap terjamin; hati hanya bila
+  HP <70% (selain itu ★+1), pelangi pity ≥3:30 atau 12% (dari 32%),
+  Forge bila resep siap atau 35% (dari 55%) — tidak lagi menumpuk
+  semua sekaligus. **Food 20% maks HP** (min 24), heal peti ikut
+  skala. **Segel langka** dari musuh biasa ~1/700, maks 1/run,
+  slot belum penuh (bukan Lomba Fajar).
+- **Balance** (sim 7 hero × 4 map × Normal/Pekat + tantangan;
+  sim kini memodelkan modifier damage map Reruntuhan ×1,15 /
+  Puncak ×1,20): Ksatria melee 1,35→1,22 (outlier Lv47@boss,
+  bossTTK 2,9 dtk), Utama Saja +20%→+35%. Hasil: bossTTK
+  4,6–9,7 dtk, elite akhir 2,5–5,4 dtk, ult tiap 46–64 dtk,
+  Utama maks 14,5 dtk, bintang/run Normal ~19–30.
+- **Visual 844×390 + 740×360**: tab Koleksi 8 sebaris muat (tidak
+  wrap/terpotong), banner turun ke 29% (tidak tabrak timer),
+  Karakter layar pendek: portrait kecil + 4 angka kunci terlihat,
+  ⓘ Jeda tidak tabrak ×, chip tujuan title ikon+angka saja.
+- Save format tetap v28; chip **v32**, `?v=32`, cache SW v32.
+- Tes internal **236/236**, QC `node test/qc-v32.mjs` PASS (klik
+  nyata 844×390 + 740×360, performa kerumunan, save LB28 aman,
+  nol overflow/page error), screenshot `test/qc-v32-shots/`.
+  Batas jujur: sim analitik + headless bukan HP asli Klein.

@@ -1,4 +1,4 @@
-// Simulasi pacing analitik Lentera Bintang (v31: Growth +1%/lv basic+ult, boss 3250, skala HP /64).
+// Simulasi pacing analitik Lentera Bintang (v32: ksatria melee 1,22, utama +35%; v31 Growth +1%/lv basic+ult, boss 3250, skala HP /64).
 // v27 Peramal: dmg x1,08, fireMs 430x0,95, mul bintang 0,92, homing andal
 // (efisiensi 1,02), Rasi Penjaga = tekanan berkala (aoe 1,3), ultimate
 // Peta Takdir menandai layar (bossMul 1,05: tanda+ledakan ke boss penuh).
@@ -9,7 +9,7 @@
 // v20: tantangan preset + Lomba Fajar + estimasi bintang/run.
 // Model tantangan: Utama Saja = AoE efektif x0,72 (aktif non-khas mati),
 // pertumbuhan DPS/level +9% -> +7,5% (pasif+khas saja), tanpa Forge,
-// kompensasi serangan utama +20% damage (tanpa ini bossTTK maks ~26 dtk);
+// kompensasi serangan utama +35% damage (tanpa ini bossTTK maks ~26 dtk);
 // Gerombolan = spawn +35% (interval/1,35, cap 64 tetap), XP +20%;
 // Tanpa Bekal = tanpa Sup Bintang (pembanding: bekal XP +15%).
 // Bintang/run estimasi: runStars ~6 + elite + 3 mini-boss + kill/250,
@@ -41,7 +41,7 @@ const HEROES = [
   { id:'pemburu',  baseDps:16.96*1.18/0.335*1.0*1.21*0.92, aoe:1.15, bossMul:0.97 }, // v17 crit overflow diminishing
   { id:'arsitek',  baseDps:16.96/0.550*1.5*1.055*0.95, aoe:1.3, bossMul:1 },
   { id:'penyanyi', baseDps:16.96/0.452*0.78*1.055*1.0, aoe:1.9, bossMul:1.45 }, // v14 mul .62->.78; v17 Resonansi boss/elite
-  { id:'ksatria',  baseDps:16.96*1.1/0.396*1.35*1.055*0.85, aoe:1.8, bossMul:0.88 }, // v14 mul 1.55->1.35; v17 melee vs boss/elite
+  { id:'ksatria',  baseDps:16.96*1.1/0.396*1.22*1.055*0.85, aoe:1.8, bossMul:0.88 }, // v14 mul 1.55->1.35; v17 melee vs boss/elite
   { id:'peramal',  baseDps:16.96*1.08/0.409*0.92*1.055*1.02, aoe:1.3, bossMul:1.05 }, // v27 homing ringan + Rasi Penjaga
 ];
 // rata-rata HP & XP musuh per fase (dari tabel spawnEnemy + campuran spawn)
@@ -57,7 +57,7 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
       : mode==='pekat' ? [.12,.26,.42,.58,.72,.84] : [.18,.38,.68,.85])
     .map(f=>Math.round(dur*f)).filter(t=>t<bossAt-20);
   const bengkelAt = [.30,.62].map(f=>Math.round(dur*f));
-  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.2:1), adrenaline=0, ults=0, ultCd=0; // v20 utama +20%
+  let level=1, xp=0, xpNext=5, kills=0, dps=hero.baseDps*(challenge==='utama'?1.35:1)*(map.id==='reruntuhan'?1.15:map.id==='puncak'?1.2:1), adrenaline=0, ults=0, ultCd=0; // v20 utama +35%
   let aliveHp=0, peakAlive=0, forgeAt=null, segel=0, firstLevel=null, lvAtBoss=0;
   const dpsAt = {};
   for (let t=0; t<bossAt; t++) {
@@ -164,7 +164,7 @@ console.log('pekat+gerombolan bossTTK',
 // bintang mati; Gerombolan spawn/XP mati (standar adil) = sama dgn none;
 // Utama Saja handicap diri (AoE x0,72, growth +7,5%, tanpa Forge).
 function simulateFajar(hero, challenge='none') {
-  let level=1,xp=0,xpNext=5,kills=0,dps=hero.baseDps*(challenge==='utama'?1.2:1),adrenaline=0,ults=0;
+  let level=1,xp=0,xpNext=5,kills=0,dps=hero.baseDps*(challenge==='utama'?1.35:1),adrenaline=0,ults=0;
   let aliveHp=0,forgeAt=null,segel=0;
   for (let t=0;t<900;t++) {
     const interval=Math.max(0.28,Math.min(0.85,0.85-t*0.0018));

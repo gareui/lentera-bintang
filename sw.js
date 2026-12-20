@@ -1,11 +1,11 @@
-/* Lentera Bintang v31 — service worker PWA.
+/* Lentera Bintang v32 — service worker PWA.
    Strategi: index.html network-first (versi baru tidak terkunci cache
    lama; offline jatuh ke salinan terakhir), aset sendiri
    (assets-own/, icons/, vendor/, manifest) cache-first dengan cache
    berversi. Path relatif terhadap scope SW, jadi benar di subpath
    GitHub Pages (/lentera-bintang/) maupun root. */
 "use strict";
-const CACHE = "lentera-bintang-v31";
+const CACHE = "lentera-bintang-v32";
 const PRECACHE = [
   "./",
   "index.html",
