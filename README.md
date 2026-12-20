@@ -1359,3 +1359,38 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   kepadatan tanda Peta Takdir di kerumunan penuh, dan frame time
   headless SwiftShader (CPU bersama) bukan patokan HP asli —
   perlu playtest Klein di HP.
+
+## v28 — perbaikan playtest HP Klein (20 Des pagi)
+- **Jackpot Slot Gerhana terbaca**: hasil spin tidak lagi langsung
+  diterapkan diam-diam. Garis menang tersorot, hadiah tertulis
+  ikon+angka (termasuk jackpot ★+2 + Forge fisik), tombol besar
+  **KLAIM HADIAH** harus ditekan; spin/keluar terkunci sampai klaim.
+- **Banner tidak menutupi layar**: banner nama map/event lebih kecil
+  di bagian atas (23%), hilang 1,5 dtk; objective hilang sendiri
+  3 dtk (dulu "Boss datang" menetap selamanya).
+- **Ultimate responsif**: tombol bereaksi di `pointerdown` (bukan
+  lepas klik), input buffering 0,9 dtk untuk tap sebelum penuh,
+  fase bidik 0,75→0,45 dtk, label "SIAP! KETUK" saat penuh.
+- **Basic attack tidak menembus musuh**: tabrakan proyektil sekarang
+  sapu segmen-vs-lingkaran badan musuh. Dulu titik akhir vs lingkaran
+  di kaki sprite (origin .5,.9) — proyektil terlihat lewat badan
+  tanpa damage dan bisa tunneling 32px/frame.
+- **Forge/Shrine/Bengkel = stasiun fisik**: besar, berlabel nama,
+  berkas cahaya + cincin, spawn ±350px dari pemain, pengumuman
+  10 dtk sebelum jadwal, penanda arah+jarak hanya saat ada.
+  Forge tidak lagi kena magnet (dulu tersedot ke pemain = popup
+  tiba-tiba); jalan mendekat untuk interaksi.
+- **Kebun Lentera dihapus** total (menu, layar, fungsi). Save lama:
+  petak tertanam dikembalikan ★2/petak, field dibuang, save aman.
+- **Loadout satu alur** (prinsip persiapan HoloCure, orisinal):
+  Karakter → Senjata Utama → Skill Awal → Pendamping → Pool
+  Level-Up → Bekal & Alat → Modifier & Tantangan → Atribut →
+  Jubah, ringkasan loadout + stat final jujur di panel preview.
+  Pilih Map tinggal mode + map. Kode save `LB28.`, impor tetap
+  menerima `LB27.`/`LB26.`/`LB25.`/`LB24.`.
+- Tes internal **216/216**, QC `node test/qc-v28.mjs` PASS
+  (klik nyata 844×390 + 740×360: loadout, map, banner hilang,
+  stasiun fisik, jackpot klaim terlihat di layar, ultimate 1 tap,
+  kerumunan 55 musuh, nol console error/overflow), screenshot
+  `test/qc-v28-shots/`, chip **v28**, `?v=28`. Batas jujur: rasa
+  HP asli tetap verdict Klein.
