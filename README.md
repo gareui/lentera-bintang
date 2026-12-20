@@ -1544,3 +1544,16 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   844×390 + 740×360 semua layar utama + level-up, performa kerumunan,
   save LB28 aman, nol overflow/page error), screenshot
   `test/qc-v33-shots/`. Batas jujur: headless bukan HP asli Klein.
+
+## v34 — rombakan visual "Senja Lentera"
+- Satu bahasa visual: malam indigo, permukaan seamless tanpa border berat,
+  amber hanya aksi utama/terpilih, mint XP, coral bahaya; panel/kartu/tombol/
+  tab/chip satu sistem di semua layar. Deskripsi tetap di panel detail tap.
+- Gameplay: teks kecil di tepi (banner pill 14px di atas, hilang 1,1 dtk;
+  objective/toast/spawn/awaken/buff ikon+angka), tengah layar bersih.
+- Hero skala 0,70→0,88 (isi sprite ±58→72px tinggi di 844×390), musuh
+  ×1,12→×1,02, stasiun/pohon/tiang dikecilkan, glow dikecilkan, cincin kaki
+  dikuatkan; mini-HP/damage/ikon afiks berlabuh di atas kepala sprite;
+  label stasiun depth y-relatif; ambience di bawah sprite; lantai tanpa
+  tint, alpha 0,88, tile 0,75.
+- Tes internal 239/239, QC klik nyata test/qc-v34.mjs 844×390+740×360.
