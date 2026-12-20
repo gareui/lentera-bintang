@@ -1,4 +1,4 @@
-// Simulasi pacing analitik Lentera Bintang (v17, diperluas v20, v22, v26 map Puncak, v27 Peramal Kabut).
+// Simulasi pacing analitik Lentera Bintang (v31: Growth +1%/lv basic+ult, boss 3250, skala HP /64).
 // v27 Peramal: dmg x1,08, fireMs 430x0,95, mul bintang 0,92, homing andal
 // (efisiensi 1,02), Rasi Penjaga = tekanan berkala (aoe 1,3), ultimate
 // Peta Takdir menandai layar (bossMul 1,05: tanda+ledakan ke boss penuh).
@@ -22,7 +22,7 @@
 // (permata tertinggal 8%->6,5%). Target bossTTK semua hero 4-14 dtk.
 // Model detik-per-detik dari konstanta nyata index.html: spawn interval/batch,
 // skala HP musuh 1+t/68 (v14), XP per tipe, kurva XP 5+(lv-1)*5.5, elite x6 HP (v14),
-// mini-boss x18.2, boss 3100*bossHp (v14), adrenalin kill+4/elite+25.
+// mini-boss x18.2, boss 3250*bossHp (v31), adrenalin kill+4/elite+25.
 // Asumsi pemain "rata-rata baik": upgrade = +9% DPS efektif per level (campur ofensif/utilitas),
 // forge combine +25% saat siap (~45% durasi), segel +8% per elite terbunuh,
 // bengkel +7% per kunjungan, ultimate = 6x dmg area, cap kerumunan 64 tiap meter penuh,
@@ -48,7 +48,7 @@ const HEROES = [
 function enemyAvg(t, dur) {
   const ph = t < dur/3 ? 0 : t < dur*2/3 ? 1 : 2;
   const hp = [30, 52, 78][ph], xp = [1.15, 2.1, 3.1][ph];
-  return { hp: hp*(1+t/68), xp }; // v14 skala HP dilunakkan
+  return { hp: hp*(1+t/64), xp }; // v31 skala 68->64
 }
 function simulate(hero, map, mode, challenge='none', bekal=false) {
   const dur = map.dur, bossAt = dur-30;
@@ -71,7 +71,7 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
     const room = Math.max(0, 64-aliveN); // cap kerumunan game
     aliveHp += Math.min(spawned, room)*hp*hpMul;
     // DPS efektif ke kerumunan; ultimate area sesekali
-    let eff = dps*hero.aoe*(challenge==='utama'?0.72:1); // v20 AoE aktif hilang
+    let eff = dps*(1+0.45*Math.max(0,level-1)*0.01)*hero.aoe*(challenge==='utama'?0.72:1); // v31 Growth basic+ult
     if (adrenaline>=100) { adrenaline=0; ults++; ultCd=20; aliveHp -= dps*6*hero.aoe; }
     const dealt = Math.min(aliveHp, eff);
     aliveHp -= dealt;
@@ -97,15 +97,15 @@ function simulate(hero, map, mode, challenge='none', bekal=false) {
     if (t%60===0) dpsAt[t]=Math.round(dps);
   }
   lvAtBoss = level;
-  const bossHpRaw = 3100*map.bossHp*(mode==='pekat'?1.15:1); // v22 Pekat boss +15%
+  const bossHpRaw = 3250*map.bossHp*(mode==='pekat'?1.15:1); // v22 Pekat boss +15%
   const bossHp = bossHpRaw*(map.id==='reruntuhan'?1.06:1); // v17 perisai 0.85 di >66% HP (efektif +6%)
   // v17 perisai DPS soft-cap: di atas cap/dtk, kelebihan hanya x0.15
   const softCap=(d,cap)=>d<=cap?d:cap+(d-cap)*0.15;
-  const bossDps = softCap(dps*hero.bossMul, bossHpRaw/9);
+  const bossDps = softCap(dps*(1+0.45*Math.max(0,lvAtBoss-1)*0.01)*hero.bossMul, bossHpRaw/9); // v31 Growth
   const bossTtk = bossHp/bossDps; // single target, tanpa AoE bonus
-  const eliteHpLate = Math.min(150*(1+(dur*0.85)/68)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
+  const eliteHpLate = Math.min(150*(1+(dur*0.85)/64)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
     bossHpRaw*0.55); // v22 elite x4,5 cap 55% boss
-  const wardenEliteLate = Math.min(260*(1+(dur*0.85)/68)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
+  const wardenEliteLate = Math.min(260*(1+(dur*0.85)/64)*4.5*map.hpMul*(mode==='pekat'?1.15:1),
     bossHpRaw*0.55);
   const eliteDps = softCap(dps*hero.bossMul, Math.max(650,eliteHpLate/5));
   const chalMul={none:1,utama:1.30,tanpabekal:1.15,gerombolan:1.25}[challenge];

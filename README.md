@@ -1457,3 +1457,39 @@ tiap peran terbaca dari siluet dan warna, bukan cuma dari nama:
   screenshot `test/qc-v30-shots/`. Batas jujur: balance-sim analitik
   belum memodelkan 4 kartu + peti elite (pemain sedikit lebih kuat);
   rasa di HP asli tetap verdict Klein.
+
+## v31 — siklus kedua: hub rapi + Growth/penalti/revive/Kunang Emas
+- **Title hub**: nav satu baris bawah ikon+1 kata (Karakter/Toko/
+  **Main tengah menonjol**/Koleksi/Pengaturan), koin ★ kanan atas,
+  versi kanan bawah, seamless tanpa border. Keyboard ←/→ ikut.
+- **Karakter**: grid hero kiri (siluet terkunci), hero terpilih besar
+  kanan + 4 angka kunci (♥/⚔/➤/☾) + ikon senjata & ultimate.
+  Stage/map tetap 4 kartu sebaris.
+- **Toko 3 tab ikon**: ✦ Nyalakan (gacha + pity bar 10 bintang),
+  ⬆ Perkuat (entri ikon+pip ●○+harga, detail tap ⓘ), ⚙ Atur
+  (modifier run + refund penuh). Pencapaian pindah ke Koleksi.
+- **Koleksi**: grid ikon + progres n/total kanan atas per tab,
+  siluet hitam terkunci; Pencapaian baris ikon+progres+hadiah ★.
+- **Settings** toggle ikon+1 kata, akses dari pause tetap;
+  **pause** ikon ▶ Lanjut / tab ▦ Build / ⬢ Segel / ⚒ Resep /
+  ⚙ Pengaturan / ⎋ Keluar.
+- **Ikatan Tumbuh** (Growth orisinal): senjata dasar + ultimate
+  +1% per level run, terbaca di pause. **Pasif berpenalti**:
+  Bara Padam (+18% damage, cahaya −14%), Langkah Rapuh (serangan
+  +12% cepat, nyawa maks −12), Saku Emas (★ elite/mini-boss +50%,
+  musuh +7% cepat); **Penangkal Gerhana** meniadakan penalti,
+  bonus tetap. **Lentera Abadi**: revive 1×, nyawa 50% + ledakan
+  non-boss (tidak di Nyawa Satu). **Kunang Emas**: target bonus
+  langka non-hostile kabur ~20 dtk; tertangkap = ★ koin + Forge.
+  Stat-up filler level-up tetap ada.
+- **Balance** (sim diperbarui: Growth, boss 3250, skala HP /64):
+  bossTTK normal maks 12,2 dtk (target 4–14), kerumunan jenuh cap
+  64; boss HP 3100→3250 + skala musuh 68→64 mengimbangi
+  Growth/revive/bonus tanpa nerf fun.
+- Save format tetap v28 (save lama aman); chip **v31**, `?v=31`,
+  cache SW v31.
+- Tes internal **233/233**, QC `node test/qc-v31.mjs` PASS (klik
+  nyata 844×390 + 740×360: title/karakter/toko 3 tab/koleksi/
+  settings/pause/gameplay/results, performa kerumunan, save aman,
+  nol overflow/page error), screenshot `test/qc-v31-shots/`.
+  Batas jujur: rasa nav bawah + Kunang Emas di HP asli verdict Klein.
