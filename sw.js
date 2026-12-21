@@ -5,7 +5,7 @@
    berversi. Path relatif terhadap scope SW, jadi benar di subpath
    GitHub Pages (/lentera-bintang/) maupun root. */
 "use strict";
-const CACHE = "lentera-bintang-v36";
+const CACHE = "lentera-bintang-v37";
 const PRECACHE = [
   "./",
   "index.html",

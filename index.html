@@ -2631,7 +2631,7 @@
     <footer class="titleFoot">
       <div id="metaBar"></div>
       <div id="nextGoal" role="status"></div>
-      <div class="titleMeta"><button class="dailyChip" id="dailyChip" aria-label="Daily Missions">☀ 0/3</button><span class="versionchip">v36</span></div>
+      <div class="titleMeta"><button class="dailyChip" id="dailyChip" aria-label="Daily Missions">☀ 0/3</button><span class="versionchip">v37</span></div>
     </footer>
   </div>
 
@@ -2639,7 +2639,7 @@
   <div class="screen" id="setup" style="display:none">
     <div class="card setupCard">
       <div class="setupHead"><div><h2>Loadout</h2></div>
-      <div class="versionchip">v36</div></div>
+      <div class="versionchip">v37</div></div>
       <div class="setupGrid">
         <section class="previewBox">
           <div class="previewArt" id="plyPreview" role="img" aria-label="Character portrait and sprite"></div>
@@ -2672,7 +2672,7 @@
   <div class="screen" id="mapselect" style="display:none">
     <div class="card setupCard mapSelectCard">
       <div class="setupHead"><div><h2>Select Map</h2></div>
-      <div class="versionchip">v36</div></div>
+      <div class="versionchip">v37</div></div>
       <div class="modeRow" id="modeRow" role="tablist" aria-label="Mode permainan"></div><p class="modeDesc" id="modeDesc"></p><div class="mapGrid" id="mapGrid"></div>
       <div class="mapFooter">
         <span class="selectedMapLabel" id="selectedMapLabel">Selected: Eclipse Field</span>
@@ -2731,7 +2731,7 @@
 
   <div class="screen" id="character" style="display:none">
     <div class="card darkcard">
-      <div class="brandline"><span class="versionchip">v36</span></div><h2>Character</h2>
+      <div class="brandline"><span class="versionchip">v37</span></div><h2>Character</h2>
       <div class="sheetgrid">
         <section class="sheetpanel heroGridPanel"><h3>Hero</h3><div class="variantGrid" id="variantGrid"></div></section>
         <section class="portraitbox">
@@ -2789,13 +2789,13 @@
         <div class="saveBtns"><button class="toggle" id="exportSaveBtn">⧉ Export</button><button class="toggle" id="importSaveBtn">Import</button></div>
         <span class="infoDot" role="button" aria-label="Save code details" data-dt="Save code" data-db="Moving to a new phone or browser: export, save the code, then import it there. Importing overwrites this save (your old save is backed up first).">ⓘ</span>
       </div>
-      <div class="settingsversion">Starlantern · by Adres · <span class="versionchip">v36</span></div>
+      <div class="settingsversion">Starlantern · by Adres · <span class="versionchip">v37</span></div>
     </div>
   </div>
 
   <div class="screen" id="shop" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v36</span></div>
+      <div class="brandline"><span class="versionchip">v37</span></div>
       <h2>Shop</h2><p class="tag" id="shopStars"></p>
       <div class="hubTabs">
         <button class="hubTab sel" id="tabGacha">✦ Summon</button>
@@ -2839,7 +2839,7 @@
 
   <div class="screen" id="collection" style="display:none">
     <div class="card hubCard">
-      <div class="brandline"><span class="versionchip">v36</span></div>
+      <div class="brandline"><span class="versionchip">v37</span></div>
       <h2>Collection</h2><div class="collProg" id="collProg">0/0</div>
       <div class="hubTabs" id="collTabs">
         <button class="hubTab sel" data-tab="active">Active</button>
@@ -3035,7 +3035,7 @@ function sanitizeSettings(raw){
   const pick=(v,list,def)=>list.includes(v)?v:def;
   return {music:numClamp(r.music,55,0,100),sfx:numClamp(r.sfx,80,0,100),
     shake:r.shake!==false,particles:pick(r.particles,["low","medium","high"],"medium"),
-    joy:pick(r.joy,["dynamic","fixed"],"dynamic"),sens:numClamp(r.sens,100.60,140),
+    joy:pick(r.joy,["dynamic","fixed"],"dynamic"),sens:numClamp(r.sens,100,60,140),
     display:pick(r.display,["fullscreen","windowed"],"fullscreen"),
     aimStick:r.aimStick!==false,          // v8.1: default ON
     dmgNumbers:r.dmgNumbers!==false,      // v14: default ON
@@ -4389,7 +4389,7 @@ const Snd = {
     o.connect(g).connect(isMusic?this.musicGain:this.sfxGain); o.start(t); o.stop(t+dur+0.02);
   },
   shoot(){ this.tone(880,0.08,"triangle",0.05,420,90); },
-  hit(){ this.tone(220,0.06,"square",0.045,140.60); },
+  hit(){ this.tone(220,0.06,"square",0.045,140,60); },
   kill(){ this.tone(520,0.14,"triangle",0.09,90,40); },
   gem(n){ this.tone(700+Math.min(n,12)*45,0.1,"sine",0.08,null,30); },
   hurt(){ this.tone(160,0.2,"sawtooth",0.12,70); },
@@ -6638,7 +6638,7 @@ class Play extends Phaser.Scene{
       const len=Math.hypot(dx,dy), max=46;
       if(len>max){ dx=dx/len*max; dy=dy/len*max; }
       knob.style.left=((33+dx)*scale)+"px"; knob.style.top=((33+dy)*scale)+"px";
-      const dead=6, sens=Settings.sens/100;
+      const dead=6, sens=(Number.isFinite(Settings.sens)?Settings.sens:100)/100; // v37: sens NaN tidak boleh mematikan analog
       st.x=len<dead?0:clamp(dx/max*sens,-1,1);
       st.y=len<dead?0:clamp(dy/max*sens,-1,1);
       return len>=dead;
@@ -11028,7 +11028,7 @@ class Play extends Phaser.Scene{
       !!document.querySelector("#hpIc .artIc")&&
       this.textures.exists("icons-aktif")&&this.textures.exists("icons-pasif"));
     ok("v16 chip + seamless tanpa border-image + aset sendiri",
-      document.querySelector(".versionchip").textContent==="v36"&&
+      document.querySelector(".versionchip").textContent==="v37"&&
       this.textures.exists("proj-vfx")&&
       !getComputedStyle(document.querySelector(".card")).borderImageSource.includes("ui-panel")&&
       !getComputedStyle(document.querySelector(".menuitem.primary")).backgroundImage.includes("ui-btn")&&
@@ -11991,7 +11991,7 @@ class Play extends Phaser.Scene{
       const okRes=t.includes("Companion: Healing Firefly")&&
         t.includes("Risk: Dense Waves, Narrow Pockets")&&
         t.includes("Fragments new: Dawn Glass");
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       Meta.companions=snap.comp; Meta.setup.companion=snap.sel;
       Meta.setup.risks=snap.risks; Meta.fragments=snap.frag;
       saveMeta(); syncMapUI(); this.startGame();
@@ -12102,7 +12102,7 @@ class Play extends Phaser.Scene{
       return sumOk&&bdOk&&bondOk&&statOk&&nearOk;
     })());
     ok("v16 UI label X banner pause results tujuan achievements",(()=>{
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       const resume=$("resumeBtn")&&$("resumeBtn").textContent.includes("Continue");
       const retry=$("retryBtn")&&$("retryBtn").textContent.includes("Retry same setup");
       const shop=$("endShopBtn")&&$("endShopBtn").textContent.includes("Shop");
@@ -13144,7 +13144,7 @@ class Play extends Phaser.Scene{
       return !!man&&man.getAttribute("href")==="manifest.webmanifest"&&
         !!theme&&theme.content==="#17143a"&&!!apple&&apple.content==="yes"&&
         !!icon&&icon.getAttribute("href")==="icons/icon-192.png"&&
-        document.querySelector(".versionchip").textContent==="v36";
+        document.querySelector(".versionchip").textContent==="v37";
     })());
     ok("v25 pool snapshot hitSet tekstur legacy terprune",(()=>{
       this.startGame();
@@ -13494,7 +13494,7 @@ class Play extends Phaser.Scene{
       const titleOk=$("dailyChip").textContent.includes("/3")&&
         !$("dailyChip").textContent.includes("Mission");
       return loadOk&&titleOk&&
-        document.querySelector(".versionchip").textContent==="v36";
+        document.querySelector(".versionchip").textContent==="v37";
     })());
     ok("v29 details tap tanpa memilih",(()=>{
       openSetup();
@@ -13650,7 +13650,7 @@ class Play extends Phaser.Scene{
         items.map(b=>b.textContent).join("|").includes("Character");
       syncMetaUI();
       const coin=$("titleCoin")&&$("titleCoin").textContent.includes("★");
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       return navOk&&coin&&chip;
     })());
     ok("v31 character grid left 4 numbers kit ikon",(()=>{
@@ -13777,7 +13777,7 @@ class Play extends Phaser.Scene{
       Meta.equipped.character="penjaga"; this.startGame();
       const utamaOk=this.challenge==="utama";
       Meta.setup.challenge="none"; saveMeta(); this.startGame();
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       return meleeOk&&utamaOk&&chip;
     })());
     ok("v32 ui tab koleksi banner goal diet",(()=>{
@@ -13810,7 +13810,7 @@ class Play extends Phaser.Scene{
         $("endScore").textContent.includes("STARS");
       const btns=$("againBtn").textContent.includes("Change hero")&&
         $("endMenuBtn").textContent.includes("Hub");
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       this.startGame();
       return hero&&cards&&ring&&buff&&spawnOk&&setOk&&miniOk&&score&&btns&&chip;
     })());
@@ -13834,7 +13834,7 @@ class Play extends Phaser.Scene{
       const spawnShort=spawn.split(/\s+/).filter(Boolean).length<=4;
       this.syncAwakenChip();
       const awakenShort=$("awakenChip").textContent.split(/\s+/).filter(Boolean).length<=5;
-      const chip=document.querySelector(".versionchip").textContent==="v36";
+      const chip=document.querySelector(".versionchip").textContent==="v37";
       const bannerCss=getComputedStyle($("banner")).fontSize;
       return heroBig&&spawnShort&&awakenShort&&chip&&parseFloat(bannerCss)<=17;
     })());
@@ -13921,6 +13921,11 @@ class Play extends Phaser.Scene{
         this.eventT<=22&&this.arenaEventT<=62;
       this.startGame();
       return cap0===52&&cap2===36&&surged>=3&&this.enemies.length>=n0&&near>=surged&&pacing;
+    })());
+    ok("v37 analog sens finite dari save lama",(()=>{ // v37: sens save lama tidak boleh NaN
+      const a=sanitizeSettings({sens:100}).sens, b=sanitizeSettings({sens:140}).sens,
+        c=sanitizeSettings({}).sens;
+      return a===100&&b===140&&c===100&&Number.isFinite(Settings.sens);
     })());
     const el=document.createElement("div"); el.id="test-result";
     el.textContent=out.join(" | ");

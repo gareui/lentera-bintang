@@ -1,0 +1,35 @@
+import puppeteer from 'puppeteer-core';
+import http from 'http';import fs from 'fs';import path from 'path';
+const root='/home/hatch/workspace/game-dev/lentera-bintang';
+const MIME={'.js':'text/javascript','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json','.html':'text/html'};
+const server=http.createServer((req,res)=>{const clean=decodeURIComponent(req.url.split('?')[0]);const p=path.join(root,clean==='/'?'index.html':clean);fs.readFile(p,(e,d)=>{if(e){res.writeHead(404);res.end()}else{res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'text/html'});res.end(d)}});});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const exe=process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser=await puppeteer.launch({executablePath:exe,args:['--no-sandbox','--use-gl=swiftshader']});
+const page=await browser.newPage();
+page.on('pageerror',e=>console.log('PAGEERROR',e.message));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+await page.setViewport({width:844,height:390,isMobile:true,hasTouch:true});
+await page.evaluateOnNewDocument(()=>{try{localStorage.setItem('lentera-bintang-settings',JSON.stringify({sens:100,joy:'dynamic',aimStick:true,uiScale:'auto'}));}catch(e){}});
+await page.goto(`http://127.0.0.1:${server.address().port}/?v=36`,{waitUntil:'load'});await sleep(1500);
+await sleep(500);
+await page.tap('#playBtn');await sleep(700);
+await page.tap('#toMapBtn');await sleep(600);
+await page.tap('#startRunBtn');await sleep(1500);
+const before=await page.evaluate(()=>({x:window.LB.player.x,y:window.LB.player.y,mode:window.LB.mode,sens:window.LB.joy&&undefined,settingsSens:JSON.parse(localStorage.getItem('lentera-bintang-settings')||'{}').sens}));
+console.log('BEFORE',JSON.stringify(before));
+// real touch drag: left analog, hold rightward
+const cdp=await page.createCDPSession();
+const touch=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
+await touch('touchStart',[{x:150,y:290,id:1}]);
+for(let i=1;i<=10;i++){await touch('touchMove',[{x:150+i*9,y:290,id:1}]);await sleep(60);}
+await sleep(1200);
+const during=await page.evaluate(()=>({x:window.LB.player.x,y:window.LB.player.y,joy:{active:window.LB.joy.active,x:window.LB.joy.x,y:window.LB.joy.y}}));
+console.log('DURING',JSON.stringify(during));
+await page.screenshot({path:root+'/test/qc-v37-shots/analog-bergerak-844x390.png'});
+await touch('touchEnd',[]);
+console.log('DX',during.x-before.x);
+const okMove=during.x-before.x>200&&during.joy.x===1;
+console.log(okMove?'PASS analog sentuh nyata menggerakkan karakter':'FAIL analog');
+process.exitCode=okMove?0:1;
+await browser.close();server.close();
