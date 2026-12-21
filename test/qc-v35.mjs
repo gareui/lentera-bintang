@@ -35,7 +35,7 @@ const passN=(internal.match(/PASS/g)||[]).length,failN=(internal.match(/FAIL/g)|
 console.log(`INTERNAL: ${passN} PASS ${failN} FAIL`);
 if(failN)console.log(internal.split('|').filter(x=>x.includes('FAIL')).join('\n'));
 check('internal tanpa FAIL',failN===0&&passN>=240,`pass=${passN}`);
-check('cek v35+v34 internal',/PASS v35 notif tunggal/.test(internal)&&/PASS v34 visual senja/.test(internal));
+check('cek v35+v34 internal',/PASS v35 notif tunggal/.test(internal)&&/PASS v34 visual dusk/.test(internal));
 
 for(const[w,h]of[[844,390],[740,360]]){
  await page.setViewport({width:w,height:h,isMobile:true,hasTouch:true});
@@ -50,10 +50,10 @@ for(const[w,h]of[[844,390],[740,360]]){
   for(let i=0;i<36;i++){const m=LB.spawnEnemy(i%3?'shade':'sprinter',false);
    m.spr.setPosition(LB.player.x+((i%9)-4)*58,LB.player.y+(Math.floor(i/9)-2)*62);}
   LB._notifBusy=false;LB._notifQueue=[];LB._bannerAt=0;LB._notifKey="";
-  LB.banner("⚒ MAHKOTA PLASMA");
-  LB.miniBanner("Orbit Korona ✓");
-  LB.toast("◆ <b>Gear Penghancur</b>");
-  LB.setObjective("<b>Bertahan!</b> ♛ 8:30");
+  LB.banner("⚒ PLASMA CROWN");
+  LB.miniBanner("Corona Orbit ✓");
+  LB.toast("◆ <b>Crusher Gear</b>");
+  LB.setObjective("<b>Survive!</b> ♛ 8:30");
   const vis=id=>{const el=document.getElementById(id),st=getComputedStyle(el),b=el.getBoundingClientRect();
    return st.display!=='none'&&parseFloat(st.opacity)>0.05&&b.width>0;};
   const bb=document.getElementById('banner').getBoundingClientRect();
@@ -64,7 +64,7 @@ for(const[w,h]of[[844,390],[740,360]]){
    groundLight:!!LB.groundLight,glowAlpha:LB.glow.alpha,glowScale:LB.glow.scaleX,
    queue:(LB._notifQueue||[]).length};});
  console.log('NOTIF',w,JSON.stringify(notif));
- check(`satu notif tepi atas ${w}`,notif.banner.includes('MAHKOTA')&&
+ check(`satu notif tepi atas ${w}`,notif.banner.includes('PLASMA')&&
   !notif.toastVis&&!notif.miniVis&&!notif.objVis&&
   notif.bannerBottom<notif.H*0.32,JSON.stringify(notif));
  check(`tanpa fsBtn+glow fiktif ${w}`,!notif.fsBtn&&!notif.groundLight&&
